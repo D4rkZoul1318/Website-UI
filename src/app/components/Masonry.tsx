@@ -176,41 +176,30 @@ const Masonry = ({
     prevIdsRef.current = new Set(grid.map((item) => item.id));
   }, [grid, imagesReady, skipBlur]);
 
-  // One tile clip plays at a time: the hovered or focused tile, or on touch
-  // screens the tile crossing the middle of the screen.
-  const [playingId, setPlayingId] = useState<number | null>(null);
-
+  // Tile clips play by themselves while they are on screen.
   useEffect(() => {
-    if (clipsPaused || playingId === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const video = containerRef.current?.querySelector<HTMLVideoElement>(`[data-key="${playingId}"] video`);
-    if (!video) return;
-    // Rejects when pause() interrupts it or autoplay is refused; the tile image stays.
-    video.play().catch(() => {});
-    return () => video.pause();
-  }, [playingId, clipsPaused]);
-
-  useEffect(() => {
-    if (hasMouse() || !imagesReady) return;
-    const crossing = new Set<number>();
+    if (clipsPaused || !imagesReady || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const videos = Array.from(containerRef.current?.querySelectorAll('video') ?? []);
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const id = Number((entry.target as HTMLElement).dataset.key);
-        if (entry.isIntersecting) crossing.add(id);
-        else crossing.delete(id);
+      entries.forEach(({ target, isIntersecting }) => {
+        const video = target as HTMLVideoElement;
+        // Rejects when pause() interrupts it or autoplay is refused; the tile image stays.
+        if (isIntersecting) video.play().catch(() => {});
+        else video.pause();
       });
-      setPlayingId((current) => (current !== null && crossing.has(current) ? current : [...crossing][0] ?? null));
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    containerRef.current?.querySelectorAll('video').forEach((video) => observer.observe(video.closest('[data-key]')!));
-    return () => observer.disconnect();
-  }, [grid, imagesReady]);
+    }, { rootMargin: '100px 0px' });
+    videos.forEach((video) => observer.observe(video));
+    return () => {
+      observer.disconnect();
+      videos.forEach((video) => video.pause());
+    };
+  }, [items, imagesReady, clipsPaused]);
 
   const handleMouseEnter = (_: React.MouseEvent, item: any) => {
-    if (hasMouse()) setPlayingId(item.id);
     if (scaleOnHover && hasMouse()) gsap.to(`[data-key="${item.id}"]`, { scale: hoverScale, duration: 0.3, ease: 'power2.out' });
   };
 
   const handleMouseLeave = (_: React.MouseEvent, item: any) => {
-    if (hasMouse()) setPlayingId(null);
     if (scaleOnHover) gsap.to(`[data-key="${item.id}"]`, { scale: 1, duration: 0.3, ease: 'power2.out' });
   };
 
@@ -232,8 +221,6 @@ const Masonry = ({
           onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(item); }
           }}
-          onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setPlayingId(item.id); }}
-          onBlur={() => { if (hasMouse()) setPlayingId(null); }}
           onMouseEnter={e => handleMouseEnter(e, item)}
           onMouseLeave={e => handleMouseLeave(e, item)}
         >
