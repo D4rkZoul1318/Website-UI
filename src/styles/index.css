@@ -4,6 +4,8 @@
 @import './camera-theme.css';
 @import './camera-uucms.css';
 @import './viewfinder-home.css';
+@import './fast-mode.css';
 @import './contact-form.css';
 @import './line-sidebar.css';
 @import './interactions.css';
+@import './motion-bench.css';

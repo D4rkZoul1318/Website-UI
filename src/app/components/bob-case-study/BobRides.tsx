@@ -7,8 +7,9 @@ import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
 import { Footer } from '../home/Footer';
 import LineSidebar from '../LineSidebar';
+import { ROUTES } from '../../routes';
 
-function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
+export function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <MediaFallback label={alt} ratio={ratio} />;
   return <img src={src} alt={alt} loading="lazy" decoding="async" style={ratio ? { aspectRatio: ratio } : undefined} onError={() => setFailed(true)} />;
@@ -33,6 +34,8 @@ function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
   history.pushState(null, '', `#${id}`);
 }
 
+export type NavSection = { id: string; title: string; category: string };
+
 const NAV_SECTIONS = [
   { id: 'result', num: '01', title: 'Result', category: 'Overview' },
   { id: 'facts', num: '02', title: 'Facts', category: 'Overview' },
@@ -43,19 +46,12 @@ const NAV_SECTIONS = [
   { id: 'validation', num: '07', title: 'Validation', category: 'Outcome' },
 ] as const;
 
-// Maps the first index of each new category to its heading, for
-// LineSidebar to render as a divider.
-const NAV_HEADINGS = NAV_SECTIONS.reduce<Record<number, string>>((acc, s, i) => {
-  if (i === 0 || s.category !== NAV_SECTIONS[i - 1].category) acc[i] = s.category;
-  return acc;
-}, {});
-
 // Sections rendered with the bg-dark/band treatment — used to flip the
 // side-nav rail's numerals/line to a light palette while scrolled over them.
 const DARK_SECTION_IDS = new Set(['decisions', 'final-screens']);
 
-function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState<string>(ids[0] ?? '');
+function useActiveSection(sections: readonly NavSection[]) {
+  const [active, setActive] = useState<string>(sections[0]?.id ?? '');
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,11 +61,90 @@ function useActiveSection(ids: readonly string[]) {
       },
       { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
     );
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const els = sections.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => !!el);
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [ids]);
+  }, [sections]);
   return active;
+}
+
+// Mobile section bar plus the desktop rail. Shared with the Fast Mode page.
+// Pass a module-level `sections` array: a new one each render re-observes.
+export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly NavSection[]; darkSectionIds: ReadonlySet<string> }) {
+  const activeSection = useActiveSection(sections);
+  const navOnDark = darkSectionIds.has(activeSection);
+  // Maps the first index of each new category to its heading, for
+  // LineSidebar to render as a divider.
+  const headings = sections.reduce<Record<number, string>>((acc, s, i) => {
+    if (i === 0 || s.category !== sections[i - 1].category) acc[i] = s.category;
+    return acc;
+  }, {});
+
+  return createPortal(
+    <>
+      <nav
+        aria-label="Case study sections"
+        className="mobile-nav-fallback"
+        style={{
+          position: 'fixed', top: 63, left: 0, right: 0, zIndex: 8,
+          gap: 'var(--space-4)', overflowX: 'auto',
+          padding: 'var(--space-2) var(--space-6)',
+          background: 'rgba(226, 224, 220, 0.97)', borderBottom: '1px solid var(--line-soft)',
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        {sections.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            onClick={(e) => scrollToSection(e, s.id)}
+            aria-current={activeSection === s.id ? 'true' : undefined}
+            style={{
+              flex: '0 0 auto', display: 'inline-flex', alignItems: 'center',
+              padding: '13px 6px',
+              fontSize: 14,
+              textDecoration: 'none', whiteSpace: 'nowrap',
+              color: activeSection === s.id ? 'var(--accent-text)' : 'var(--ink-faint)',
+              fontWeight: activeSection === s.id ? 700 : 500,
+            }}
+          >
+            {s.title}
+          </a>
+        ))}
+      </nav>
+
+      <LineSidebar
+        items={sections.map((s) => s.title)}
+        headings={headings}
+        accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}
+        textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.7)'}
+        markerColor={navOnDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(26, 26, 26, 0.15)'}
+        headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.7)'}
+        showIndex
+        showMarker
+        proximityRadius={60}
+        maxShift={14}
+        falloff="smooth"
+        markerLength={20}
+        markerGap={0}
+        tickScale={0.44}
+        scaleTick
+        itemGap={4}
+        fontSize={0.75}
+        smoothing={220}
+        activeIndex={sections.findIndex((s) => s.id === activeSection)}
+        onItemClick={(index) => {
+          const target = document.getElementById(sections[index].id);
+          if (!target) return;
+          const smoother = ScrollSmoother.get();
+          if (smoother) smoother.scrollTo(target, true, 'top top+=80');
+          else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', `#${sections[index].id}`);
+        }}
+      />
+    </>,
+    document.getElementById('fixed-ui-root')!
+  );
 }
 
 const decisions = [
@@ -114,78 +189,12 @@ const finalScreens = [
 
 export default function BobRides() {
   useEffect(() => { document.title = 'Bob Rides, Sohum Bhatnagar'; }, []);
-  const activeSection = useActiveSection(NAV_SECTIONS.map((s) => s.id));
-  const navOnDark = DARK_SECTION_IDS.has(activeSection);
   const [heroVideoFailed, setHeroVideoFailed] = useState(false);
 
   return (
     <div className="camera-theme">
       <Nav />
-      {createPortal(
-        <>
-          <nav
-            aria-label="Case study sections"
-            className="mobile-nav-fallback"
-            style={{
-              position: 'fixed', top: 63, left: 0, right: 0, zIndex: 8,
-              gap: 'var(--space-4)', overflowX: 'auto',
-              padding: 'var(--space-2) var(--space-6)',
-              background: 'rgba(226, 224, 220, 0.97)', borderBottom: '1px solid var(--line-soft)',
-              WebkitOverflowScrolling: 'touch',
-            }}
-          >
-            {NAV_SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                onClick={(e) => scrollToSection(e, s.id)}
-                aria-current={activeSection === s.id ? 'true' : undefined}
-                style={{
-                  flex: '0 0 auto', display: 'inline-flex', alignItems: 'center',
-                  padding: '13px 6px',
-                  fontSize: 14,
-                  textDecoration: 'none', whiteSpace: 'nowrap',
-                  color: activeSection === s.id ? 'var(--accent-text)' : 'var(--ink-faint)',
-                  fontWeight: activeSection === s.id ? 700 : 500,
-                }}
-              >
-                {s.title}
-              </a>
-            ))}
-          </nav>
-
-          <LineSidebar
-            items={NAV_SECTIONS.map((s) => s.title)}
-            headings={NAV_HEADINGS}
-            accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}
-            textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.7)'}
-            markerColor={navOnDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(26, 26, 26, 0.15)'}
-            headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.7)'}
-            showIndex
-            showMarker
-            proximityRadius={60}
-            maxShift={14}
-            falloff="smooth"
-            markerLength={20}
-            markerGap={0}
-            tickScale={0.44}
-            scaleTick
-            itemGap={4}
-            fontSize={0.75}
-            smoothing={220}
-            activeIndex={NAV_SECTIONS.findIndex((s) => s.id === activeSection)}
-            onItemClick={(index) => {
-              const target = document.getElementById(NAV_SECTIONS[index].id);
-              if (!target) return;
-              const smoother = ScrollSmoother.get();
-              if (smoother) smoother.scrollTo(target, true, 'top top+=80');
-              else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              history.pushState(null, '', `#${NAV_SECTIONS[index].id}`);
-            }}
-          />
-        </>,
-        document.getElementById('fixed-ui-root')!
-      )}
+      <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
       <main className="has-mobile-nav">
         <section id="result" className="section bg-paper bob-result">
@@ -199,6 +208,7 @@ export default function BobRides() {
             </Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-6)' }}>
               <p>A ground-up 3D vehicle icon system designed specifically for Bob Rides, replacing flat 2D silhouettes across the booking flow.</p>
+              <p style={{ marginTop: 'var(--space-4)' }}>I also designed <a className="fm-inline-link" href={ROUTES.fastMode}>Fast Mode</a> for bob 2.0, a way to ask every linked app for a ride at once.</p>
             </Reveal>
           </div>
         </section>
@@ -217,7 +227,7 @@ export default function BobRides() {
             <Reveal as="h2">Three apps, one decision, every time</Reveal>
             <div className="problem-composition">
               <Reveal className="problem-copy">
-                <p>Ride-hailing apps in India (Uber, Rapido, Ola, Namma Yatri) all use flat, generic vehicle silhouettes. Users switch between 3 apps to compare prices, adding friction to every ride decision. Bob Rides needed a visual identity strong enough to stand apart, while keeping icons legible at 24px in a dark-mode-native interface.</p>
+                <p>Ride-hailing apps in India (Uber, Rapido, Ola, Namma Yatri) mostly used flat vehicle silhouettes when I compared them. Users switch between 3 apps to compare prices, adding friction to every ride decision. Bob Rides needed a visual identity strong enough to stand apart, while keeping icons legible at 24px in a dark-mode-native interface.</p>
                 <p style={{ marginTop: 'var(--space-4)' }}>I interviewed approximately 20–30 frequent riders, including friends, family members, and college students, and compared booking flows, pricing and vehicle icons across four competing apps.</p>
               </Reveal>
               <Reveal variant="scale" className="spec-plate">
@@ -297,9 +307,22 @@ export default function BobRides() {
           <div className="wrap-wide">
             <Reveal as="h2">Validation</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
-              <p>The redesigned icon system and interface were released through the application's TestFlight beta programme before being promoted to production. The beta made the redesign available to a substantial portion of the product's approximately 40,000 beta users.</p>
-              <p style={{ marginTop: 'var(--space-4)' }}>Feedback from the beta release was positive, supporting the decision to promote the redesigned experience to the live product.</p>
+              <p>The redesigned icon system and interface were released through the application's TestFlight beta programme before being promoted to production. Riders used it in the beta first, ahead of the production release.</p>
+              <p style={{ marginTop: 'var(--space-4)' }}>After the beta, the redesigned experience was promoted to the live product.</p>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="section section--tight bg-paper" aria-labelledby="next-fast-mode">
+          <div className="wrap-wide fm-next">
+            <a href={ROUTES.fastMode} className="media-frame fm-next-media" tabIndex={-1} aria-hidden="true">
+              <CaseImage src="/images/fast-mode/start.webp" alt="" ratio="624/1352" />
+            </a>
+            <div>
+              <h2 id="next-fast-mode">Next: Fast Mode</h2>
+              <p className="lede">One tap. Three apps. One ride. I turned the wait for a ride into a race between apps.</p>
+              <a className="fm-button" href={ROUTES.fastMode}>Open the Fast Mode case study →</a>
+            </div>
           </div>
         </section>
       </main>

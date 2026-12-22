@@ -1,0 +1,78 @@
+/* Fast Mode case study, plus the links to it on the Bob page. */
+.camera-theme .fm-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-8); align-items: center; }
+.camera-theme .fm-hero-text .lede { font-size: 1.15rem; }
+.camera-theme .fm-tagline { margin-top: var(--space-4); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.35; }
+.camera-theme .fm-note { margin-top: var(--space-5); color: var(--ink-faint); font-size: 0.92rem; line-height: 1.6; max-width: 48ch; }
+
+.camera-theme .fm-video { margin: 0; min-width: 0; }
+.camera-theme .fm-video .media-frame { background: var(--screen-bg); }
+.camera-theme .fm-video video { display: block; width: 100%; height: auto; }
+
+.camera-theme .fm-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 10px 16px;
+  border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.4; text-decoration: none;
+  transition: scale 160ms var(--ease-out), background-color 160ms ease-out, color 160ms ease-out;
+}
+.camera-theme .fm-button svg { width: 12px; height: 12px; flex: 0 0 auto; }
+.camera-theme .fm-video .fm-button { margin-top: var(--space-3); min-width: 92px; }
+@media (hover: hover) and (pointer: fine) { .camera-theme .fm-button:hover { background: var(--ink); color: var(--paper); } }
+
+.camera-theme .fm-problem { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--space-8); align-items: center; }
+.camera-theme .fm-problem p + p { margin-top: var(--space-4); }
+.camera-theme .fm-problem figure { margin: 0; }
+.camera-theme .fm-problem figcaption { margin-top: var(--space-3); color: var(--ink-faint); font-size: 0.92rem; line-height: 1.5; }
+
+.camera-theme .fm-decision { padding: var(--space-5); }
+.camera-theme .fm-decision h3 { color: var(--ink); font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+.camera-theme .fm-decision dl { margin: 0; }
+.camera-theme .fm-decision dt { margin: var(--space-5) 0 var(--space-1); color: var(--ink-faint); font-size: 0.92rem; }
+.camera-theme .fm-decision dd { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+
+.camera-theme .fm-explorations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+.camera-theme .fm-explorations h3 { margin-top: var(--space-4); font-size: 1.05rem; font-weight: 700; }
+.camera-theme .fm-status { margin-top: 2px; font-size: 0.875rem; color: var(--ink-faint); }
+.camera-theme .fm-status--chosen { color: var(--accent-text); font-weight: 600; }
+.camera-theme .fm-explorations .fm-line { margin-top: var(--space-2); color: var(--ink-soft); font-size: 0.96rem; line-height: 1.55; }
+
+.camera-theme table.fm-changes { margin-top: var(--space-5); }
+.camera-theme .fm-changes td:nth-child(2) { width: 28%; }
+.camera-theme .fm-changes td:nth-child(3) { width: 40%; color: var(--ink); }
+.camera-theme .fm-also { margin-top: var(--space-5); }
+.camera-theme .fm-also li { color: var(--ink-soft); line-height: 1.6; max-width: 62ch; }
+.camera-theme .fm-also li + li { margin-top: var(--space-2); }
+
+.camera-theme .fm-questions { margin: var(--space-5) 0 var(--space-7); max-width: 40ch; }
+.camera-theme .fm-questions li { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.45; }
+.camera-theme .fm-questions li + li { margin-top: var(--space-4); }
+
+.camera-theme .fm-inline-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.camera-theme .fm-next { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+.camera-theme .fm-next-media { display: block; }
+.camera-theme .fm-next .fm-button { margin-top: var(--space-5); }
+
+.camera-theme .fm-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 393px); gap: var(--space-8); align-items: center; }
+.camera-theme .fm-try-copy p { max-width: 40ch; }
+
+/* Keep content clear of the fixed section rail until the page is wide enough. */
+@media (min-width: 861px) and (max-width: 1375px) {
+  .camera-theme .fm-page .section { padding-right: 150px; }
+  .camera-theme .fm-hero { gap: var(--space-7); }
+}
+@media (max-width: 860px) {
+  .camera-theme .fm-hero, .camera-theme .fm-problem { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .camera-theme .fm-try { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); justify-items: center; }
+  .camera-theme .fm-try-copy { width: 100%; }
+  .camera-theme .fm-hero > .fm-video, .camera-theme .fm-problem figure { width: 100%; max-width: 280px; margin-inline: auto; }
+  .camera-theme .fm-explorations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+}
+@media (max-width: 700px) {
+  .camera-theme .fm-changes td:nth-child(n) { width: auto; }
+  .camera-theme .fm-changes td[data-label] { display: grid; grid-template-columns: 64px minmax(0, 1fr); overflow-wrap: anywhere; }
+  .camera-theme .fm-changes td[data-label]::before { content: attr(data-label); color: var(--ink-faint); }
+}
+@media (max-width: 560px) {
+  /* Wrapper and section both pad by 32px; one is enough for a 2-up grid. */
+  .camera-theme .fm-page .wrap-wide:not(.band-inner) { padding-inline: 0; }
+  .camera-theme .fm-next { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-inline: 0; }
+}

@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Masonry from './Masonry';
 import { ScrollToTop } from './ScrollToTop';
 import { PhotoBurst } from './PhotoBurst';
 import { HolographicCard } from './HolographicCard';
+import { MotionBench } from './MotionBench';
+import { useLockPage } from './camera/useLockPage';
 import { Reveal } from './camera/Reveal';
 import { Nav } from './home/Nav';
 import { PillNav } from './home/PillNav';
@@ -50,25 +50,7 @@ function FitToFrame({ width, height, children }: { width: number; height: number
 function LiveProjectPanel({ kind, onClose }: { kind: LiveKind; onClose: () => void }) {
   const label = kind === 'rewind' ? 'Rewind · Live Prototype' : 'Octopus Holographic Card · Interactive Component';
 
-  // Lock the page behind the overlay while it's open — otherwise dragging
-  // inside it (e.g. tilting the holographic card on a touch device) also
-  // pans the page underneath via ScrollSmoother's touch normalization.
-  // Pausing the smoother alone isn't enough: ScrollTrigger.normalizeScroll
-  // keeps its own document-level touch listener running and racing with
-  // the card's own listener for the same gesture, which is what made the
-  // card's touch-drag tilt fire inconsistently. Fully killing the
-  // normalizer removes that competing listener for as long as the panel
-  // is open, then restores it with the same options SmoothScroll created
-  // it with.
-  useEffect(() => {
-    const smoother = ScrollSmoother.get();
-    smoother?.paused(true);
-    ScrollTrigger.normalizeScroll(false);
-    return () => {
-      smoother?.paused(false);
-      ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
-    };
-  }, []);
+  useLockPage();
 
   return createPortal(
     <div className="explore-live-overlay" onClick={onClose}>
@@ -176,6 +158,17 @@ const allItems = [
     live: 'octopus' as const,
   },
   {
+    id: 15,
+    img: '/images/explorations/cozy-road.webp',
+    url: '',
+    title: 'Cozy road',
+    caption: 'Santa skipped the reindeer. Scrub his ride.',
+    category: 'UI/UX',
+    height: 480,
+    focal: '12% center',
+    live: 'cozy-road' as const,
+  },
+  {
     id: 9,
     img: '/images/about/eagle.webp',
     url: '',
@@ -232,7 +225,7 @@ function initialFilter() {
 export function ExplorationsPage() {
   const [active, setActive] = useState(initialFilter);
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const [activeLive, setActiveLive] = useState<LiveKind | null>(null);
+  const [activeLive, setActiveLive] = useState<LiveKind | 'cozy-road' | null>(null);
 
   useEffect(() => { document.title = 'Explorations, Sohum Bhatnagar'; }, []);
 
@@ -291,7 +284,8 @@ export function ExplorationsPage() {
                 />
               )}
             </PhotoBurst>
-            {activeLive && (
+            {activeLive === 'cozy-road' && <MotionBench onClose={() => setActiveLive(null)} />}
+            {activeLive && activeLive !== 'cozy-road' && (
               <LiveProjectPanel kind={activeLive} onClose={() => setActiveLive(null)} />
             )}
           </div>

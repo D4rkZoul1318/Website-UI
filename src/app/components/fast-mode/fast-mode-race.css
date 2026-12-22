@@ -1,0 +1,165 @@
+/* Fast Mode race: the app's race screen, rebuilt as a playable card.
+   GSAP owns transform and opacity on .fmr-lane, .fmr-streak, .fmr-tab,
+   .fmr-grid, .fmr-result and the result lines. Nothing here transitions those. */
+.fmr {
+  --fmr-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --fmr-blue: #2563eb;
+  --fmr-ring: #8fb0ff;
+  --fmr-slant: 22px;
+  container-type: inline-size;
+  position: relative; box-sizing: border-box; width: 100%; max-width: 393px; margin-inline: auto;
+  padding: 16px; border-radius: 28px; background: #0a0d17; color: #f7f7f8;
+  font-family: inherit; font-size: 14px; line-height: 1.3; letter-spacing: normal; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.fmr *, .fmr *::before, .fmr *::after { box-sizing: border-box; }
+.fmr img { display: block; max-width: none; user-select: none; }
+.fmr button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.fmr-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.fmr-card { position: relative; border: 1px solid #2a2b32; border-radius: 20px; background: #15161c; overflow: hidden; }
+.fmr-grid { padding: 16px; }
+
+/* Ride summary */
+.fmr-ride { display: flex; align-items: center; gap: 10px; height: 112px; padding: 8px 8px 8px 10px; border-radius: 14px; background: #1a1a1a; }
+.fmr .fmr-bike {
+  width: 112px; height: auto; flex: none; margin: -6px -4px 0 -8px;
+  /* The render sits on a flat grey disc: fade it out around the wheels. */
+  mask-image: radial-gradient(ellipse 42% 62% at 56% 42%, #000 82%, transparent 100%);
+}
+.fmr-ride-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.fmr-ride-name { font-size: 20px; font-weight: 600; line-height: 1.15; }
+.fmr-ride-fare { font-size: 13px; font-weight: 500; }
+.fmr-ride-meta { text-wrap: balance; font-size: 12px; color: #b4b4b8; }
+.fmr-minis { display: flex; align-items: center; gap: 5px; height: 20px; margin-top: 1px; }
+
+/* Logos: always the supplied images, cropped to fit */
+.fmr-logo { --size: 20px; display: grid; grid-template: 100% / 100%; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; }
+.fmr-logo img { width: 100%; height: 100%; }
+.fmr-logo--uber { background: #000; }
+/* The wordmark file has wide margins, so it is drawn larger than its circle. */
+.fmr .fmr-logo--uber img { width: 128%; height: auto; }
+/* The Ola file is mark + dark wordmark: keep only the round mark on the left. */
+.fmr-logo--ola img { object-fit: cover; object-position: left center; }
+.fmr-logo--rapido { background: #fff; }
+.fmr-logo--rapido img { object-fit: contain; }
+
+.fmr-heading { height: 42px; margin: 12px 0 10px; }
+.fmr-title { font-size: 16px; font-weight: 600; line-height: 22px; animation: fmr-in 280ms var(--fmr-enter); }
+.fmr-subtitle { text-wrap: balance; font-size: 13px; line-height: 20px; color: #a0a0a6; animation: fmr-in 280ms var(--fmr-enter); }
+@keyframes fmr-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* Rows */
+.fmr-rows { display: grid; gap: 9px; }
+.fmr .fmr-row {
+  position: relative; display: block; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 14px;
+  background: #141414; text-align: left; transition: scale 160ms var(--fmr-enter);
+}
+.fmr .fmr-row:disabled { cursor: default; opacity: 1; }
+.fmr-track { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.fmr-row::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #2a2a2c; pointer-events: none;
+}
+/* Winner's outline and glow, faded in over the plain border */
+.fmr-row::before {
+  content: ''; position: absolute; inset: -1px; z-index: 1; border-radius: 15px; border: 2px solid var(--brand);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 55%, transparent); opacity: 0; pointer-events: none;
+  transition: opacity 200ms var(--fmr-enter);
+}
+.fmr-row[data-state='won']::before { opacity: 1; }
+
+/* The lane is one slant wider than the row, so 0% is exactly "fully across". */
+.fmr-lane { position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% + var(--fmr-slant)); visibility: hidden; opacity: 0; will-change: transform; }
+.fmr-fill {
+  position: absolute; top: 0; bottom: 0; left: -40px; right: calc(var(--fmr-slant) / 2);
+  transform: skewX(22.93deg); border-right: 2px solid #fff;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) var(--tint-from, 18%), #141414), color-mix(in srgb, var(--brand) var(--tint-to, 30%), #141414));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+/* White is far brighter than the other two at the same mix. */
+.fmr-row[data-app='uber'] { --tint-from: 14%; --tint-to: 23%; }
+.fmr-streaks { position: absolute; inset: 0; overflow: hidden; }
+.fmr-streak { position: absolute; left: 0; width: 100%; height: 2px; will-change: transform; }
+.fmr-streak > span { display: block; height: 100%; border-radius: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 75%, #fff)); }
+.fmr-tab {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 22px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 78%, #141414) 0 10px, color-mix(in srgb, var(--brand) 18%, transparent) 10px, transparent);
+  clip-path: polygon(0 0, 14px 0, 22px 100%, 0 100%);
+}
+
+.fmr-row-content { position: relative; display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 14px 0 15px; transition: opacity 200ms var(--fmr-enter); }
+.fmr-track { transition: opacity 200ms var(--fmr-enter); }
+.fmr-chip { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 11px; background: rgba(255, 255, 255, 0.09); }
+.fmr-chip .fmr-logo { --size: 25px; }
+.fmr-chip .fmr-logo--uber { width: 40px; background: none; border-radius: 0; }
+.fmr .fmr-chip .fmr-logo--uber img { width: 112%; }
+.fmr-row-text { min-width: 0; flex: 1; }
+.fmr-row-name { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.fmr-row-meta { display: block; font-size: 13px; line-height: 17px; color: #b0b0b4; }
+.fmr-row-fare { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fmr-badge { padding: 0 7px; border-radius: 9px; background: #16391f; color: #6fe08a; font-size: 12px; line-height: 18px; animation: fmr-in 240ms var(--fmr-enter); }
+
+.fmr-row[data-state='lost'] .fmr-row-content, .fmr-row[data-state='lost'] .fmr-track { opacity: 0.45; }
+.fmr-row[data-state='off'] .fmr-track { opacity: 0; }
+.fmr-row[data-state='off'] .fmr-chip { opacity: 0.4; }
+.fmr-row[data-state='off'] :is(.fmr-row-name, .fmr-row-meta, .fmr-row-fare) { color: #8c8c92; }
+.fmr-row[data-state='off'] .fmr-row-fare { text-decoration: line-through; }
+
+/* Result, over the same card so the height never changes */
+.fmr-result {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px; text-align: center; visibility: hidden; opacity: 0;
+}
+.fmr-disc {
+  display: grid; place-items: center; width: 108px; height: 108px; margin-bottom: 24px; border-radius: 50%;
+  border: 2.5px solid #4468f2; background: radial-gradient(ellipse 60% 34% at 50% 26%, #33384f, #0c1230);
+  box-shadow: 0 0 18px rgba(68, 104, 242, 0.55); color: #fff;
+}
+.fmr-tick { display: block; width: 64px; height: 64px; overflow: hidden; }
+.fmr-tick svg { display: block; width: 100%; height: 100%; }
+.fmr-booked { font-size: 22px; font-weight: 600; line-height: 28px; }
+.fmr-booked-meta { text-wrap: balance; margin-top: 6px; font-size: 14px; line-height: 20px; color: #b0b0b4; }
+.fmr .fmr-times { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.fmr-time {
+  display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 7px; border: 1px solid #303138; border-radius: 17px;
+  color: #a0a0a6; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.fmr-time[data-first] { border-color: #b9b9be; background: #35363d; color: #fff; font-weight: 600; }
+.fmr-p1 { padding: 0 5px; border-radius: 4px; background: #fff; color: #101014; font-size: 12px; line-height: 17px; font-weight: 700; }
+
+/* Action */
+.fmr .fmr-action {
+  display: block; width: 100%; height: 56px; margin-top: 14px; padding: 0 12px; border: 0; border-radius: 14px;
+  background: var(--fmr-blue); color: #fff; font-size: 16px; font-weight: 600;
+  transition: scale 160ms var(--fmr-enter), background-color 160ms ease-out;
+}
+.fmr .fmr-action[data-kind='cancel'] { background: #1f1f22; }
+.fmr-note { margin-top: 12px; font-size: 12px; line-height: 16px; text-align: center; color: #a0a0a6; }
+
+.fmr :is(.fmr-row, .fmr-action):active:not(:disabled) { scale: 0.97; }
+.fmr .fmr-row:focus-visible { outline: 2px solid var(--fmr-ring); outline-offset: 2px; border-radius: 14px; }
+.fmr .fmr-action:focus-visible { outline: 2px solid var(--fmr-ring); outline-offset: 3px; border-radius: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .fmr .fmr-row:hover:not(:disabled)::after { border-color: #55555b; }
+  .fmr .fmr-action:hover { background: #1d56d8; }
+  .fmr .fmr-action[data-kind='cancel']:hover { background: #2a2a2e; }
+}
+
+/* Narrow phones, or a narrow column */
+@container (max-width: 325px) {
+  .fmr-grid { padding: 12px; }
+  .fmr-ride { gap: 8px; padding-left: 6px; }
+  .fmr .fmr-bike { width: 80px; margin: 0; }
+  .fmr-heading { height: 62px; }
+  .fmr-row-content { gap: 10px; padding: 0 12px 0 14px; }
+  .fmr .fmr-times { gap: 5px; }
+  .fmr-time { gap: 4px; padding: 0 7px 0 4px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fmr :is(.fmr-title, .fmr-subtitle, .fmr-badge) { animation: none; }
+  .fmr :is(.fmr-row, .fmr-action):active:not(:disabled) { scale: none; opacity: 0.8; }
+}

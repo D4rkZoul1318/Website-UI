@@ -1,0 +1,73 @@
+/* Motion bench: the "Cozy road" panel on Explorations. Sits in the shared
+   .explore-live-overlay / .live-tile shell from camera-theme.css. */
+.camera-theme .bench-overlay { padding: var(--space-4); }
+/* Narrow enough that the animation and all its controls fit the screen height. */
+.camera-theme .explore-live-overlay .bench {
+  width: min(100%, max(340px, calc((92dvh - 245px) * 393 / 280)));
+  max-height: 92dvh; color: var(--paper);
+}
+.camera-theme .bench:focus { outline: none; }
+
+.camera-theme .bench-stage { position: relative; aspect-ratio: 393 / 280; }
+.camera-theme .bench-anim { position: absolute; inset: 0; }
+.camera-theme .bench-anim svg { display: block; }
+.camera-theme .bench-note {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); margin: 0; font-size: 1rem; color: var(--paper);
+}
+.camera-theme .bench-note p { margin: 0; color: inherit; }
+
+.camera-theme .bench-controls { padding: var(--space-2) var(--space-5) var(--space-4); }
+
+.camera-theme .bench-scrub input {
+  --thumb: 16px;
+  display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: grab;
+  -webkit-appearance: none; appearance: none; touch-action: none;
+}
+.camera-theme .bench-scrub input:active { cursor: grabbing; }
+.camera-theme .bench-scrub input:disabled { cursor: default; opacity: 0.4; }
+.camera-theme .bench-scrub input:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.camera-theme .bench-scrub input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 / calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--played, 0)) 100% no-repeat rgba(244, 243, 240, 0.4);
+}
+.camera-theme .bench-scrub input::-moz-range-track { height: 3px; background: rgba(244, 243, 240, 0.4); }
+.camera-theme .bench-scrub input::-moz-range-progress { height: 3px; background: var(--accent); }
+.camera-theme .bench-scrub input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: var(--thumb); height: 28px; margin-top: -12.5px;
+  border: 0; border-radius: 2px; background: var(--paper);
+}
+.camera-theme .bench-scrub input::-moz-range-thumb { width: var(--thumb); height: 28px; border: 0; border-radius: 2px; background: var(--paper); }
+.camera-theme .bench-parts { display: grid; grid-template-columns: 1fr 1fr; }
+.camera-theme .bench-parts span { font-family: var(--font-mono); font-size: 12px; line-height: 1; color: rgba(244, 243, 240, 0.7); }
+.camera-theme .bench-parts span + span { padding-left: 6px; border-left: 1px solid rgba(244, 243, 240, 0.4); }
+
+.camera-theme .bench-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+.camera-theme .bench-time { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--paper); }
+.camera-theme .bench-speeds { display: flex; margin-left: auto; }
+.camera-theme .bench-btn {
+  min-width: 44px; min-height: 44px; padding: 0 var(--space-3); border: 1px solid rgba(244, 243, 240, 0.4); border-radius: 2px;
+  background: none; color: var(--paper); font-family: var(--font-mono); font-size: 13px; cursor: pointer;
+  transition: scale 160ms var(--ease-out), background-color 160ms ease-out, color 160ms ease-out;
+}
+.camera-theme .bench-speeds .bench-btn + .bench-btn { margin-left: -1px; }
+.camera-theme .bench-play { min-width: 76px; }
+.camera-theme .bench-btn:disabled { opacity: 0.4; cursor: default; }
+.camera-theme .bench-btn[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+.camera-theme .bench-btn:focus-visible { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .camera-theme .bench-btn:not(:disabled):not([aria-pressed='true']):hover { background: rgba(244, 243, 240, 0.14); }
+}
+
+.camera-theme .bench-about { max-width: none; margin: var(--space-3) 0 0; font-size: 14px; line-height: 1.5; color: rgba(244, 243, 240, 0.85); }
+.camera-theme .bench-about small { display: block; font-size: 12px; color: rgba(244, 243, 240, 0.7); }
+
+.camera-theme .bench .live-unit__bar { padding-block: 0; }
+.camera-theme .bench .live-unit__bar button { min-height: 44px; min-width: 44px; }
+
+@media (max-width: 480px) {
+  .camera-theme .bench-controls { padding-inline: var(--space-4); }
+  .camera-theme .bench .live-unit__bar { padding-inline: var(--space-4); }
+  .camera-theme .bench-speeds { width: 100%; }
+  .camera-theme .bench-speeds .bench-btn { flex: 1; }
+}

@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Home from "./components/home/Home";
 import BobRides from "./components/bob-case-study/BobRides";
+import FastModeCaseStudy from "./components/fast-mode/FastModeCaseStudy";
 import { AboutPage } from "./components/AboutPage";
 import CaseStudy from "./components/CaseStudy";
 import { ExplorationsPage } from "./components/ExplorationsPage";
@@ -46,6 +47,7 @@ export default function App() {
         <Routes>
           <Route path={ROUTES.home} element={<Home />} />
           <Route path={ROUTES.bobRides} element={<BobRides />} />
+          <Route path={ROUTES.fastMode} element={<FastModeCaseStudy />} />
           <Route path={ROUTES.about} element={<AboutPage />} />
           <Route path={ROUTES.caseStudy} element={<CaseStudy />} />
           <Route path={ROUTES.explorations} element={<ExplorationsPage />} />

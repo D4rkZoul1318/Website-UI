@@ -8,7 +8,11 @@ import { Footer } from './home/Footer';
 const experience = [
   {
     role: 'Product Designer', company: 'Bob Rides', duration: 'Freelance Sep 2025 – Sep 2026 · Full-time Sep 2026 – Present',
-    bullets: ['Redesigned icons for the Bob Rides platform, focusing on creating a unique yet highly user-friendly visual language.'],
+    bullets: [
+      'Designed the vehicle selection interface end to end, including a custom 3D icon system for dark and light modes.',
+      'Maintain the design system and audit the onboarding, sign-in and vehicle selection flows.',
+      'Design Fast Mode and its motion, from the race loader to the booked screen.',
+    ],
   },
   {
     role: '3D Modeler, Intern', company: 'UC Riverside, Dept. of Paleontology', duration: '6 months',

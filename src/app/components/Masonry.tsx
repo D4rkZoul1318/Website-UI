@@ -53,7 +53,9 @@ interface MasonryItem {
   category: string;
   height: number;
   caption?: string;
-  live?: 'rewind' | 'octopus';
+  /** background-position of the tile image, for art whose subject is off-centre. */
+  focal?: string;
+  live?: 'rewind' | 'octopus' | 'cozy-road';
 }
 
 interface MasonryProps {
@@ -196,7 +198,7 @@ const Masonry = ({
           onMouseEnter={e => handleMouseEnter(e, item)}
           onMouseLeave={e => handleMouseLeave(e, item)}
         >
-          <div className="item-img" style={{ backgroundImage: `url(${item.img})` }}>
+          <div className="item-img" style={{ backgroundImage: `url(${item.img})`, backgroundPosition: item.focal }}>
             <div
               className="item-overlay"
               style={{

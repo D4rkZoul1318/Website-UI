@@ -304,14 +304,45 @@
 .vf-home .vf-project-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: start; }
 .vf-home .vf-project-media { grid-column: span 12; }
 .vf-home .vf-project-frame {
-  display: block; position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: 2px;
+  display: block; position: relative; width: 100%; aspect-ratio: 4/3;
+}
+.vf-home .vf-project-clip {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 2px;
   background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper-band) 100%);
 }
 .vf-home .vf-project-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .vf-home .vf-project-frame video { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
-.vf-home .vf-project-frame::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: radial-gradient(circle at 100% 100%, var(--paper-warm) 0%, rgba(235, 233, 228, 0.92) 35%, rgba(235, 233, 228, 0.55) 55%, transparent 78%);
+/* Phone recordings stay whole, on the recording's own dark ground. */
+.vf-home .vf-project-clip.is-portrait { background: #0a0a0a; }
+.vf-home .vf-project-clip.is-portrait .vf-project-num { color: rgba(255, 255, 255, 0.08); }
+.vf-home .vf-project-frame:has(.is-portrait) :is(.vf-project-tag-tl, .vf-project-tag-tr, .vf-project-tag-bl) { color: rgba(255, 255, 255, 0.72); }
+/* Focus pull. The ticks sit outside the clip and close in on the project in
+   focus; the others soften. Copy only dims, unblurred, to the point where its
+   lightest text still has 4.5:1 contrast. */
+.vf-home .vf-focus-tick {
+  position: absolute; width: 18px; height: 18px; border: 0 solid var(--ink); pointer-events: none;
+  transition: transform 240ms var(--ease-out);
+}
+.vf-home .vf-focus-tick.tl { top: -10px; left: -10px; border-width: 1px 0 0 1px; --in: 6px, 6px; }
+.vf-home .vf-focus-tick.tr { top: -10px; right: -10px; border-width: 1px 1px 0 0; --in: -6px, 6px; }
+.vf-home .vf-focus-tick.bl { bottom: -10px; left: -10px; border-width: 0 0 1px 1px; --in: 6px, -6px; }
+.vf-home .vf-focus-tick.br { bottom: -10px; right: -10px; border-width: 0 1px 1px 0; --in: -6px, -6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .vf-home .is-sharp .vf-focus-tick { transform: translate(var(--in)); }
+}
+.vf-home .vf-project-row .vf-project-frame {
+  transition: scale 160ms var(--ease-out), opacity 240ms var(--ease-out), filter 240ms var(--ease-out);
+}
+/* Clears the ticks. */
+.vf-home .vf-project-row .vf-project-frame:focus-visible { outline-offset: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .vf-home .vf-project-row .vf-project-frame:hover:not(:focus-visible) { outline: none; }
+  .vf-home .vf-project-row .vf-project-copy > * { transition: opacity 240ms var(--ease-out); }
+  .vf-home .is-soft .vf-project-frame { opacity: 0.55; filter: blur(3px); }
+  .vf-home .is-soft .vf-project-copy > * { opacity: 0.88; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .vf-home .is-soft .vf-project-frame { filter: none; }
 }
 .vf-home .vf-media-fallback { width: 100%; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; background: var(--paper-warm); }
 .vf-home .vf-project-frame .vf-media-fallback { position: absolute; inset: 0; aspect-ratio: auto; }

@@ -338,7 +338,7 @@ export default function CaseStudy() {
                 <p>What should have taken seconds took 10–15 minutes, and for students less familiar with technology, it was impossible without help.</p>
               </Reveal>
               <Reveal variant="scale" className="spec-plate">
-                <div className="spec-row"><span className="spec-label">Average time to find results</span><span className="spec-value">15 min</span></div>
+                <div className="spec-row"><span className="spec-label">Typical time to find results, as I saw it</span><span className="spec-value">15 min</span></div>
                 <div className="spec-row"><span className="spec-label">Columns in the original marks table</span><span className="spec-value">12</span></div>
                 <div className="spec-row"><span className="spec-label">Back buttons on the original portal</span><span className="spec-value">0</span></div>
               </Reveal>
@@ -474,7 +474,7 @@ export default function CaseStudy() {
             <Reveal as="h2">Concept Validation</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>Before finalising the redesign, the prototype was reviewed by five university students through guided walkthroughs. Because the prototype was not fully interactive, the sessions focused on whether participants could understand the information architecture, predict navigation paths, and locate key academic tasks without assistance.</p>
-              <p style={{ marginTop: 'var(--space-4)' }}>Participants consistently found the redesigned structure easier to understand than the existing UUCMS portal. While several improvements were identified during these walkthroughs, the feedback confirmed that organising the interface around student goals rather than administrative categories significantly improved the overall experience.</p>
+              <p style={{ marginTop: 'var(--space-4)' }}>Participants consistently found the redesigned structure easier to understand than the existing UUCMS portal. They also pointed out several improvements. That feedback supported organising the interface around student goals rather than administrative categories.</p>
             </Reveal>
             <Reveal variant="scale" className="facts-row facts-row--four" style={{ marginTop: 'var(--space-7)' }}>
               <div><span className="meta-label">Participants</span><span className="meta-value">5 Students</span></div>
