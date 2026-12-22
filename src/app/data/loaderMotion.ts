@@ -31,8 +31,6 @@ export const LOADER_CLIPS: MotionClip[] = [
   { slug: "best-fare-lock", title: "Best fare lock", note: "Four fares appear, then the best one is picked out.", round: "Small moments", width: 480, height: 1040 },
   { slug: "welcome-four", title: "Four become one", note: "Four ride apps come together and turn into bob.", round: "Small moments", width: 480, height: 1040, final: true },
 
-  { slug: "gta-neon", title: "Neon stage", note: "The first idea, a neon grid with sparkles around the prize.", round: "GTA loaders", width: 480, height: 1040 },
-  { slug: "gta-vector", title: "Auto at sunset", note: "A blue auto in front of a sunset skyline, with sparkles around the prize.", round: "GTA loaders", width: 480, height: 1040 },
   { slug: "gta-coin-curtain", title: "Coin curtain", note: "Coins rain down in front of a stage curtain.", round: "GTA coins", width: 480, height: 1040 },
   { slug: "gta-coin-counter", title: "Rolling counter", note: "The coin rolls in and the number counts up to 15.", round: "GTA coins", width: 480, height: 1040 },
   { slug: "gta-coin-flip", title: "Friend to coin", note: "A friend finishes a ride and their picture flips into a coin.", round: "GTA coins", width: 480, height: 764 },

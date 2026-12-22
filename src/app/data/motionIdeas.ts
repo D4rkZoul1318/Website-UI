@@ -41,7 +41,6 @@ function idea(slug: string, title: string, shows: string, start: number, caption
 export const MOTION_IDEAS: MotionIdea[] = [
   idea('cozy-road', 'Cozy road', 'cozy-road-santa', 3, 'Santa skipped the reindeer. Scrub his ride.'),
   idea('finding-a-ride', 'Finding a ride', 'finding-auto', 0),
-  idea('gta-loaders', 'GTA loaders', 'gta-vector', 0.5),
   idea('race-loaders', 'Race loaders', 'race-rev-dial', 2.5),
   idea('gta-prizes', 'GTA prizes', 'gta-prize-orbit', 1),
   idea('santa', 'A gift from Santa', 'santa-took-auto', 3),
