@@ -7,10 +7,7 @@ export function Hero() {
 
   return (
     <section id="top" className="vf-hero" data-testid="hero-section">
-      <h1 className="vf-hero-headline">
-        <span>Sohum</span>
-        <span>Bhatnagar</span>
-      </h1>
+      <h1 className="vf-hero-headline">Sohum Bhatnagar</h1>
 
       <figure className="vf-hero-portrait">
         <span className="vf-hero-tick tl" aria-hidden="true"></span>

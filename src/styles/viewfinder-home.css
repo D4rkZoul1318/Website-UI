@@ -190,13 +190,12 @@
 
 /* ---- Hero -------------------------------------------------------------- */
 /* Person first: name, face, then what I do. No product work on this screen. */
-.vf-home .vf-hero { position: relative; display: grid; gap: 24px; padding: 104px 24px 56px; }
+.vf-home .vf-hero { position: relative; display: grid; gap: 24px; padding: 96px 24px 56px; }
 .vf-home .vf-hero-headline {
-  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.045em; line-height: 0.86;
-  font-size: clamp(3.6rem, 17.5vw, 7rem); font-variation-settings: "opsz" 72;
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1;
+  font-size: clamp(2rem, 10.25vw, 4rem); font-variation-settings: "opsz" 72;
 }
-.vf-home .vf-hero-headline span { display: block; }
-.vf-home .vf-hero-portrait { position: relative; width: 200px; aspect-ratio: 4 / 5; margin: 12px 8px 8px; }
+.vf-home .vf-hero-portrait { position: relative; width: 220px; aspect-ratio: 4 / 5; margin: 12px 8px 8px; }
 .vf-home .vf-hero-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vf-home .vf-hero-tick { position: absolute; width: 18px; height: 18px; border: 0 solid var(--ink); animation: vf-focus-lock 280ms var(--ease-out) 120ms backwards; }
 .vf-home .vf-hero-tick.tl { top: -8px; left: -8px; border-width: 1px 0 0 1px; --out: -10px, -10px; }
@@ -209,12 +208,13 @@
 .vf-home .vf-hero-aside { margin-top: 12px; font-size: 1.0625rem; line-height: 1.5; max-width: 42ch; color: var(--ink-60); }
 @media (min-width: 900px) {
   .vf-home .vf-hero {
-    grid-template-columns: minmax(0, 1fr) clamp(260px, 23vw, 320px); column-gap: 64px; row-gap: 40px;
-    min-height: 100vh; min-height: 100svh; align-content: space-between; padding: 128px 24px 56px;
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 400px); column-gap: 80px; row-gap: 20px;
+    padding: 160px 9vw 120px;
   }
-  .vf-home .vf-hero-headline { grid-column: 1; font-size: min(14.4vw, 27vh, 17rem); }
-  .vf-home .vf-hero-copy { grid-column: 1; grid-row: 2; align-self: end; }
-  .vf-home .vf-hero-portrait { grid-column: 2; grid-row: 1 / span 2; width: 100%; margin: 0; align-self: end; }
+  .vf-home .vf-hero-headline { grid-column: 1; align-self: end; }
+  .vf-home .vf-hero-copy { grid-column: 1; grid-row: 2; }
+  .vf-home .vf-hero-statement { margin-top: 20px; max-width: 30ch; }
+  .vf-home .vf-hero-portrait { grid-column: 2; grid-row: 1 / span 2; width: 100%; margin: 0; align-self: center; }
 }
 .vf-home .vf-wrap { position: relative; z-index: 1; padding: 0 24px; }
 .vf-home .vf-eyebrow { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
