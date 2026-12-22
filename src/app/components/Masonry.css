@@ -5,7 +5,7 @@
 }
 .item-wrapper {
   position: absolute;
-  will-change: transform, width, height, opacity;
+  will-change: transform, opacity;
   padding: 6px;
   cursor: pointer;
   top: 0;
