@@ -215,7 +215,7 @@ const motionItems: MasonryItem[] = MOTION_IDEAS.map((idea, i) => ({
   title: idea.title,
   caption: idea.caption,
   category: 'Motion',
-  height: idea.height,
+  ratio: idea.ratio,
   motion: idea,
 }));
 

@@ -9,8 +9,8 @@ export type MotionIdea = {
   slug: string;
   title: string;
   caption: string;
-  /** Masonry height of the tile. */
-  height: number;
+  /** Width over height of the tile clip, so the tile takes its shape. */
+  ratio: number;
   /** Second of the tile clip that its poster shows, so playing starts from the poster. */
   start: number;
   versions: MotionVersion[];
@@ -27,28 +27,29 @@ const versionsIn = (group: string, clips: MotionClip[]): MotionVersion[] =>
 
 const VERSIONS = [...versionsIn('loaders', LOADER_CLIPS), ...versionsIn('headers', HEADER_CLIPS)];
 
-function idea(slug: string, title: string, shows: string, height: number, start: number, caption?: string): MotionIdea {
+function idea(slug: string, title: string, shows: string, start: number, caption?: string): MotionIdea {
   const versions = VERSIONS.filter((version) => version.round === title);
+  const opensAt = versions.findIndex((version) => version.slug === shows);
   return {
-    slug, title, height, start, versions,
+    slug, title, start, versions, opensAt,
+    ratio: versions[opensAt].width / versions[opensAt].height,
     caption: caption ?? `${versions.length} versions`,
-    opensAt: versions.findIndex((version) => version.slug === shows),
   };
 }
 
-/** Tile clips are /public/motion/tiles/<slug>.{mp4,webp}, cropped to the artwork. */
+/** Tile clips are /public/motion/tiles/<slug>.{mp4,webp}, the opening version in full. */
 export const MOTION_IDEAS: MotionIdea[] = [
-  idea('cozy-road', 'Cozy road', 'cozy-road-santa', 480, 3, 'Santa skipped the reindeer. Scrub his ride.'),
-  idea('finding-a-ride', 'Finding a ride', 'finding-auto', 480, 0),
-  idea('gta-loaders', 'GTA loaders', 'gta-vector', 840, 0.5),
-  idea('race-loaders', 'Race loaders', 'race-rev-dial', 620, 2.5),
-  idea('gta-prizes', 'GTA prizes', 'gta-prize-orbit', 560, 1),
-  idea('santa', 'A gift from Santa', 'santa-took-auto', 680, 3),
-  idea('gta-draw', 'GTA draw', 'gta-halo-spin', 560, 1.5),
-  idea('diwali', 'Diwali', 'diwali-lights-on', 520, 4),
-  idea('gta-coins', 'GTA coins', 'gta-coin-curtain', 620, 3),
-  idea('small-moments', 'Small moments', 'payment-done', 560, 2, '7 animations'),
-  idea('paper-town', 'Paper town', 'nutcracker-waves', 620, 1),
-  idea('gifts-in-header', 'Gifts in the header', 'gift-tree-open', 500, 2.9),
-  idea('while-you-wait', 'While you wait', 'gift-cta-button', 600, 3),
+  idea('cozy-road', 'Cozy road', 'cozy-road-santa', 3, 'Santa skipped the reindeer. Scrub his ride.'),
+  idea('finding-a-ride', 'Finding a ride', 'finding-auto', 0),
+  idea('gta-loaders', 'GTA loaders', 'gta-vector', 0.5),
+  idea('race-loaders', 'Race loaders', 'race-rev-dial', 2.5),
+  idea('gta-prizes', 'GTA prizes', 'gta-prize-orbit', 1),
+  idea('santa', 'A gift from Santa', 'santa-took-auto', 3),
+  idea('gta-draw', 'GTA draw', 'gta-halo-spin', 1.6),
+  idea('diwali', 'Diwali', 'diwali-lights-on', 4),
+  idea('gta-coins', 'GTA coins', 'gta-coin-curtain', 3),
+  idea('small-moments', 'Small moments', 'payment-done', 2, '7 animations'),
+  idea('paper-town', 'Paper town', 'nutcracker-waves', 1),
+  idea('gifts-in-header', 'Gifts in the header', 'gift-tree-open', 2.9),
+  idea('while-you-wait', 'While you wait', 'gift-cta-button', 3),
 ];
