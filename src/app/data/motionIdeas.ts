@@ -38,10 +38,10 @@ function idea(slug: string, title: string, shows: string, height: number, start:
 
 /** Tile clips are /public/motion/tiles/<slug>.{mp4,webp}, cropped to the artwork. */
 export const MOTION_IDEAS: MotionIdea[] = [
+  idea('cozy-road', 'Cozy road', 'cozy-road-santa', 480, 3, 'Santa skipped the reindeer. Scrub his ride.'),
   idea('finding-a-ride', 'Finding a ride', 'finding-auto', 480, 0),
   idea('race-loaders', 'Race loaders', 'race-rev-dial', 620, 2.5),
   idea('santa', 'A gift from Santa', 'santa-took-auto', 680, 3),
-  idea('cozy-road', 'Cozy road', 'cozy-road-santa', 480, 3, 'Santa skipped the reindeer. Scrub his ride.'),
   idea('diwali', 'Diwali', 'diwali-lights-on', 520, 4),
   idea('lighting-the-tree', 'Lighting the tree', 'honk-lights', 540, 3),
   idea('small-moments', 'Small moments', 'payment-done', 560, 2, '7 animations'),
