@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Masonry from './Masonry';
+import type { MasonryItem } from './Masonry';
 import { ScrollToTop } from './ScrollToTop';
 import { PhotoBurst } from './PhotoBurst';
 import { HolographicCard } from './HolographicCard';
-import { MotionBench } from './MotionBench';
+import { MotionPanel } from './MotionPanel';
+import { MOTION_IDEAS } from '../data/motionIdeas';
+import type { MotionIdea } from '../data/motionIdeas';
 import { useLockPage } from './camera/useLockPage';
 import { Reveal } from './camera/Reveal';
 import { Nav } from './home/Nav';
@@ -80,7 +83,7 @@ function LiveProjectPanel({ kind, onClose }: { kind: LiveKind; onClose: () => vo
   );
 }
 
-const allItems = [
+const workItems: MasonryItem[] = [
   {
     id: 1,
     img: 'https://cdna.artstation.com/p/assets/images/images/088/801/282/large/sohum-group-8.jpg?1749204965',
@@ -158,17 +161,6 @@ const allItems = [
     live: 'octopus' as const,
   },
   {
-    id: 15,
-    img: '/images/explorations/cozy-road.webp',
-    url: '',
-    title: 'Cozy road',
-    caption: 'Santa skipped the reindeer. Scrub his ride.',
-    category: 'UI/UX',
-    height: 480,
-    focal: '12% center',
-    live: 'cozy-road' as const,
-  },
-  {
     id: 9,
     img: '/images/about/eagle.webp',
     url: '',
@@ -215,7 +207,25 @@ const allItems = [
   },
 ];
 
-const categories = ['All', '3D', 'Graphic Design', 'Catalogue', 'UI/UX', 'Photography', 'Play'];
+const motionItems: MasonryItem[] = MOTION_IDEAS.map((idea, i) => ({
+  id: 101 + i,
+  img: `/motion/tiles/${idea.slug}.webp`,
+  clip: `/motion/tiles/${idea.slug}.mp4#t=${idea.start}`,
+  url: '',
+  title: idea.title,
+  caption: idea.caption,
+  category: 'Motion',
+  height: idea.height,
+  motion: idea,
+}));
+
+/** Everything, with the motion tiles spread evenly through the rest. */
+const allItems = workItems.flatMap((item, i) => {
+  const upTo = (n: number) => Math.floor((n * motionItems.length) / workItems.length);
+  return [item, ...motionItems.slice(upTo(i), upTo(i + 1))];
+});
+
+const categories = ['All', 'Motion', '3D', 'Graphic Design', 'Catalogue', 'UI/UX', 'Photography', 'Play'];
 
 function initialFilter() {
   const requested = new URLSearchParams(window.location.search).get('filter');
@@ -225,11 +235,12 @@ function initialFilter() {
 export function ExplorationsPage() {
   const [active, setActive] = useState(initialFilter);
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const [activeLive, setActiveLive] = useState<LiveKind | 'cozy-road' | null>(null);
+  const [activeLive, setActiveLive] = useState<LiveKind | null>(null);
+  const [activeMotion, setActiveMotion] = useState<MotionIdea | null>(null);
 
   useEffect(() => { document.title = 'Explorations, Sohum Bhatnagar'; }, []);
 
-  const filtered = active === 'All' ? allItems : allItems.filter(i => i.category === active);
+  const filtered = active === 'All' ? allItems : active === 'Motion' ? motionItems : workItems.filter(i => i.category === active);
 
   return (
     <div className="camera-theme">
@@ -276,16 +287,18 @@ export function ExplorationsPage() {
                   hoverScale={0.97}
                   blurToFocus={true}
                   stagger={0.06}
+                  clipsPaused={activeMotion !== null || activeLive !== null || lightbox !== null}
                   onItemClick={(item) => {
-                    if (item.live) setActiveLive(item.live);
+                    if (item.motion) setActiveMotion(item.motion);
+                    else if (item.live) setActiveLive(item.live);
                     else if (item.url) window.open(item.url, '_blank', 'noopener');
                     else setLightbox(item.img);
                   }}
                 />
               )}
             </PhotoBurst>
-            {activeLive === 'cozy-road' && <MotionBench onClose={() => setActiveLive(null)} />}
-            {activeLive && activeLive !== 'cozy-road' && (
+            {activeMotion && <MotionPanel idea={activeMotion} onClose={() => setActiveMotion(null)} />}
+            {activeLive && (
               <LiveProjectPanel kind={activeLive} onClose={() => setActiveLive(null)} />
             )}
           </div>

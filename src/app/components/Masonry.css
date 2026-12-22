@@ -43,3 +43,15 @@
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
+
+/* Sits over the tile image and stays hidden until its first frame is ready. */
+.item-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  opacity: 0;
+}
+.item-clip.has-played { opacity: 1; }

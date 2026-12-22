@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import type { MotionIdea } from '../data/motionIdeas';
 import './Masonry.css';
 
 const useMedia = (queries: string[], values: number[], defaultValue: number) => {
@@ -45,7 +46,7 @@ const preloadImages = async (urls: string[]) => {
   })));
 };
 
-interface MasonryItem {
+export interface MasonryItem {
   id: number;
   img: string;
   url: string;
@@ -55,7 +56,10 @@ interface MasonryItem {
   caption?: string;
   /** background-position of the tile image, for art whose subject is off-centre. */
   focal?: string;
-  live?: 'rewind' | 'octopus' | 'cozy-road';
+  live?: 'rewind' | 'octopus';
+  /** Clip that plays over the tile image, starting on the same frame. */
+  clip?: string;
+  motion?: MotionIdea;
 }
 
 interface MasonryProps {
@@ -68,6 +72,8 @@ interface MasonryProps {
   hoverScale?: number;
   blurToFocus?: boolean;
   colorShiftOnHover?: boolean;
+  /** Holds the tile clips still, e.g. while an overlay covers the grid. */
+  clipsPaused?: boolean;
   onItemClick?: (item: MasonryItem) => void;
 }
 
@@ -82,6 +88,7 @@ const Masonry = ({
   scaleOnHover = true,
   hoverScale = 0.95,
   blurToFocus = true,
+  clipsPaused = false,
   onItemClick,
 }: MasonryProps) => {
   const columns = useMedia(
@@ -169,11 +176,41 @@ const Masonry = ({
     prevIdsRef.current = new Set(grid.map((item) => item.id));
   }, [grid, imagesReady, skipBlur]);
 
+  // One tile clip plays at a time: the hovered or focused tile, or on touch
+  // screens the tile crossing the middle of the screen.
+  const [playingId, setPlayingId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (clipsPaused || playingId === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const video = containerRef.current?.querySelector<HTMLVideoElement>(`[data-key="${playingId}"] video`);
+    if (!video) return;
+    // Rejects when pause() interrupts it or autoplay is refused; the tile image stays.
+    video.play().catch(() => {});
+    return () => video.pause();
+  }, [playingId, clipsPaused]);
+
+  useEffect(() => {
+    if (hasMouse() || !imagesReady) return;
+    const crossing = new Set<number>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const id = Number((entry.target as HTMLElement).dataset.key);
+        if (entry.isIntersecting) crossing.add(id);
+        else crossing.delete(id);
+      });
+      setPlayingId((current) => (current !== null && crossing.has(current) ? current : [...crossing][0] ?? null));
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    containerRef.current?.querySelectorAll('video').forEach((video) => observer.observe(video.closest('[data-key]')!));
+    return () => observer.disconnect();
+  }, [grid, imagesReady]);
+
   const handleMouseEnter = (_: React.MouseEvent, item: any) => {
+    if (hasMouse()) setPlayingId(item.id);
     if (scaleOnHover && hasMouse()) gsap.to(`[data-key="${item.id}"]`, { scale: hoverScale, duration: 0.3, ease: 'power2.out' });
   };
 
   const handleMouseLeave = (_: React.MouseEvent, item: any) => {
+    if (hasMouse()) setPlayingId(null);
     if (scaleOnHover) gsap.to(`[data-key="${item.id}"]`, { scale: 1, duration: 0.3, ease: 'power2.out' });
   };
 
@@ -195,10 +232,18 @@ const Masonry = ({
           onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(item); }
           }}
+          onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setPlayingId(item.id); }}
+          onBlur={() => { if (hasMouse()) setPlayingId(null); }}
           onMouseEnter={e => handleMouseEnter(e, item)}
           onMouseLeave={e => handleMouseLeave(e, item)}
         >
           <div className="item-img" style={{ backgroundImage: `url(${item.img})`, backgroundPosition: item.focal }}>
+            {item.clip && (
+              <video
+                className="item-clip" src={item.clip} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
+                onPlaying={(e) => e.currentTarget.classList.add('has-played')}
+              />
+            )}
             <div
               className="item-overlay"
               style={{
