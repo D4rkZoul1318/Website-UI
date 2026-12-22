@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
@@ -7,8 +7,8 @@ import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { ROUTES } from '../../routes';
 import { fastModeIterations } from '../../data/fastModeIterations';
 import { Lead } from '../story/Lead';
-import { MotionToggle } from '../story/Piece';
 import { Strip } from '../story/Strip';
+import { TapClip } from '../story/TapClip';
 import { FastModeRace } from './FastModeRace';
 
 const NAV_SECTIONS: readonly NavSection[] = [
@@ -45,101 +45,17 @@ const changes = [
   { what: 'Row merge', before: '360 ms', after: '280 ms' },
 ];
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-interface PhoneVideoProps {
-  name: string;
-  label: string;
-  width: number;
-  height: number;
-  /** Whether it should be playing now. The parent decides. */
-  playing: boolean;
-  onToggle: () => void;
-  /** The browser refused to autoplay, for example in low power mode. */
-  onBlocked: () => void;
-  onVisible: (visible: boolean) => void;
-  children?: React.ReactNode;
-}
-
-function PhoneVideo({ name, label, width, height, playing, onToggle, onBlocked, onVisible, children }: PhoneVideoProps) {
-  const ref = useRef<HTMLVideoElement>(null);
+function FlowVideo() {
   const [failed, setFailed] = useState(false);
-  const callbacks = useRef({ onBlocked, onVisible });
-  callbacks.current = { onBlocked, onVisible };
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => callbacks.current.onVisible(entry.isIntersecting),
-      { threshold: 0.35 }
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    if (!playing) {
-      video.pause();
-      return;
-    }
-    video.play().catch((error: DOMException) => {
-      if (error.name === 'NotAllowedError') callbacks.current.onBlocked();
-    });
-  }, [playing]);
-
+  const label = 'Fast Mode race, ending with a ride booked on Uber';
   return (
     <figure className="fm-video">
       <div className="media-frame">
-        {failed ? (
-          <MediaFallback label={label} ratio={`${width}/${height}`} />
-        ) : (
-          <video
-            ref={ref}
-            src={`/videos/fast-mode/${name}.mp4`}
-            poster={`/images/fast-mode/${name}.webp`}
-            width={width}
-            height={height}
-            style={{ aspectRatio: `${width}/${height}` }}
-            muted
-            playsInline
-            loop
-            preload="none"
-            aria-label={label}
-            onError={() => setFailed(true)}
-          />
-        )}
+        {failed
+          ? <MediaFallback label={label} ratio="624/1352" />
+          : <TapClip src="/videos/fast-mode/flow.mp4" poster="/images/fast-mode/flow.webp" width={624} height={1352} label={label} onError={() => setFailed(true)} />}
       </div>
-      {!failed && (
-        <button type="button" className="fm-button" onClick={onToggle} aria-label={`${playing ? 'Pause' : 'Play'}: ${label}`}>
-          <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-            {playing ? <path d="M2 1h3v10H2zM7 1h3v10H7z" /> : <path d="M2 1l9 5-9 5z" />}
-          </svg>
-          {playing ? 'Pause' : 'Play'}
-        </button>
-      )}
-      {children}
     </figure>
-  );
-}
-
-function FlowVideo() {
-  const [paused, setPaused] = useState(prefersReducedMotion);
-  const [visible, setVisible] = useState(false);
-  const playing = visible && !paused;
-  return (
-    <PhoneVideo
-      name="flow"
-      label="Fast Mode race, ending with a ride booked on Uber"
-      width={624}
-      height={1352}
-      playing={playing}
-      onToggle={() => setPaused(playing)}
-      onBlocked={() => setPaused(true)}
-      onVisible={setVisible}
-    />
   );
 }
 
@@ -194,7 +110,6 @@ export default function FastModeCaseStudy() {
             <div className="story-row">
               {chapter(2).map((piece) => <Lead key={piece.id} piece={piece} caption />)}
             </div>
-            <div className="story-toggle"><MotionToggle /></div>
           </div>
         </section>
 

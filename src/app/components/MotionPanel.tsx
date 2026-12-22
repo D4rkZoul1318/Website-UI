@@ -3,39 +3,21 @@ import { createPortal } from 'react-dom';
 import type { MotionIdea, MotionVersion } from '../data/motionIdeas';
 import { CozyRoadPlayer } from './CozyRoadPlayer';
 import { Reveal } from './camera/Reveal';
+import { TapClip } from './story/TapClip';
 import { useLockPage } from './camera/useLockPage';
 
 function VersionClip({ version, count }: { version: MotionVersion; count: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    // Rejects when autoplay is refused; the poster and Play button stay.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) videoRef.current?.play().catch(() => {});
-  }, []);
-
-  const toggle = () => {
-    const video = videoRef.current!;
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
-  };
-
   return (
     <>
       <div className="motion-stage">
-        <video
-          ref={videoRef} src={version.src} poster={version.poster} width={version.width} height={version.height}
-          muted loop playsInline preload="auto" aria-label={version.note}
-          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)}
-        />
+        {failed
+          ? <p className="bench-note" role="alert">The clip didn’t load.</p>
+          : <TapClip overlay src={version.src} poster={version.poster} width={version.width} height={version.height} label={version.title} onError={() => setFailed(true)} />}
       </div>
       <div className="motion-about">
         <p><b>{version.title}</b> {version.note}</p>
         <span className="motion-count">{count}</span>
-        {failed
-          ? <span className="motion-failed" role="alert">The clip didn’t load.</span>
-          : <button type="button" className="bench-btn bench-play" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>}
       </div>
     </>
   );
@@ -76,6 +58,12 @@ export function MotionPanel({ idea, onClose }: { idea: MotionIdea; onClose: () =
         return;
       }
       const panel = panelRef.current;
+      // Space pauses and plays, unless a control with its own use for it has focus.
+      if (e.key === ' ' && focused === panel) {
+        e.preventDefault();
+        panel?.querySelector<HTMLElement>('.tap-clip')?.click();
+        return;
+      }
       if (e.key !== 'Tab' || !panel) return;
       const stops = Array.from(panel.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled)'));
       const first = stops[0];

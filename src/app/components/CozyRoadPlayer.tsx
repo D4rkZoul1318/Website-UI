@@ -5,7 +5,6 @@ const SRC = '/lottie/cozy-road-santa.json';
 const FPS = 60;
 const TOTAL = 1440;
 const LOOP_START = 720; // 0-720 is the intro and plays once
-const STILL_FRAME = 570; // Santa mid-ride, same frame as the grid tile
 const SPEEDS = [0.25, 0.5, 1];
 
 const seconds = (frame: number) => (frame / FPS).toFixed(2);
@@ -52,9 +51,8 @@ export function CozyRoadPlayer({ count }: { count: string }) {
       });
       animRef.current = anim;
       const ready = () => {
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        show(reduced ? STILL_FRAME : 0);
-        setPlaying(!reduced);
+        show(0);
+        setPlaying(true);
         setStatus('ready');
       };
       if (anim.isLoaded) ready();
@@ -87,7 +85,12 @@ export function CozyRoadPlayer({ count }: { count: string }) {
   return (
     <>
       <div className="motion-stage bench-stage">
-        <div ref={stageRef} className="bench-anim" role="img" aria-label="Santa rides a red motorbike down a snowy, tree-shaped road." />
+        <button
+          type="button" className="tap-clip bench-tap" disabled={!ready} onClick={() => setPlaying((p) => !p)}
+          aria-label={`${playing ? 'Pause' : 'Play'}: Santa rides a red motorbike down a snowy, tree-shaped road`}
+        >
+          <span ref={stageRef} className="bench-anim" />
+        </button>
         {status === 'loading' && <p className="bench-note" role="status">Loading animation…</p>}
         {status === 'error' && (
           <div className="bench-note" role="alert">
@@ -125,9 +128,6 @@ export function CozyRoadPlayer({ count }: { count: string }) {
           <div className="bench-parts" aria-hidden="true"><span>Intro</span><span>Loop</span></div>
         </div>
         <div className="bench-row">
-          <button type="button" className="bench-btn bench-play" disabled={!ready} onClick={() => setPlaying((p) => !p)}>
-            {playing ? 'Pause' : 'Play'}
-          </button>
           <span className="bench-time"><span ref={timeRef}>0.00</span> / {seconds(TOTAL)} s</span>
           <div className="bench-speeds" role="group" aria-label="Playback speed">
             {SPEEDS.map((s) => (

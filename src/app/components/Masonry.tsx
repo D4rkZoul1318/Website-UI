@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { MotionIdea } from '../data/motionIdeas';
+import { suspendMotion, watchClip } from './story/playback';
 import './Masonry.css';
 
 const useMedia = (queries: string[], values: number[], defaultValue: number) => {
@@ -176,24 +177,20 @@ const Masonry = ({
     prevIdsRef.current = new Set(grid.map((item) => item.id));
   }, [grid, imagesReady, skipBlur]);
 
-  // Tile clips play by themselves while they are on screen.
+  // Tile clips play by themselves while they are on screen. The tiles only
+  // exist once the grid has been measured, which can be after the images load.
+  const hasTiles = grid.length > 0;
   useEffect(() => {
-    if (clipsPaused || !imagesReady || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!hasTiles || !imagesReady) return;
     const videos = Array.from(containerRef.current?.querySelectorAll('video') ?? []);
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        const video = target as HTMLVideoElement;
-        // Rejects when pause() interrupts it or autoplay is refused; the tile image stays.
-        if (isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      });
-    }, { rootMargin: '100px 0px' });
-    videos.forEach((video) => observer.observe(video));
-    return () => {
-      observer.disconnect();
-      videos.forEach((video) => video.pause());
-    };
-  }, [items, imagesReady, clipsPaused]);
+    const stops = videos.map((video) => watchClip(video));
+    return () => stops.forEach((stop) => stop());
+  }, [items, hasTiles, imagesReady]);
+
+  useEffect(() => {
+    suspendMotion(clipsPaused);
+    return () => suspendMotion(false);
+  }, [clipsPaused]);
 
   const handleMouseEnter = (_: React.MouseEvent, item: any) => {
     if (scaleOnHover && hasMouse()) gsap.to(`[data-key="${item.id}"]`, { scale: hoverScale, duration: 0.3, ease: 'power2.out' });

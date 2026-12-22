@@ -9,13 +9,13 @@
   position: relative; display: flex; align-items: center; justify-content: center;
   height: clamp(220px, 92dvh - 390px, 480px); background: #000;
 }
+.camera-theme .motion-stage .tap-clip { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .camera-theme .motion-stage video { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
 
 .camera-theme .motion-about { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5) var(--space-2); }
 .camera-theme .motion-about p { flex: 1; max-width: none; margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244, 243, 240, 0.85); }
 .camera-theme .motion-about b { margin-right: 4px; font-weight: 600; color: var(--paper); }
 .camera-theme .motion-count { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; color: rgba(244, 243, 240, 0.7); }
-.camera-theme .motion-failed { font-size: 14px; color: var(--paper); }
 .camera-theme .bench-about .motion-count { float: right; margin-left: var(--space-4); }
 
 .camera-theme .motion-strip {
@@ -32,7 +32,8 @@
 @media (hover: hover) and (pointer: fine) { .camera-theme .motion-strip button:hover { opacity: 1; } }
 
 /* The Cozy road player. */
-.camera-theme .bench-anim { position: absolute; inset: 0; }
+.camera-theme .bench-tap { position: absolute; inset: 0; }
+.camera-theme .bench-anim { display: block; width: 100%; height: 100%; }
 .camera-theme .bench-anim svg { display: block; }
 .camera-theme .bench-note {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -74,7 +75,6 @@
   transition: scale 160ms var(--ease-out), background-color 160ms ease-out, color 160ms ease-out;
 }
 .camera-theme .bench-speeds .bench-btn + .bench-btn { margin-left: -1px; }
-.camera-theme .bench-play { min-width: 76px; }
 .camera-theme .bench-btn:disabled { opacity: 0.4; cursor: default; }
 .camera-theme .bench-btn[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
 .camera-theme .bench-btn:focus-visible { position: relative; z-index: 1; }

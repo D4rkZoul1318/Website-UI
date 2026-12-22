@@ -1,69 +1,94 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-/** One place decides which clips on the page may play: the most visible ones,
- * never more than LIMIT, and none while motion is paused. */
-const LIMIT = 6;
-const START = 0.5;
-const STOP = 0.25;
+/** One place decides which clips on the page play: every clip on screen, up to
+ * LIMIT, except the ones tapped to pause. Clips play whatever the device's
+ * reduced motion setting says; the site owner asked for that. */
+const LIMIT = 12;
+const START = 0.1;
 
-const ratios = new Map<HTMLVideoElement, number>();
+type Clip = { ratio: number; held: boolean; overlay: boolean };
+
+const clips = new Map<HTMLVideoElement, Clip>();
 const playing = new Set<HTMLVideoElement>();
-const listeners = new Set<() => void>();
-let paused = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 let suspended = false; // a viewer is open over the page
 
 function settle() {
-  const wanted = paused || suspended
-    ? []
-    : [...ratios]
-        .filter(([video, ratio]) => ratio >= (playing.has(video) ? STOP : START))
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, LIMIT)
-        .map(([video]) => video);
+  const wanted = [...clips]
+    .filter(([, clip]) => clip.ratio >= START && !clip.held && (clip.overlay || !suspended))
+    .sort((a, b) => b[1].ratio - a[1].ratio)
+    .slice(0, LIMIT)
+    .map(([video]) => video);
   for (const video of [...playing]) if (!wanted.includes(video)) { playing.delete(video); video.pause(); }
   for (const video of wanted) if (!playing.has(video)) {
     playing.add(video);
-    // Rejects when pause() interrupts it or autoplay is refused; the poster stays.
-    video.play().catch(() => playing.delete(video));
+    // Rejects when pause() interrupts it, or when the browser blocks autoplay
+    // (low power mode, for example). Then the next tap or key press starts it.
+    video.play().catch((error: DOMException) => {
+      playing.delete(video);
+      if (error.name === 'NotAllowedError') retryOnInput();
+    });
   }
 }
 
-export function setMotionPaused(next: boolean) {
-  paused = next;
-  settle();
-  listeners.forEach((notify) => notify());
+const INPUTS = ['pointerup', 'keydown'];
+let waiting = false;
+function retryOnInput() {
+  if (waiting) return;
+  waiting = true;
+  const retry = () => {
+    waiting = false;
+    INPUTS.forEach((type) => document.removeEventListener(type, retry));
+    settle();
+  };
+  INPUTS.forEach((type) => document.addEventListener(type, retry));
 }
 
+/** Holds every clip on the page still while something covers it. */
 export function suspendMotion(next: boolean) {
   suspended = next;
   settle();
 }
 
-export function useMotionPaused() {
-  return useSyncExternalStore(
-    (notify) => { listeners.add(notify); return () => listeners.delete(notify); },
-    () => paused
+/** Plays a clip while it is on screen. Overlay clips ignore suspendMotion. */
+export function watchClip(video: HTMLVideoElement, overlay = false) {
+  const clip: Clip = { ratio: 0, held: false, overlay };
+  clips.set(video, clip);
+  const observer = new IntersectionObserver(
+    ([entry]) => { clip.ratio = entry.intersectionRatio; settle(); },
+    { threshold: [0, START, 0.5, 1] }
   );
+  observer.observe(video);
+  return () => {
+    observer.disconnect();
+    clips.delete(video);
+    playing.delete(video);
+    video.pause();
+    settle();
+  };
 }
 
-/** Attach to a video that should play by itself while it is on screen. */
-export function usePlayInView() {
+/** Attach to a video that plays by itself while it is on screen. */
+export function usePlayInView(overlay = false) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
+  const [held, setHeld] = useState(false);
+
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     const load = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); load.disconnect(); } }, { rootMargin: '300px' });
-    const play = new IntersectionObserver(([entry]) => { ratios.set(video, entry.intersectionRatio); settle(); }, { threshold: [0, STOP, START, 0.75, 1] });
     load.observe(video);
-    play.observe(video);
-    return () => {
-      load.disconnect();
-      play.disconnect();
-      ratios.delete(video);
-      playing.delete(video);
-      settle();
-    };
+    const stop = watchClip(video, overlay);
+    return () => { load.disconnect(); stop(); };
+  }, [overlay]);
+
+  const toggle = useCallback(() => {
+    const clip = ref.current && clips.get(ref.current);
+    if (!clip) return;
+    clip.held = !clip.held;
+    setHeld(clip.held);
+    settle();
   }, []);
-  return { ref, near };
+
+  return { ref, near, held, toggle };
 }

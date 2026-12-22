@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLockPage } from '../camera/useLockPage';
 import type { StoryPiece } from './Piece';
 import { suspendMotion } from './playback';
+import { TapClip } from './TapClip';
 
 interface ViewerProps {
   pieces: StoryPiece[];
@@ -30,8 +31,12 @@ export function Viewer({ pieces, index, label, onMove, onClose }: ViewerProps) {
       if (e.key === 'Escape') keys.current.onClose();
       else if (e.key === 'ArrowRight') keys.current.step(1);
       else if (e.key === 'ArrowLeft') keys.current.step(-1);
+      else if (e.key === ' ' && document.activeElement === panelRef.current) {
+        e.preventDefault();
+        panelRef.current!.querySelector<HTMLElement>('.tap-clip')?.click();
+      }
       else if (e.key === 'Tab') {
-        const stops = [...panelRef.current!.querySelectorAll<HTMLElement>('button, video[controls]')];
+        const stops = [...panelRef.current!.querySelectorAll<HTMLElement>('button')];
         const first = stops[0], last = stops[stops.length - 1];
         if (e.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -46,7 +51,6 @@ export function Viewer({ pieces, index, label, onMove, onClose }: ViewerProps) {
   }, []);
 
   const tall = piece.height / piece.width > 2.4;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return createPortal(
     <div className="camera-theme story-viewer" onClick={onClose}>
@@ -56,7 +60,7 @@ export function Viewer({ pieces, index, label, onMove, onClose }: ViewerProps) {
       >
         <div className={`story-viewer-stage${tall ? ' is-tall' : ''}`} key={piece.id}>
           {piece.kind === 'clip' ? (
-            <video src={piece.src} poster={piece.poster} width={piece.width} height={piece.height} autoPlay={!reduced} controls muted loop playsInline aria-label={piece.title} />
+            <TapClip overlay src={piece.src} poster={piece.poster} width={piece.width} height={piece.height} label={piece.title} />
           ) : (
             <img src={piece.src} alt={piece.note ? `${piece.title}. ${piece.note}` : piece.title} width={piece.width} height={piece.height} />
           )}

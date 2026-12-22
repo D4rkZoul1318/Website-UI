@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MediaFallback } from '../camera/MediaFallback';
-import { setMotionPaused, useMotionPaused, usePlayInView } from './playback';
+import { usePlayInView } from './playback';
 
 export type StoryPiece = {
   id: string;
@@ -29,17 +29,5 @@ function InViewClip({ piece, onError }: { piece: StoryPiece; onError: () => void
       style={{ aspectRatio: `${piece.width}/${piece.height}` }}
       preload="none" muted loop playsInline onError={onError}
     />
-  );
-}
-
-export function MotionToggle() {
-  const paused = useMotionPaused();
-  return (
-    <button type="button" className="story-button" onClick={() => setMotionPaused(!paused)}>
-      <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-        {paused ? <path d="M2 1l9 5-9 5z" /> : <path d="M2 1h3v10H2zM7 1h3v10H7z" />}
-      </svg>
-      {paused ? 'Play motion' : 'Pause motion'}
-    </button>
   );
 }

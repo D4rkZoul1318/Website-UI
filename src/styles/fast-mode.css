@@ -15,7 +15,6 @@
   transition: scale 160ms var(--ease-out), background-color 160ms ease-out, color 160ms ease-out;
 }
 .camera-theme .fm-button svg { width: 12px; height: 12px; flex: 0 0 auto; }
-.camera-theme .fm-video .fm-button { margin-top: var(--space-3); min-width: 92px; }
 @media (hover: hover) and (pointer: fine) { .camera-theme .fm-button:hover { background: var(--ink); color: var(--paper); } }
 
 .camera-theme .fm-problem p + p { margin-top: var(--space-4); }
