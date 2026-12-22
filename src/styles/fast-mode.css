@@ -54,6 +54,8 @@
 .camera-theme .fm-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 393px); gap: var(--space-8); align-items: center; }
 .camera-theme .fm-try-copy p { max-width: 40ch; }
 
+.camera-theme .fm-links { margin-top: var(--space-5); }
+
 /* Keep content clear of the fixed section rail until the page is wide enough. */
 @media (min-width: 861px) and (max-width: 1375px) {
   .camera-theme .fm-page .section { padding-right: 150px; }
