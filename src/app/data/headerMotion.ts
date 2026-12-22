@@ -25,10 +25,6 @@ export const HEADER_CLIPS: MotionClip[] = [
   { slug: 'globe-shake', title: 'Shake the globe', note: 'The same idea with a snow globe.', round: 'Gifts in the header', ...phone },
   { slug: 'pip-pops-out', title: 'Pip pops out', note: 'A snowman called Pip jumps out of the box.', round: 'Gifts in the header', ...phone },
 
-  { slug: 'honk-lights', title: 'Honk to light the tree', note: 'Tap to honk. The lights climb the tree and Santa flies past.', round: 'Lighting the tree', ...wide },
-  { slug: 'light-paint', title: 'Light painting', note: 'The headlight draws the tree in the air.', round: 'Lighting the tree', ...wide },
-  { slug: 'merry-ride', title: 'Merry ride', note: 'No tap needed. The auto arrives, the bulbs come on and snow settles on the search bar.', round: 'Lighting the tree', ...wide },
-
   { slug: 'gift-cta-button', title: 'Gift with a real button', note: 'The gift stays in the header, now with a clear button.', round: 'While you wait', ...wide },
   { slug: 'snowy-night-wait', title: 'Gift while you wait', note: 'The gift moves to the screen where you wait for a captain.', round: 'While you wait', ...phone },
   { slug: 'gift-opens-in-card', title: 'Opens in the card', note: 'The gift opens inside its card, so the search stays in view.', round: 'While you wait', ...phone },
