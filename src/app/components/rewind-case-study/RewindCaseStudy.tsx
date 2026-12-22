@@ -109,7 +109,7 @@ const controlLedger = [
 const craftFeatures = [
   { ord: 'Ground', body: <>Concrete grey <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em' }}>#E2E0DC</span> body, <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em' }}>#111111</span> display glass, the same tokens this portfolio now runs on.</> },
   { ord: 'Type', body: 'JetBrains Mono for every label, readout, and status line. Inter for track titles only. Content is the one thing that isn’t machinery.' },
-  { ord: 'Accent', body: <>One accent per disc, set as a CSS variable. Disc 01 is <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: 'var(--accent)' }}>#D91E18</span>, the darkroom red this site runs on now.</> },
+  { ord: 'Accent', body: <>One accent per disc, set as a CSS variable. Disc 01 is <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: 'var(--accent-text)' }}>#D91E18</span>, the darkroom red this site runs on now.</> },
 ];
 
 const processFeatures = [
@@ -215,9 +215,9 @@ export default function RewindCaseStudy() {
                 style={{
                   flex: '0 0 auto', display: 'inline-flex', alignItems: 'center',
                   padding: '13px 6px',
-                  fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.08em',
+                  fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.08em',
                   textTransform: 'uppercase', textDecoration: 'none', whiteSpace: 'nowrap',
-                  color: activeSection === s.id ? 'var(--accent)' : 'var(--ink-faint)',
+                  color: activeSection === s.id ? 'var(--accent-text)' : 'var(--ink-faint)',
                   fontWeight: activeSection === s.id ? 700 : 500,
                 }}
               >
@@ -229,10 +229,10 @@ export default function RewindCaseStudy() {
           <LineSidebar
             items={NAV_SECTIONS.map((s) => s.title)}
             headings={NAV_HEADINGS}
-            accentColor="var(--accent)"
-            textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.55)'}
+            accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}
+            textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.7)'}
             markerColor={navOnDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(26, 26, 26, 0.15)'}
-            headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.4)'}
+            headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.7)'}
             showIndex
             showMarker
             proximityRadius={60}
@@ -243,7 +243,7 @@ export default function RewindCaseStudy() {
             tickScale={0.44}
             scaleTick
             itemGap={4}
-            fontSize={0.7}
+            fontSize={0.75}
             smoothing={220}
             activeIndex={NAV_SECTIONS.findIndex((s) => s.id === activeSection)}
             onItemClick={(index) => {
@@ -388,7 +388,7 @@ export default function RewindCaseStudy() {
             <Reveal as="p" className="lede" style={{ marginInline: 'auto', marginTop: 'var(--space-6)' }}>
               The hardest part wasn't visual, it was feel. The wheel's design came from combining two hardware languages, an iPod and a vinyl turntable, then tuning the drag sensitivity until spinning it actually felt smooth.
             </Reveal>
-            <Reveal as="p" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.06em', color: 'var(--ink-faint)', marginTop: 'var(--space-4)' }}>
+            <Reveal as="p" style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.06em', color: 'var(--ink-faint)', marginTop: 'var(--space-4)' }}>
               React · Web Audio API · Deployed on Vercel
             </Reveal>
             <Reveal as="p" className="lede" style={{ marginInline: 'auto', marginTop: 'var(--space-6)' }}>This isn't a skin over a standard player. Every control on the surface drives a node in a live Web Audio processing graph. Turn a knob and the sound actually changes.</Reveal>

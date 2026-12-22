@@ -23,8 +23,8 @@ const PROJECTS: WorkProject[] = [
   {
     frame: 'A', n: '01',
     title: 'Bob Rides',
-    oneLiner: 'Riders juggle three separate apps just to compare a fare. As sole designer, I built the single-screen aggregator that replaces them, a dark-mode-native system anchored by the market’s first 3D vehicle icon set.',
-    category: 'Ride-hailing', role: 'Sole Designer', year: '2025', tag: 'Shipped',
+    oneLiner: 'Riders juggle three separate apps just to compare a fare. I designed the single-screen aggregator that replaces them, a dark-mode-native system built around a custom 3D vehicle icon set.',
+    category: 'Ride-hailing', role: 'Product Designer', year: '2025', tag: 'Shipped',
     focal: '35mm', ratio: '16:9', url: ROUTES.bobRides,
     video: '/videos/bob-rides-preview.mp4',
   },
@@ -40,7 +40,7 @@ const PROJECTS: WorkProject[] = [
     frame: 'C', n: '03',
     title: 'UUCMS Redesign',
     oneLiner: 'A government student portal took 15 minutes to surface your own marks. I led the redesign, rebuilding the architecture around student goals instead of admin categories, down to two clicks.',
-    category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Completed',
+    category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Concept',
     focal: '50mm', ratio: '3:2', url: ROUTES.caseStudy,
     image: '/images/uucms-thumbnail.webp',
   },
@@ -71,7 +71,7 @@ export function SelectedWork() {
           </Reveal>
         </div>
         <div className="vf-section-head-side">
-          <p>Three shipped projects from the current roll. Full case studies one click away.</p>
+          <p>Three selected projects from the current roll. Full case studies one click away.</p>
         </div>
       </div>
 

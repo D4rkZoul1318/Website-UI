@@ -1,0 +1,37 @@
+/* Press and focus feedback shared by every page. Uses the standalone `scale`
+   property so it composes with transforms already owned by GSAP, Reveal,
+   polaroid tilts and the section rail. */
+.camera-theme {
+  --press: scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.camera-theme :is(
+  .vf-btn-solid, .vf-btn-terracotta, .vf-link-underline, .vf-nav-cta, .vf-logo,
+  .vf-pillnav-link, .vf-pillnav-mobile-link, .vf-pillnav-toggle, .vf-footer-list a,
+  .vf-project-frame, .vf-hero-project, .preview-cta, .contact-cta, .contact-submit,
+  .outcome-arrow, .live-unit__cover, .live-unit__bar a, .live-unit__bar button,
+  .explore-lightbox button
+) {
+  transition: var(--press),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out, color 160ms ease-out,
+    border-color 160ms ease-out, text-decoration-color 160ms ease-out, opacity 160ms ease-out;
+}
+.camera-theme .item-wrapper { transition: var(--press); }
+.camera-theme .vf-footer-list a { display: inline-block; }
+.camera-theme :is(a, button, [role='button']):active { scale: 0.97; }
+
+.camera-theme :is(a, button, [role='button'], [role='slider']):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+.camera-theme .compare-slider:focus-visible { outline-offset: -4px; }
+.camera-theme .contact-form :is(input, textarea):focus-visible { outline: 2px solid #ff6f68; outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .vf-home :is(.vf-hero-project, .vf-project-frame):hover { outline: 1px solid var(--ink); outline-offset: 6px; }
+  .vf-home :is(.vf-hero-project, .vf-project-frame):focus-visible { outline: 2px solid var(--accent); }
+  .vf-home .vf-hero-project:hover .arrow { transform: translateX(3px); }
+}
+.vf-home .vf-hero-project .arrow { display: inline-block; transition: transform 160ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-theme :is(a, button, [role='button']):active { scale: none; opacity: 0.8; }
+}

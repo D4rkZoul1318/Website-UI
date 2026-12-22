@@ -169,7 +169,7 @@ export function PillNav({
                   rel={item.rel}
                   aria-label={item.ariaLabel ?? item.label}
                   className={`vf-pillnav-mobile-link${itemKey === activeHref ? ' is-active' : ''}`}
-                  style={{ color: hoveredPillTextColor }}
+                  style={{ color: 'var(--paper)' }}
                   onClick={(e) => { item.onClick?.(e); setMobileOpen(false); }}
                 >
                   {item.label}
@@ -179,7 +179,7 @@ export function PillNav({
                   key={itemKey}
                   type="button"
                   className={`vf-pillnav-mobile-link${itemKey === activeHref ? ' is-active' : ''}`}
-                  style={{ color: hoveredPillTextColor }}
+                  style={{ color: 'var(--paper)' }}
                   onClick={(e) => { item.onClick?.(e); setMobileOpen(false); }}
                 >
                   {item.label}

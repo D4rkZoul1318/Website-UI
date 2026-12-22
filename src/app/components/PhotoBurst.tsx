@@ -132,7 +132,7 @@ export function PhotoBurst({ active, children }: PhotoBurstProps) {
           </svg>
           <div
             style={{
-              position: 'absolute', top: -34, right: 0, fontFamily: 'monospace', fontSize: 11,
+              position: 'absolute', top: -34, right: 0, fontFamily: 'monospace', fontSize: 12,
               letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8A8A82', pointerEvents: 'none',
             }}
           >

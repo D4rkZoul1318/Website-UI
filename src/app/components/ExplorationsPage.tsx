@@ -259,7 +259,7 @@ export function ExplorationsPage() {
                 className="vf-pillnav--tabs"
                 baseColor="var(--ink)"
                 pillTextColor="var(--paper)"
-                hoveredPillTextColor="var(--terracotta)"
+                hoveredPillTextColor="var(--pill-hot)"
                 theme="light"
                 alwaysShowList
               />

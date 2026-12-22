@@ -69,6 +69,8 @@ interface MasonryProps {
   onItemClick?: (item: MasonryItem) => void;
 }
 
+const hasMouse = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 const Masonry = ({
   items,
   ease = 'power3.out',
@@ -166,7 +168,7 @@ const Masonry = ({
   }, [grid, imagesReady, skipBlur]);
 
   const handleMouseEnter = (_: React.MouseEvent, item: any) => {
-    if (scaleOnHover) gsap.to(`[data-key="${item.id}"]`, { scale: hoverScale, duration: 0.3, ease: 'power2.out' });
+    if (scaleOnHover && hasMouse()) gsap.to(`[data-key="${item.id}"]`, { scale: hoverScale, duration: 0.3, ease: 'power2.out' });
   };
 
   const handleMouseLeave = (_: React.MouseEvent, item: any) => {
@@ -205,7 +207,7 @@ const Masonry = ({
               }}
 
             >
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', fontWeight: 600, color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.85)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>
                 {item.category}
               </span>
               <span style={{ fontFamily: 'Bricolage Grotesque, sans-serif', fontSize: '15px', fontWeight: 600, color: '#FFFFFF' }}>

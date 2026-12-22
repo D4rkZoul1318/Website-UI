@@ -7,7 +7,7 @@ import { Footer } from './home/Footer';
 
 const experience = [
   {
-    role: 'Icon Designer, Freelance', company: 'Bob Rides', duration: '4 weeks',
+    role: 'Product Designer', company: 'Bob Rides', duration: 'Freelance Sep 2025 – Sep 2026 · Full-time Sep 2026 – Present',
     bullets: ['Redesigned icons for the Bob Rides platform, focusing on creating a unique yet highly user-friendly visual language.'],
   },
   {
@@ -45,7 +45,7 @@ const remainingToolkit = toolkit
   .filter((group) => group.items.length > 0);
 
 export function AboutPage() {
-  useEffect(() => { document.title = 'About , Sohum Bhatnagar'; }, []);
+  useEffect(() => { document.title = 'About, Sohum Bhatnagar'; }, []);
 
   return (
     <div className="camera-theme">
@@ -82,7 +82,7 @@ export function AboutPage() {
             </Reveal>
             <Reveal variant="scale" className="facts-row">
               <div><span className="meta-label">Based in</span><span className="meta-value" style={{ fontSize: 20 }}>Bengaluru</span></div>
-              <div><span className="meta-label">Frames shipped</span><span className="meta-value" style={{ fontSize: 20 }}><RollingCounter target={3} /></span></div>
+              <div><span className="meta-label">Selected projects</span><span className="meta-value" style={{ fontSize: 20 }}><RollingCounter target={3} /></span></div>
               <div>
                 <span className="meta-label">Status</span>
                 <span className="meta-value" style={{ fontSize: 20 }}>Open to roles &amp; apprenticeships</span>
@@ -130,7 +130,7 @@ export function AboutPage() {
                     <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                       {exp.bullets.map((b, bi) => (
                         <li key={bi} style={{ color: 'var(--ink-soft)', lineHeight: 1.7, fontSize: '0.96rem', paddingLeft: 20, position: 'relative' }}>
-                          <span style={{ position: 'absolute', left: 0, color: 'var(--accent)' }}>→</span>{b}
+                          <span style={{ position: 'absolute', left: 0, color: 'var(--accent-text)' }}>→</span>{b}
                         </li>
                       ))}
                     </ul>

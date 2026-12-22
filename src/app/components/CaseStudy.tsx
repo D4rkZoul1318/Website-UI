@@ -93,7 +93,7 @@ const decisions = [
 
 const outcomeSlides = [
   { src: '/images/redesigned-dashboard.webp', alt: 'Redesigned Dashboard', caption: 'Simplified navigation with clear hierarchy and quick access to key student actions' },
-  { src: '/images/results.webp', alt: 'Results and Outcomes', caption: 'Time, clicks, and independence: the three metrics measured below' },
+  { src: '/images/results.webp', alt: 'Results and Outcomes', caption: 'Time, clicks, and independence: the three outcomes below' },
 ];
 
 function CompareSlider() {
@@ -251,9 +251,9 @@ export default function CaseStudy() {
                 style={{
                   flex: '0 0 auto', display: 'inline-flex', alignItems: 'center',
                   padding: '13px 6px',
-                  fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.08em',
+                  fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.08em',
                   textTransform: 'uppercase', textDecoration: 'none', whiteSpace: 'nowrap',
-                  color: activeSection === s.id ? 'var(--accent)' : 'var(--ink-faint)',
+                  color: activeSection === s.id ? 'var(--accent-text)' : 'var(--ink-faint)',
                   fontWeight: activeSection === s.id ? 700 : 500,
                 }}
               >
@@ -265,10 +265,10 @@ export default function CaseStudy() {
           <LineSidebar
             items={NAV_SECTIONS.map((s) => s.title)}
             headings={NAV_HEADINGS}
-            accentColor="var(--accent)"
-            textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.55)'}
+            accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}
+            textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.7)'}
             markerColor={navOnDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(26, 26, 26, 0.15)'}
-            headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.4)'}
+            headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.7)'}
             showIndex
             showMarker
             proximityRadius={60}
@@ -279,7 +279,7 @@ export default function CaseStudy() {
             tickScale={0.44}
             scaleTick
             itemGap={4}
-            fontSize={0.7}
+            fontSize={0.75}
             smoothing={220}
             activeIndex={NAV_SECTIONS.findIndex((s) => s.id === activeSection)}
             onItemClick={(index) => {
@@ -302,7 +302,7 @@ export default function CaseStudy() {
             <Reveal className="section-index">SEC.<b>00</b>: UI/UX REDESIGN · 2026</Reveal>
             <div className="hero-primary">
               <Reveal as="h1">UUCMS Student Portal</Reveal>
-              <Reveal as="p" className="lede">Redesigning UUCMS, Karnataka's Department of Higher Education student portal, to cut task completion time from a measured 15 minutes down to a projected under 60 seconds via 2-click navigation.</Reveal>
+              <Reveal as="p" className="lede">Redesigning UUCMS, Karnataka's Department of Higher Education student portal, to cut the time it takes to find your results from about 15 minutes to a projected under 60 seconds.</Reveal>
             </div>
             <Reveal className="hero-tags">
               <span>15 min → ~60 sec (projected)</span><span>2-click navigation</span><span>Student-first IA</span>
@@ -449,7 +449,7 @@ export default function CaseStudy() {
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>07</b>: OUTCOME</Reveal>
             <Reveal as="h2">The Redesign</Reveal>
-            <Reveal as="p" className="lede">Task completion time is projected to drop from a measured 15 minutes to under 60 seconds, based on the redesign's 2-click path to results.</Reveal>
+            <Reveal as="p" className="lede">Finding your results is projected to drop from about 15 minutes to under 60 seconds, based on the redesign's 2-click path.</Reveal>
             <OutcomeCarousel />
           </div>
         </section>
@@ -461,7 +461,7 @@ export default function CaseStudy() {
             <Reveal as="h2">What Changed</Reveal>
             <Reveal variant="scale" className="facts-row">
               <div><span className="meta-label">To access results from dashboard</span><span className="meta-value">2 clicks</span></div>
-              <div><span className="meta-label">Projected time reduction</span><span className="meta-value">15 min → ~60 sec</span></div>
+              <div><span className="meta-label">Projected time reduction</span><span className="meta-value">15 min → ~60 sec (projected)</span></div>
               <div><span className="meta-label">Student feedback</span><span className="meta-value">Positive validation</span></div>
             </Reveal>
           </div>
