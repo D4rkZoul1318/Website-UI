@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
 
 type WorkProject = {
+  frame: string;
   n: string;
   title: string;
   oneLiner: string;
@@ -11,113 +12,61 @@ type WorkProject = {
   role: string;
   year: string;
   tag: string;
+  focal: string;
+  ratio: string;
   url: string;
-  video: string;
-  /** The clip's own first frame, so nothing jumps when it starts. */
-  poster: string;
-  /** A phone recording, shown as one large phone. 'upper' and 'lower' say which half of the screen stays in frame. */
-  phone?: 'upper' | 'lower';
+  image?: string;
+  video?: string;
+  /** Crop the clip to fill the frame, as the still image did. */
+  fill?: boolean;
 };
 
 const PROJECTS: WorkProject[] = [
   {
-    n: '01',
-    title: 'Fast Mode',
-    oneLiner: 'One tap asks three ride apps at once, and the first to accept wins. I turned the wait into a race, from the first six directions to one you can play.',
-    category: 'Motion & interaction', role: 'Product Designer', year: '2026', tag: 'Designed for bob 2.0',
-    url: ROUTES.fastMode, video: '/videos/fast-mode/flow.mp4', poster: '/images/thumbs/fast-mode.webp', phone: 'lower',
+    frame: 'A', n: '01',
+    title: 'Bob Rides',
+    oneLiner: 'Riders juggle three separate apps just to compare a fare. As sole designer, I built the single-screen aggregator that replaces them, a dark-mode-native system anchored by the market’s first 3D vehicle icon set.',
+    category: 'Ride-hailing', role: 'Sole Designer', year: '2025', tag: 'Shipped',
+    focal: '35mm', ratio: '16:9', url: ROUTES.bobRides,
+    video: '/videos/bob-rides-preview.mp4',
   },
   {
-    n: '02',
+    frame: 'B', n: '02',
     title: 'Rewind',
     oneLiner: 'Every control in a modern music app collapses to the same flat tap. I designed and built a hardware-metaphor player instead: disc rail, EQ knobs, click wheel, each one driving real audio through the Web Audio API.',
     category: 'Hardware UI', role: 'Designer & Builder', year: '2026', tag: 'Submitted',
-    url: ROUTES.rewindCaseStudy, video: '/videos/thumbs/rewind.mp4', poster: '/images/thumbs/rewind.webp',
+    focal: '24mm', ratio: '4:3', url: ROUTES.rewindCaseStudy,
+    video: '/videos/rewind-preview.mp4',
   },
   {
-    n: '03',
-    title: 'Bob Rides',
-    oneLiner: 'Riders juggle three separate apps just to compare a fare. I designed the single-screen aggregator that replaces them, a dark-mode-native system built around a custom 3D vehicle icon set.',
-    category: 'Ride-hailing', role: 'Product Designer', year: '2025', tag: 'Shipped',
-    url: ROUTES.bobRides, video: '/videos/thumbs/bob-rides.mp4', poster: '/images/thumbs/bob-rides.webp', phone: 'upper',
-  },
-  {
-    n: '04',
+    frame: 'C', n: '03',
     title: 'UUCMS Redesign',
     oneLiner: 'A government student portal took 15 minutes to surface your own marks. I led the redesign, rebuilding the architecture around student goals instead of admin categories, down to two clicks.',
-    category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Concept',
-    url: ROUTES.caseStudy, video: '/videos/thumbs/uucms.mp4', poster: '/images/thumbs/uucms.webp',
+    category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Completed',
+    focal: '50mm', ratio: '3:2', url: ROUTES.caseStudy,
+    video: '/videos/thumbs/uucms.mp4', fill: true,
+  },
+  {
+    frame: 'D', n: '04',
+    title: 'Fast Mode',
+    oneLiner: 'One tap asks three ride apps at once, and the first to accept wins. I turned the wait into a race, from the first six directions to one you can play.',
+    category: 'Motion & interaction', role: 'Product Designer', year: '2026', tag: 'Designed for bob 2.0',
+    focal: '85mm', ratio: '9:19', url: ROUTES.fastMode,
+    video: '/videos/fast-mode/flow.mp4',
   },
 ];
 
-/** Plays only near the viewport and only while its project isn't softened:
- * blurring a playing video re-filters every frame. With reduced motion the
- * poster stays up. */
-function ProjectVideo({ project, paused, onError }: { project: WorkProject; paused: boolean; onError: () => void }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);
-  const reduced = useMedia('(prefers-reduced-motion: reduce)');
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: '200px 0px' });
-    observer.observe(ref.current!);
-    return () => observer.disconnect();
-  }, []);
-
-  const playing = near && !paused && !reduced;
-  useEffect(() => {
-    const video = ref.current!;
-    // play() rejects when it is interrupted by pause() or autoplay is blocked; the poster or last frame stays.
-    if (playing) video.play().catch(() => {});
-    else video.pause();
-  }, [playing]);
-
-  return (
-    <video ref={ref} src={project.video} poster={project.poster} preload="none" loop muted playsInline onError={onError} />
+function ProjectMedia({ project }: { project: WorkProject }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <MediaFallback label={project.title} />;
+  return project.video ? (
+    <video src={project.video} style={project.fill ? { objectFit: 'cover' } : undefined} autoPlay loop muted playsInline onError={() => setFailed(true)} />
+  ) : (
+    <img src={project.image} alt={project.title} loading="lazy" onError={() => setFailed(true)} />
   );
 }
 
-function ProjectMedia({ project, paused }: { project: WorkProject; paused: boolean }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <MediaFallback label={project.title} />;
-  return <ProjectVideo project={project} paused={paused} onError={() => setFailed(true)} />;
-}
-
-function useMedia(query: string) {
-  const [matches, setMatches] = useState(() => matchMedia(query).matches);
-  useEffect(() => {
-    const mq = matchMedia(query);
-    const update = () => setMatches(mq.matches);
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [query]);
-  return matches;
-}
-
 export function SelectedWork() {
-  const listRef = useRef<HTMLDivElement>(null);
-  const hasMouse = useMedia('(hover: hover) and (pointer: fine)');
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [focused, setFocused] = useState<number | null>(null);
-  const [centred, setCentred] = useState<number | null>(null);
-
-  // Touch: the row crossing the middle of the screen is in focus. Between two
-  // rows the last one keeps it.
-  useEffect(() => {
-    if (hasMouse) return;
-    const rows = Array.from(listRef.current!.children);
-    const observer = new IntersectionObserver((entries) => {
-      const hit = entries.find((e) => e.isIntersecting);
-      if (hit) setCentred(rows.indexOf(hit.target));
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    rows.forEach((row) => observer.observe(row));
-    return () => { observer.disconnect(); setCentred(null); };
-  }, [hasMouse]);
-
-  // A keyboard-focused project stays sharp even while the mouse is on another.
-  const isSharp = (i: number) => i === hovered || i === focused || i === centred;
-  const pulling = hasMouse && (hovered !== null || focused !== null);
-
   return (
     <section id="work" className="vf-work" data-testid="work-section">
       <div className="vf-section-head">
@@ -136,24 +85,21 @@ export function SelectedWork() {
         </div>
       </div>
 
-      <div className="vf-work-list" ref={listRef} onPointerLeave={() => setHovered(null)}>
-        {PROJECTS.map((p, i) => (
-          <div
-            className={`vf-project-row${isSharp(i) ? ' is-sharp' : pulling ? ' is-soft' : ''}`}
-            key={p.n}
-            onPointerEnter={(e) => { if (hasMouse && e.pointerType === 'mouse') setHovered(i); }}
-            onFocus={(e) => { if (e.target.matches(':focus-visible')) setFocused(i); }}
-            onBlur={() => setFocused(null)}
-          >
+      <div className="vf-work-list">
+        {PROJECTS.map((p) => (
+          <div className="vf-project-row" key={p.n}>
             <Reveal className="vf-project-media">
-              <a href={p.url} className="vf-project-frame">
-                <span className="vf-focus-tick tl" aria-hidden="true"></span>
-                <span className="vf-focus-tick tr" aria-hidden="true"></span>
-                <span className="vf-focus-tick bl" aria-hidden="true"></span>
-                <span className="vf-focus-tick br" aria-hidden="true"></span>
-                <div className={`vf-project-clip${p.phone ? ` is-phone is-${p.phone}` : ''}`}>
-                  <ProjectMedia project={p} paused={pulling && !isSharp(i)} />
+              <a href={p.url} className="vf-project-frame viewfinder-frame">
+                <span className="tick-tr" aria-hidden="true"></span>
+                <span className="tick-bl" aria-hidden="true"></span>
+                <ProjectMedia project={p} />
+                <span className="vf-project-num" aria-hidden="true">{p.n}</span>
+                <div className="vf-project-tag-tl">
+                  <span className="vf-project-dot" aria-hidden="true"></span>
+                  FRAME &middot; {p.frame}
                 </div>
+                <div className="vf-project-tag-tr">{p.focal}</div>
+                <div className="vf-project-tag-bl">ratio {p.ratio}</div>
               </a>
             </Reveal>
 

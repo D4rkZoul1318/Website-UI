@@ -26,8 +26,8 @@
 .camera-theme .contact-form :is(input, textarea):focus-visible { outline: 2px solid #ff6f68; outline-offset: 2px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .vf-home :is(.vf-hero-project, .vf-project-frame):hover { outline: 1px solid var(--ink); outline-offset: 6px; }
-  .vf-home :is(.vf-hero-project, .vf-project-frame):focus-visible { outline: 2px solid var(--accent); }
+  .vf-home .vf-hero-project:hover { outline: 1px solid var(--ink); outline-offset: 6px; }
+  .vf-home .vf-hero-project:focus-visible { outline: 2px solid var(--accent); }
   .vf-home .vf-hero-project:hover .arrow { transform: translateX(3px); }
 }
 .vf-home .vf-hero-project .arrow { display: inline-block; transition: transform 160ms ease-out; }
