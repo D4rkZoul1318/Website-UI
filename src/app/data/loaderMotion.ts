@@ -33,9 +33,6 @@ export const LOADER_CLIPS: MotionClip[] = [
 
   { slug: "gta-neon", title: "Neon stage", note: "The first idea, a neon grid with sparkles around the prize.", round: "GTA loaders", width: 480, height: 1040 },
   { slug: "gta-vector", title: "Auto at sunset", note: "A blue auto in front of a sunset skyline, with sparkles around the prize.", round: "GTA loaders", width: 480, height: 1040 },
-  { slug: "gta-hero", title: "Home banner", note: "The six drops into place on a banner across the home screen.", round: "GTA on the home screen", width: 590, height: 432 },
-  { slug: "gta-carousel", title: "Two headlines", note: "The header switches between the cash and the game.", round: "GTA on the home screen", width: 480, height: 1120 },
-  { slug: "gta-badge", title: "Search bar badge", note: "A small badge next to the search bar flips through three messages.", round: "GTA on the home screen", width: 590, height: 436 },
   { slug: "gta-coin-curtain", title: "Coin curtain", note: "Coins rain down in front of a stage curtain.", round: "GTA coins", width: 480, height: 1040 },
   { slug: "gta-coin-counter", title: "Rolling counter", note: "The coin rolls in and the number counts up to 15.", round: "GTA coins", width: 480, height: 1040 },
   { slug: "gta-coin-flip", title: "Friend to coin", note: "A friend finishes a ride and their picture flips into a coin.", round: "GTA coins", width: 480, height: 764 },
