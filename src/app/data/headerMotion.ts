@@ -6,13 +6,6 @@ const wide = { width: 786, height: 640 };
 const phone = { width: 480, height: 1040 };
 
 export const HEADER_CLIPS: MotionClip[] = [
-  { slug: 'diya-road', title: 'Diya road', note: 'An auto drives past a row of diyas and lights them on the way.', round: 'Diwali', width: 786, height: 800 },
-  { slug: 'launch-rockets', title: 'Launch rockets', note: 'A button sends rockets up behind the greeting.', round: 'Diwali', width: 786, height: 720 },
-  { slug: 'diwali-lights-off', title: 'Lights off', note: 'The header starts dark and asks you to light it.', round: 'Diwali', ...wide },
-  { slug: 'diwali-lights-on', title: 'Lights on', note: 'One tap lights the lantern, the diyas and the string of bulbs.', round: 'Diwali', ...wide },
-  { slug: 'mystery-card', title: 'Mystery card', note: 'A sealed envelope that only the person you send it to can open.', round: 'Diwali', ...wide },
-  { slug: 'tap-glowing-pill', title: 'Glowing pill', note: 'The dark header again, with a button that glows.', round: 'Diwali', width: 786, height: 560 },
-
   { slug: 'santa-drop', title: 'Santa drop', note: 'A sleigh flies over and leaves a gift.', round: 'A gift from Santa', ...phone },
   { slug: 'snow-globe', title: 'Snow globe', note: 'Shake the phone and the globe gives up its gift.', round: 'A gift from Santa', ...phone },
   { slug: 'santa-took-auto', title: 'Santa takes an auto', note: 'The gift arrives on the roof of an auto.', round: 'A gift from Santa', ...phone },

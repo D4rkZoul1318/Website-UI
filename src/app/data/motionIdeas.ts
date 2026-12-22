@@ -45,7 +45,6 @@ export const MOTION_IDEAS: MotionIdea[] = [
   idea('gta-prizes', 'GTA prizes', 'gta-prize-orbit', 1),
   idea('santa', 'A gift from Santa', 'santa-took-auto', 3),
   idea('gta-draw', 'GTA draw', 'gta-halo-spin', 1.6),
-  idea('diwali', 'Diwali', 'diwali-lights-on', 4),
   idea('gta-coins', 'GTA coins', 'gta-coin-curtain', 3),
   idea('small-moments', 'Small moments', 'payment-done', 2, '7 animations'),
   idea('paper-town', 'Paper town', 'nutcracker-waves', 1),
