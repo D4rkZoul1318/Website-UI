@@ -15,8 +15,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <SelectedWork />
+        <Marquee />
         <Manifesto />
         <Footer />
       </main>

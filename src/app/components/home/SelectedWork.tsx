@@ -4,7 +4,6 @@ import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
 
 type WorkProject = {
-  frame: string;
   n: string;
   title: string;
   oneLiner: string;
@@ -12,48 +11,42 @@ type WorkProject = {
   role: string;
   year: string;
   tag: string;
-  focal: string;
-  ratio: string;
   url: string;
-  image?: string;
-  video?: string;
-  poster?: string;
-  /** A phone recording: shown whole on a dark ground instead of cropped. */
-  portrait?: boolean;
+  video: string;
+  /** The clip's own first frame, so nothing jumps when it starts. */
+  poster: string;
+  /** A phone recording, shown as one large phone. 'upper' and 'lower' say which half of the screen stays in frame. */
+  phone?: 'upper' | 'lower';
 };
 
 const PROJECTS: WorkProject[] = [
   {
-    frame: 'A', n: '01',
-    title: 'Bob Rides',
-    oneLiner: 'Riders juggle three separate apps just to compare a fare. I designed the single-screen aggregator that replaces them, a dark-mode-native system built around a custom 3D vehicle icon set.',
-    category: 'Ride-hailing', role: 'Product Designer', year: '2025', tag: 'Shipped',
-    focal: '35mm', ratio: '16:9', url: ROUTES.bobRides,
-    video: '/videos/bob-rides-preview.mp4', poster: '/images/bob-images/screen-home.webp',
-  },
-  {
-    frame: 'B', n: '02',
+    n: '01',
     title: 'Fast Mode',
-    oneLiner: 'One tap asks three ride apps at once, and the first to accept wins. I turned the wait into a race you can watch, and you can play it in the case study.',
+    oneLiner: 'One tap asks three ride apps at once, and the first to accept wins. I turned the wait into a race, from the first six directions to one you can play.',
     category: 'Motion & interaction', role: 'Product Designer', year: '2026', tag: 'Designed for bob 2.0',
-    focal: '85mm', ratio: '9:19', url: ROUTES.fastMode, portrait: true,
-    video: '/videos/fast-mode/flow.mp4', poster: '/images/fast-mode/flow.webp',
+    url: ROUTES.fastMode, video: '/videos/fast-mode/flow.mp4', poster: '/images/thumbs/fast-mode.webp', phone: 'lower',
   },
   {
-    frame: 'C', n: '03',
+    n: '02',
     title: 'Rewind',
     oneLiner: 'Every control in a modern music app collapses to the same flat tap. I designed and built a hardware-metaphor player instead: disc rail, EQ knobs, click wheel, each one driving real audio through the Web Audio API.',
     category: 'Hardware UI', role: 'Designer & Builder', year: '2026', tag: 'Submitted',
-    focal: '24mm', ratio: '4:3', url: ROUTES.rewindCaseStudy,
-    video: '/videos/rewind-preview.mp4', poster: '/images/rewind/instrument.webp',
+    url: ROUTES.rewindCaseStudy, video: '/videos/thumbs/rewind.mp4', poster: '/images/thumbs/rewind.webp',
   },
   {
-    frame: 'D', n: '04',
+    n: '03',
+    title: 'Bob Rides',
+    oneLiner: 'Riders juggle three separate apps just to compare a fare. I designed the single-screen aggregator that replaces them, a dark-mode-native system built around a custom 3D vehicle icon set.',
+    category: 'Ride-hailing', role: 'Product Designer', year: '2025', tag: 'Shipped',
+    url: ROUTES.bobRides, video: '/videos/thumbs/bob-rides.mp4', poster: '/images/thumbs/bob-rides.webp', phone: 'upper',
+  },
+  {
+    n: '04',
     title: 'UUCMS Redesign',
     oneLiner: 'A government student portal took 15 minutes to surface your own marks. I led the redesign, rebuilding the architecture around student goals instead of admin categories, down to two clicks.',
     category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Concept',
-    focal: '50mm', ratio: '3:2', url: ROUTES.caseStudy,
-    image: '/images/uucms-thumbnail.webp',
+    url: ROUTES.caseStudy, video: '/videos/thumbs/uucms.mp4', poster: '/images/thumbs/uucms.webp',
   },
 ];
 
@@ -87,11 +80,7 @@ function ProjectVideo({ project, paused, onError }: { project: WorkProject; paus
 function ProjectMedia({ project, paused }: { project: WorkProject; paused: boolean }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <MediaFallback label={project.title} />;
-  return project.video ? (
-    <ProjectVideo project={project} paused={paused} onError={() => setFailed(true)} />
-  ) : (
-    <img src={project.image} alt={project.title} loading="lazy" onError={() => setFailed(true)} />
-  );
+  return <ProjectVideo project={project} paused={paused} onError={() => setFailed(true)} />;
 }
 
 function useMedia(query: string) {
@@ -162,16 +151,9 @@ export function SelectedWork() {
                 <span className="vf-focus-tick tr" aria-hidden="true"></span>
                 <span className="vf-focus-tick bl" aria-hidden="true"></span>
                 <span className="vf-focus-tick br" aria-hidden="true"></span>
-                <div className={`vf-project-clip${p.portrait ? ' is-portrait' : ''}`}>
+                <div className={`vf-project-clip${p.phone ? ` is-phone is-${p.phone}` : ''}`}>
                   <ProjectMedia project={p} paused={pulling && !isSharp(i)} />
-                  <span className="vf-project-num" aria-hidden="true">{p.n}</span>
                 </div>
-                <div className="vf-project-tag-tl">
-                  <span className="vf-project-dot" aria-hidden="true"></span>
-                  FRAME &middot; {p.frame}
-                </div>
-                <div className="vf-project-tag-tr">{p.focal}</div>
-                <div className="vf-project-tag-bl">ratio {p.ratio}</div>
               </a>
             </Reveal>
 
