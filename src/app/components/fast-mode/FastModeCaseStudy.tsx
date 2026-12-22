@@ -3,7 +3,7 @@ import { Reveal } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
 import { Footer } from '../home/Footer';
-import { CaseImage, CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
+import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { ROUTES } from '../../routes';
 import { fastModeIterations } from '../../data/fastModeIterations';
 import { Lead } from '../story/Lead';
@@ -14,25 +14,20 @@ import { FastModeRace } from './FastModeRace';
 const NAV_SECTIONS: readonly NavSection[] = [
   { id: 'result', title: 'Result', category: 'Overview' },
   { id: 'problem', title: 'Problem', category: 'Overview' },
-  { id: 'directions', title: 'Six directions', category: 'Process' },
   { id: 'loaders', title: 'Loaders', category: 'Process' },
   { id: 'race', title: 'The race', category: 'Process' },
   { id: 'booked', title: 'Booked', category: 'Process' },
   { id: 'choosing', title: 'Choosing apps', category: 'Process' },
-  { id: 'steps', title: 'Fewer steps', category: 'Process' },
-  { id: 'fails', title: 'When it fails', category: 'Process' },
+  { id: 'switching', title: 'Switching', category: 'Process' },
   { id: 'try-it', title: 'Try it', category: 'Outcome' },
-  { id: 'final-flow', title: 'Final flow', category: 'Outcome' },
   { id: 'motion', title: 'Motion', category: 'Outcome' },
   { id: 'next', title: 'Next tests', category: 'Outcome' },
 ];
 
-const DARK_SECTION_IDS = new Set(['loaders', 'fails']);
+const DARK_SECTION_IDS = new Set(['loaders']);
 
 const chapter = (n: number) => fastModeIterations.filter((i) => i.chapter === n);
 const lead = (n: number) => chapter(n).find((i) => i.lead)!;
-/** The whole strip is final, so the tag would only repeat the heading. */
-const finalFlow = chapter(8).map((i) => ({ ...i, final: undefined }));
 const titled = (n: number, ...starts: string[]) => chapter(n).filter((i) => starts.some((s) => i.title.startsWith(s)));
 
 const facts = [
@@ -186,24 +181,6 @@ export default function FastModeCaseStudy() {
               <p style={{ marginTop: 'var(--space-4)' }}>People open several ride apps to find the quickest ride.</p>
               <p>My goal was to get them the quickest ride from every linked app, in at most two steps, on a screen that feels fast.</p>
             </Reveal>
-            <Reveal as="figure">
-              <div className="media-frame"><CaseImage src="/images/fast-mode/start.webp" alt="Fast Mode as the race starts: Uber, Ola and Rapido in three lanes with pickup times and fares" ratio="624/1352" /></div>
-              <figcaption>The race starts after one tap.</figcaption>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="directions" className="section bg-paper">
-          <div className="wrap-wide">
-            <div className="story-chapter">
-              <Reveal className="story-chapter-copy">
-                <h2>Six first directions</h2>
-                <p>I started with six ways to ask for the quickest ride. One books with a slide, one has no main button at all, and one is almost all map.</p>
-                <p>The live race is the one that grew into Fast Mode.</p>
-              </Reveal>
-              <Lead piece={lead(1)} />
-            </div>
-            <Strip pieces={chapter(1)} label="first screens" />
           </div>
         </section>
 
@@ -257,41 +234,17 @@ export default function FastModeCaseStudy() {
               </Reveal>
               <Lead piece={lead(5)} />
             </div>
-            <Strip pieces={chapter(5)} label="selectors" />
+            <Strip pieces={titled(5, 'One app')} label="selectors" />
           </div>
         </section>
 
-        <section id="steps" className="section bg-paper">
+        <section id="switching" className="section bg-soft">
           <div className="wrap-wide">
-            <div className="story-chapter is-flipped">
-              <Reveal className="story-chapter-copy">
-                <h2>Fewer steps before the race</h2>
-                <p>Picking a vehicle and picking the apps used to be two screens. I tried smaller tiles, rows and badges, then put both choices on one screen.</p>
-              </Reveal>
-              <Lead piece={lead(6)} />
-            </div>
-            <Strip pieces={chapter(6)} label="screens" />
-          </div>
-        </section>
-
-        <section id="fails" className="section band bg-dark">
-          <div className="band-inner wrap-wide">
             <Reveal className="story-chapter-copy">
-              <h2>When it doesn’t go to plan</h2>
-              <p>A race needs apps to run in it, and captains who say yes. These are the screens for when one of those is missing.</p>
+              <h2>Moving into the race</h2>
+              <p>If Ola has no driver after 20 seconds, you can slide into Fast Mode or tap a faster ride.</p>
             </Reveal>
-            <div className="story-group">
-              <h3>Before and during the race</h3>
-              <Strip pieces={titled(7, 'No one', 'Winner', 'One app has', 'No bikes', 'Connection', 'Link gate')} label="screens" />
-            </div>
-            <div className="story-group">
-              <h3>No apps linked, five ways to say it</h3>
-              <Strip pieces={titled(7, 'No apps linked')} label="screens" />
-            </div>
-            <div className="story-group">
-              <h3>One more app needed</h3>
-              <Strip pieces={titled(7, 'One more app')} label="screens" />
-            </div>
+            <Strip pieces={chapter(6)} label="clips" />
           </div>
         </section>
 
@@ -302,16 +255,6 @@ export default function FastModeCaseStudy() {
               <Reveal as="p">Tap the button and watch who accepts first. The winner can change each time. Tap a row to leave that app out.</Reveal>
             </div>
             <FastModeRace />
-          </div>
-        </section>
-
-        <section id="final-flow" className="section">
-          <div className="wrap-wide">
-            <Reveal className="story-chapter-copy">
-              <h2>The final flow, screen by screen</h2>
-              <p>It starts in Compare. If Ola has no driver after 20 seconds, you can slide into Fast Mode or tap a faster ride.</p>
-            </Reveal>
-            <Strip pieces={finalFlow} label="screens" />
           </div>
         </section>
 

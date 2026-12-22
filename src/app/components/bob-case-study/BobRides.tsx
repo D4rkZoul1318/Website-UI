@@ -316,7 +316,7 @@ export default function BobRides() {
         <section className="section section--tight bg-paper" aria-labelledby="next-fast-mode">
           <div className="wrap-wide fm-next">
             <a href={ROUTES.fastMode} className="media-frame fm-next-media" tabIndex={-1} aria-hidden="true">
-              <CaseImage src="/images/fast-mode/start.webp" alt="" ratio="624/1352" />
+              <CaseImage src="/images/fast-mode/flow.webp" alt="" ratio="624/1352" />
             </a>
             <div>
               <h2 id="next-fast-mode">Next: Fast Mode</h2>
