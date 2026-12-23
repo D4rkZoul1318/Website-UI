@@ -519,20 +519,19 @@
   .camera-theme .bob-result .icon-cell { flex: 1 1 0; min-width: 0; }
   .camera-theme .bob-result .icon-cell img { width: 100%; }
 }
-.camera-theme .bob-rejected { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-8); align-items: start; margin-top: var(--space-6); }
-.camera-theme .bob-rejected dt { font-weight: 700; font-size: 1.05rem; }
-.camera-theme .bob-rejected dl { margin: 0; }
-.camera-theme .bob-rejected dd { margin: 4px 0 var(--space-5); color: var(--ink-soft); line-height: 1.6; }
-.camera-theme .bob-final { display: grid; gap: var(--space-6); margin-top: var(--space-7); }
-.camera-theme .bob-final-screens { display: grid; gap: var(--space-6); }
-/* The walkthrough and Home share a row at equal height, the other two screens share the next. */
-@media (min-width: 861px) {
-  .camera-theme .bob-final { display: flex; flex-wrap: wrap; align-items: flex-start; }
-  .camera-theme .bob-final > :first-child { flex: 0 0 28%; }
-  .camera-theme .bob-final-screens { display: contents; }
-  .camera-theme .bob-final-screens figure { flex: 0 0 calc(50% - var(--space-6) / 2); }
-  .camera-theme .bob-final-screens figure:first-child { flex-basis: calc(72% - var(--space-6)); }
+.camera-theme .bob-facts { grid-template-columns: repeat(4, 1fr); }
+.camera-theme .bob-decisions { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--space-8); align-items: center; margin-top: var(--space-6); }
+.camera-theme .bob-decisions dl { margin: 0 0 var(--space-5); }
+.camera-theme .bob-decisions dl > div { padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.camera-theme .bob-decisions dl > div:last-child { border-bottom: 1px solid var(--line); }
+.camera-theme .bob-decisions dt { font-weight: 700; font-size: 1.15rem; }
+.camera-theme .bob-decisions dd { margin: 4px 0 0; color: var(--ink-soft); line-height: 1.55; }
+.camera-theme .bob-screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-7); }
+.camera-theme .bob-screens figure { margin: 0; }
+.camera-theme .bob-screens :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 344 / 768; object-fit: contain; border-radius: 20px; outline: 1px solid rgba(244, 243, 240, 0.16); background: #000; }
+.camera-theme .bob-screens figcaption { margin-top: var(--space-3); text-align: center; color: rgba(244, 243, 240, 0.8); }
+@media (max-width: 860px) {
+  .camera-theme .bob-facts { grid-template-columns: 1fr 1fr; }
+  .camera-theme .bob-decisions { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .camera-theme .bob-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
 }
-.camera-theme .bob-final figure { margin: 0; }
-.camera-theme .bob-final figcaption { margin-top: var(--space-2); color: rgba(244, 243, 240, 0.8); }
-@media (max-width: 860px) { .camera-theme .bob-rejected, .camera-theme .bob-final { grid-template-columns: minmax(0, 1fr); } .camera-theme .bob-final > :first-child { max-width: 340px; width: 100%; margin-inline: auto; } }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Reveal, staggerDelay } from '../camera/Reveal';
+import { Reveal } from '../camera/Reveal';
 import { CountUp } from '../camera/CountUp';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
@@ -17,19 +17,16 @@ export function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio
 
 export type NavSection = { id: string; title: string; category: string };
 
-const NAV_SECTIONS = [
-  { id: 'result', num: '01', title: 'Result', category: 'Overview' },
-  { id: 'facts', num: '02', title: 'My role', category: 'Overview' },
-  { id: 'problem', num: '03', title: 'Problem', category: 'Process' },
-  { id: 'decisions', num: '04', title: 'Decisions', category: 'Process' },
-  { id: 'rejected', num: '05', title: 'Rejected', category: 'Process' },
-  { id: 'final-screens', num: '06', title: 'Final screens', category: 'Outcome' },
-  { id: 'validation', num: '07', title: 'Release', category: 'Outcome' },
-] as const;
+const NAV_SECTIONS: NavSection[] = [
+  { id: 'result', title: 'Overview', category: 'Overview' },
+  { id: 'problem', title: 'Problem', category: 'Process' },
+  { id: 'decisions', title: 'Decisions', category: 'Process' },
+  { id: 'final-screens', title: 'Screens', category: 'Outcome' },
+];
 
 // Sections rendered with the bg-dark/band treatment — used to flip the
 // side-nav rail's numerals/line to a light palette while scrolled over them.
-const DARK_SECTION_IDS = new Set(['decisions', 'final-screens']);
+const DARK_SECTION_IDS = new Set(['final-screens']);
 
 function useActiveSection(sections: readonly NavSection[]) {
   const [active, setActive] = useState<string>(sections[0]?.id ?? '');
@@ -124,44 +121,24 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
   );
 }
 
-const decisions = [
-  {
-    name: 'Facing right, because it looks ready to go',
-    tradeoff: 'Took noticeably longer to iterate. Every vehicle had to be redrawn and retested until the new direction read clearly.',
-    whyItWon: 'Facing right reads as forward motion, a vehicle ready to go, which fit the booking moment better than a static left-facing silhouette.',
-  },
-  {
-    name: 'Easy to recognise beats realistic',
-    tradeoff: "Traded some visual realism for recognizability. The vehicle shapes aren't as photoreal as they could be.",
-    whyItWon: 'Instant recognition mattered more than photorealism. Users identify the vehicle type without a second thought.',
-  },
-  {
-    name: 'One set of colours for light and dark',
-    tradeoff: 'Ruled out bright, saturated colors to keep the set uniform across both themes.',
-    whyItWon: 'The icons stay equally legible in both modes, so switching themes never costs clarity.',
-  },
-];
-
 const facts = [
   { label: 'Role', value: 'Product Designer' },
   { label: 'Dates', value: 'Freelance Sep 2025 to Sep 2026, full-time since Sep 2026' },
-  { label: 'Status', value: 'In production' },
   { label: 'Scope', value: 'Individual: design and research' },
-  { label: 'Location', value: 'Bengaluru' },
-  { label: 'Icon pipeline', value: 'Figma, Maya, Photoshop, AI' },
+  { label: 'Icon tools', value: 'Figma, Maya, Photoshop, AI' },
 ];
 
-const rejected = [
-  { name: 'Flat 2D isometric icons', why: 'The first production generation. The set moved to full-colour 3D with cast shadows.' },
-  { name: 'Left-facing vehicles', why: 'Read as static. Facing right reads as forward motion, a vehicle ready to go.' },
-  { name: 'Photoreal shapes', why: 'Recognising the vehicle instantly mattered more than realism.' },
-  { name: 'Bright, saturated colours', why: 'They would not have stayed uniform across light and dark themes.' },
+const decisions = [
+  { name: 'Full-colour 3D, not flat 2D', why: 'Most ride apps used flat silhouettes. Bob needed to stand apart.' },
+  { name: 'Facing right, not left', why: 'Right reads as ready to go. It meant redrawing and retesting every vehicle.' },
+  { name: 'Recognisable, not photoreal', why: 'Knowing the vehicle instantly matters more than realism.' },
+  { name: 'Muted colours, not bright ones', why: 'One set stays equally clear in light and dark themes.' },
 ];
 
 const finalScreens = [
-  { name: 'home-screen-1', label: 'Home', alt: 'Annotated Bob Rides home screen: location, search, recent rides and the bike, auto and cab icons' },
-  { name: 'home-screen-2', label: 'Ride selection', alt: 'Annotated available rides list comparing bike, auto and cab options with prices' },
-  { name: 'home-screen-3', label: 'Finding a ride', alt: 'Annotated finding-your-ride sheet with progress bar, fare and trip details' },
+  { name: 'home', label: 'Home', alt: 'Bob home screen with a search bar, recent rides, and bike, auto and cab icons' },
+  { name: 'rides', label: 'Compare rides', alt: 'Available rides list comparing bike, auto and cab prices' },
+  { name: 'finding', label: 'Find a ride', alt: 'Finding your ride sheet with a progress bar, fare and trip details' },
 ];
 
 export default function BobRides() {
@@ -177,35 +154,25 @@ export default function BobRides() {
         <section id="result" className="section bg-paper bob-result">
           <div className="wrap-wide">
             <Reveal as="h1">Bob Rides</Reveal>
-            <Reveal as="p" className="lede">Designing a 3D vehicle icon system and dark-mode UI for a taxi aggregator that consolidates Uber, Ola, and Rapido into one app.</Reveal>
+            <Reveal as="p" className="lede">A 3D vehicle icon set and dark-mode interface for an app that brings Uber, Ola and Rapido together.</Reveal>
             <Reveal variant="scale" className="icons-row" style={{ marginTop: 'var(--space-7)' }}>
               <div className="icon-cell"><CaseImage src="/images/bob-images/Car.webp" alt="3D cab icon" ratio="205/154" /><span>Cab</span></div>
               <div className="icon-cell"><CaseImage src="/images/bob-images/Bike.webp" alt="3D bike icon" ratio="205/154" /><span>Bike</span></div>
               <div className="icon-cell"><CaseImage src="/images/bob-images/Auto.webp" alt="3D auto-rickshaw icon" ratio="205/154" /><span>Auto</span></div>
             </Reveal>
-            <Reveal className="problem-copy" style={{ marginTop: 'var(--space-6)' }}>
-              <p>A ground-up 3D vehicle icon system designed specifically for Bob Rides, replacing flat 2D silhouettes across the booking flow.</p>
-              <p style={{ marginTop: 'var(--space-4)' }}>I also designed <a className="link link--inline" href={ROUTES.fastMode}>Fast Mode</a> for bob 2.0, a way to ask every linked app for a ride at once.</p>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="facts" className="section section--tight bg-soft">
-          <div className="wrap-wide">
-            <Reveal as="h2">My role</Reveal>
-            <Reveal as="dl" className="fact-list">
+            <Reveal as="dl" className="fact-list bob-facts">
               {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </Reveal>
           </div>
         </section>
 
-        <section id="problem" className="section">
+        <section id="problem" className="section bg-soft">
           <div className="wrap-wide">
             <Reveal as="h2">Three apps, one decision, every time</Reveal>
             <div className="problem-composition">
               <Reveal className="problem-copy">
-                <p>Ride-hailing apps in India (Uber, Rapido, Ola, Namma Yatri) mostly used flat vehicle silhouettes when I compared them. Users switch between 3 apps to compare prices, adding friction to every ride decision. Bob Rides needed a visual identity strong enough to stand apart, while keeping icons legible at 24px in a dark-mode-native interface.</p>
-                <p style={{ marginTop: 'var(--space-4)' }}>I interviewed approximately 20–30 frequent riders, including friends, family members, and college students, and compared booking flows, pricing and vehicle icons across four competing apps.</p>
+                <p>Riders switch between apps to compare prices, and most of those apps show vehicles as flat silhouettes. Bob needed icons that stood apart and still read at tab-bar size.</p>
+                <p style={{ marginTop: 'var(--space-4)' }}>I interviewed about 20–30 frequent riders, including friends, family and college students, and compared Uber, Ola, Rapido and Namma Yatri.</p>
               </Reveal>
               <Reveal variant="scale" className="spec-plate">
                 <div className="spec-row"><span className="spec-label">Apps users open before booking a ride</span><CountUp target={3} suffix="+" className="spec-value" /></div>
@@ -215,33 +182,16 @@ export default function BobRides() {
           </div>
         </section>
 
-        <section id="decisions" className="section band bg-dark">
-          <div className="band-inner wrap-wide">
-            <Reveal as="h2">Vehicles you recognise at a glance, in light or dark</Reveal>
-            <div className="feature-grid">
-              {decisions.map((d, i) => (
-                <Reveal key={d.name} variant="scale" delay={staggerDelay(i)} className="spec-plate" style={{ padding: 'var(--space-5)' }}>
-                  <h3 style={{ color: 'var(--ink)', fontSize: '1.1rem', fontWeight: 700 }}>{d.name}</h3>
-                  <span className="meta-label" style={{ marginTop: 'var(--space-5)' }}>The tradeoff</span>
-                  <p style={{ color: 'var(--ink-soft)', lineHeight: 1.6 }}>{d.tradeoff}</p>
-                  <span className="meta-label" style={{ marginTop: 'var(--space-4)' }}>Why it won</span>
-                  <p style={{ color: 'var(--ink-soft)', lineHeight: 1.6 }}>{d.whyItWon}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="rejected" className="section bg-paper">
+        <section id="decisions" className="section bg-paper">
           <div className="wrap-wide">
-            <Reveal as="h2">Four directions I dropped</Reveal>
-            <div className="bob-rejected">
-              <Reveal variant="rotate" className="media-frame">
+            <Reveal as="h2">Vehicles you recognise at a glance</Reveal>
+            <div className="bob-decisions">
+              <Reveal className="media-frame">
                 <CaseImage src="/images/bob-images/sketches.webp" alt="Pencil sketches of cars, bikes and autos above three hand-drawn phone wireframes" ratio="1760/1907" />
               </Reveal>
               <Reveal>
                 <dl>
-                  {rejected.map((r) => <div key={r.name}><dt>{r.name}</dt><dd>{r.why}</dd></div>)}
+                  {decisions.map((d) => <div key={d.name}><dt>{d.name}</dt><dd>{d.why}</dd></div>)}
                 </dl>
                 <a className="link" href="https://www.figma.com/design/6doJgq0YhHNlCkv7mLwwLy/bob-UI-Sohum?node-id=732-1630" target="_blank" rel="noopener noreferrer">View icon versions in Figma <span className="arrow" aria-hidden="true">↗</span></a>
               </Reveal>
@@ -252,41 +202,29 @@ export default function BobRides() {
         <section id="final-screens" className="section band bg-dark">
           <div className="band-inner wrap-wide">
             <Reveal as="h2">From choosing a ride to finding one</Reveal>
-            <div className="bob-final">
-              <Reveal className="media-frame hero-video-frame" style={{ background: 'var(--screen-bg)', borderColor: 'rgba(244,243,240,0.16)' }}>
+            <Reveal as="p" className="lede">Riders tried it in the TestFlight beta first. Then it went live.</Reveal>
+            <div className="bob-screens">
+              <Reveal as="figure">
                 {heroVideoFailed ? (
-                  <MediaFallback label="BOB Rides app walkthrough" ratio="416/816" />
+                  <MediaFallback label="Bob app walkthrough" ratio="344/768" />
                 ) : (
                   <video
+                    src="/videos/bob-rides-preview.mp4"
                     autoPlay loop muted playsInline
-                    width={416} height={816}
-                    aria-label="BOB Rides app walkthrough"
+                    aria-label="Bob app walkthrough"
                     onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 1.25; }}
                     onError={() => setHeroVideoFailed(true)}
-                  >
-                    <source src="/videos/bob-rides-preview.mp4" type="video/mp4" />
-                  </video>
+                  />
                 )}
+                <figcaption>In motion</figcaption>
               </Reveal>
-              <div className="bob-final-screens">
-                {finalScreens.map((f) => (
-                  <Reveal as="figure" key={f.name}>
-                    <div className="media-frame"><CaseImage src={`/images/bob-images/major-screens-${f.name}.webp`} alt={f.alt} ratio="1120/843" /></div>
-                    <figcaption>{f.label}</figcaption>
-                  </Reveal>
-                ))}
-              </div>
+              {finalScreens.map((f) => (
+                <Reveal as="figure" key={f.name}>
+                  <CaseImage src={`/images/bob-images/screen-${f.name}.webp`} alt={f.alt} ratio="344/768" />
+                  <figcaption>{f.label}</figcaption>
+                </Reveal>
+              ))}
             </div>
-          </div>
-        </section>
-
-        <section id="validation" className="section bg-soft">
-          <div className="wrap-wide">
-            <Reveal as="h2">Riders used it in beta before it went live</Reveal>
-            <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
-              <p>The redesigned icon system and interface were released through the application's TestFlight beta programme before being promoted to production. Riders used it in the beta first, ahead of the production release.</p>
-              <p style={{ marginTop: 'var(--space-4)' }}>After the beta, the redesigned experience was promoted to the live product.</p>
-            </Reveal>
           </div>
         </section>
 
@@ -297,8 +235,8 @@ export default function BobRides() {
             </a>
             <div>
               <h2 id="next-fast-mode">Next: Fast Mode</h2>
-              <p className="lede">One tap. Three apps. One ride. I turned the wait for a ride into a race between apps.</p>
-              <a className="btn" href={ROUTES.fastMode}>Open the Fast Mode case study <span className="arrow" aria-hidden="true">→</span></a>
+              <p className="lede">I turned the wait for a ride into a race between apps.</p>
+              <a className="btn" href={ROUTES.fastMode}>View case study <span className="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>

@@ -21,22 +21,19 @@ type WorkProject = Clip & {
   url: string;
 };
 
-type BobStudy = Clip & { name: string; title: string; oneLiner: string; tag: string; url: string };
+type BobStudy = Clip & { name: string; title: string; tag: string; url: string };
 
 const BOB_STUDIES: BobStudy[] = [
   {
-    name: 'Bob Rides', title: 'Every fare on one screen', tag: 'Shipped', url: ROUTES.bobRides,
-    oneLiner: 'The app itself: a dark-mode-native system built around a custom 3D vehicle icon set.',
+    name: 'The app', title: 'Every fare on one screen', tag: 'Shipped', url: ROUTES.bobRides,
     video: '/videos/bob-rides-preview.mp4',
   },
   {
-    name: 'Fast Mode', title: 'Turning the wait into a race', tag: 'Designed for bob 2.0', url: ROUTES.fastMode,
-    oneLiner: 'One tap asks three apps at once. From the first six directions to the race above.',
+    name: 'Fast Mode', title: 'Turning the wait into a race', tag: 'For bob 2.0', url: ROUTES.fastMode,
     video: '/videos/fast-mode/flow.mp4',
   },
   {
-    name: 'Safety', title: 'Calling for help without calling by accident', tag: 'Designed for bob 2.0', url: ROUTES.safety,
-    oneLiner: 'One choice and one slide, then every screen that comes after it.',
+    name: 'Safety', title: 'Calling for help without calling by accident', tag: 'For bob 2.0', url: ROUTES.safety,
     video: '/videos/safety/sos.mp4',
   },
 ];
@@ -99,8 +96,8 @@ function BobFeature() {
         </Reveal>
         <Reveal className="vf-project-copy">
           <ProjectHead n="01" year="2025–2026" tag="Playable" name="Bob Rides" title="Booking a ride without juggling three apps" />
-          <p className="vf-project-oneliner">Riders open Uber, Ola and Rapido just to compare a fare. I design the app that puts them on one screen.</p>
-          <p className="vf-project-oneliner">Try Fast Mode, designed for bob 2.0: tap the blue button and see which app accepts first.</p>
+          <p className="vf-project-oneliner">Riders open Uber, Ola and Rapido just to compare a fare. Bob puts them on one screen.</p>
+          <p className="vf-project-oneliner"><strong>Try it:</strong> tap the blue button and see which app accepts first.</p>
           <div className="vf-chip-row">
             <span className="vf-chip">Ride-hailing</span>
             <span className="vf-chip">Product Designer</span>
@@ -113,11 +110,10 @@ function BobFeature() {
             <Reveal>
               <a href={s.url} className="vf-study">
                 <span className="vf-project-frame"><ProjectMedia video={s.video} name={s.name} /></span>
-                <span className="vf-project-status"><span className="vf-project-status-dot" aria-hidden="true"></span>{s.tag}</span>
-                <span className="vf-project-name">{s.name}</span>
-                <h4 className="vf-study-title">{s.title}</h4>
-                <span className="vf-project-oneliner">{s.oneLiner}</span>
-                <span className="vf-study-open"><span>View case study</span> <span className="arrow" aria-hidden="true">→</span></span>
+                <span className="vf-study-copy">
+                  <span className="vf-study-meta"><span className="vf-project-name">{s.name}</span><span>{s.tag}</span></span>
+                  <h4 className="vf-study-title">{s.title} <span className="arrow" aria-hidden="true">→</span></h4>
+                </span>
               </a>
             </Reveal>
           </li>
