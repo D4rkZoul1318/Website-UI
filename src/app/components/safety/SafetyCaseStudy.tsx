@@ -53,7 +53,7 @@ function HeroClip() {
   const [failed, setFailed] = useState(false);
   const label = 'Sliding to open the dialer with 112, then emergency mode turning on';
   return (
-    <figure className="fm-video">
+    <figure className="fm-video story-stage">
       <div className="media-frame">
         {failed
           ? <MediaFallback label={label} ratio="624/1352" />

@@ -1,11 +1,12 @@
 /* Fast Mode case study, plus the links to it on the Bob page. */
-.camera-theme .fm-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-8); align-items: center; }
+.camera-theme .fm-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); align-items: center; }
 .camera-theme .fm-hero-text .lede { font-size: 1.15rem; }
 .camera-theme .fm-tagline { margin-top: var(--space-4); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.35; }
 .camera-theme .fm-note { margin-top: var(--space-5); color: var(--ink-faint); font-size: 0.92rem; line-height: 1.6; max-width: 48ch; }
 
-.camera-theme .fm-video { margin: 0; min-width: 0; }
-.camera-theme .fm-video .media-frame { background: var(--screen-bg); }
+@media (min-width: 561px) { .camera-theme .fm-video { margin: 0; } }
+/* The same width as the phones in the chapters below. */
+.camera-theme .fm-video .media-frame { width: min(280px, 100%); border-radius: 20px; background: var(--screen-bg); }
 .camera-theme .fm-video video { display: block; width: 100%; height: auto; }
 
 .camera-theme .fm-problem p { margin-top: var(--space-4); }
@@ -34,8 +35,7 @@
 }
 @media (max-width: 860px) {
   .camera-theme .fm-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .camera-theme .fm-hero > .fm-video { width: 100%; max-width: 280px; margin-inline: auto; }
-  }
+}
 @media (max-width: 700px) {
   .camera-theme .fm-changes td:nth-child(n) { width: auto; }
   .camera-theme .fm-changes td[data-label] { display: grid; grid-template-columns: 64px minmax(0, 1fr); overflow-wrap: anywhere; }

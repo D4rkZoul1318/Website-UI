@@ -23,6 +23,8 @@ export function Chapter({ title, children, piece, stage, versions = [], versions
   const [open, setOpen] = useState<number | null>(null);
   const rowRef = useRef<HTMLUListElement>(null);
   const others = versions.filter((v) => v !== piece);
+  // A single version sits beside its own note, in the same two halves as the chapter.
+  const lone = others.length === 1 ? others[0] : null;
 
   const move = (direction: number) => {
     const row = rowRef.current!;
@@ -46,9 +48,10 @@ export function Chapter({ title, children, piece, stage, versions = [], versions
         </div>
       </div>
 
-      {others.length > 0 && <div className="story-versions">
+      {others.length > 0 && <div className={`story-versions${lone ? ' is-lone' : ''}${lone && flipped ? ' is-flipped' : ''}`}>
         <div className="story-versions-head">
           <h3>{versionsTitle ?? (piece ? 'Other versions' : 'Versions')}</h3>
+          {lone && <p><b>{lone.title}.</b> {lone.note}</p>}
           {others.length > 3 && (
             <div className="story-versions-nav">
               <button type="button" className="btn btn--icon" onClick={() => move(-1)} aria-label="Earlier versions">←</button>
@@ -60,8 +63,8 @@ export function Chapter({ title, children, piece, stage, versions = [], versions
           {others.map((version) => (
             <li key={version.id}>
               <button type="button" onClick={() => setOpen(versions.indexOf(version))} aria-label={`Open ${version.title}`}>
-                <span className={`story-thumb${version.height / version.width < 2 ? ' is-short' : ''}`}><PieceMedia piece={version} /></span>
-                <span className="story-name">{version.title}</span>
+                <span className="story-cell"><span className={`story-thumb${version.height / version.width < 2 ? ' is-short' : ''}`}><PieceMedia piece={version} /></span></span>
+                {!lone && <span className="story-name">{version.title}</span>}
               </button>
             </li>
           ))}

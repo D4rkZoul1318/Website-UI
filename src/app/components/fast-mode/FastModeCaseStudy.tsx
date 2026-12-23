@@ -47,7 +47,7 @@ function FlowVideo() {
   const [failed, setFailed] = useState(false);
   const label = 'Fast Mode race, ending with a ride booked on Uber';
   return (
-    <figure className="fm-video">
+    <figure className="fm-video story-stage">
       <div className="media-frame">
         {failed
           ? <MediaFallback label={label} ratio="624/1352" />
