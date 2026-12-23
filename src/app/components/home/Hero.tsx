@@ -54,11 +54,12 @@ export function Hero() {
 
       <div className="vf-hero-title-wrap">
         <h1 className="vf-hero-headline">
-          <LineMask delay={80}>Sohum&rsquo;s</LineMask>
-          <LineMask delay={180}>Portfolio</LineMask>
+          <LineMask delay={80}>Sohum</LineMask>
+          <LineMask delay={180}>Bhatnagar</LineMask>
         </h1>
         <p className="vf-hero-tagline">
-          <LineMask delay={320}><span className="vf-italic">Designer by training. Naturalist by instinct.</span></LineMask>
+          <LineMask delay={320}>Product designer at Bob Rides.</LineMask>
+          <LineMask delay={400}><span className="vf-italic">I design interactions you can try.</span></LineMask>
         </p>
       </div>
 
@@ -66,7 +67,6 @@ export function Hero() {
         <div className="vf-hero-col-main">
           <p className="vf-frame-count">About</p>
           <p className="vf-hero-side-copy" style={{ marginTop: 12 }}>
-            Hey, I&rsquo;m Sohum, a product designer at Bob Rides.<br />
             I started out making things move. Now I design interactions, systems and the little details that make an experience feel effortless.
           </p>
           <p className="vf-hero-side-copy" style={{ marginTop: 16 }}>
