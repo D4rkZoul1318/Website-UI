@@ -32,22 +32,6 @@ const PROJECTS: WorkProject[] = [
   },
   {
     frame: 'B', n: '02',
-    title: 'Rewind',
-    oneLiner: 'Every control in a modern music app collapses to the same flat tap. I designed and built a hardware-metaphor player instead: disc rail, EQ knobs, click wheel, each one driving real audio through the Web Audio API.',
-    category: 'Hardware UI', role: 'Designer & Builder', year: '2026', tag: 'Submitted',
-    focal: '24mm', ratio: '4:3', url: ROUTES.rewindCaseStudy,
-    video: '/videos/rewind-preview.mp4',
-  },
-  {
-    frame: 'C', n: '03',
-    title: 'UUCMS Redesign',
-    oneLiner: 'A government student portal took 15 minutes to surface your own marks. I led the redesign, rebuilding the architecture around student goals instead of admin categories, down to two clicks.',
-    category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Concept',
-    focal: '50mm', ratio: '3:2', url: ROUTES.caseStudy,
-    video: '/videos/thumbs/uucms.mp4', fill: true,
-  },
-  {
-    frame: 'D', n: '04',
     title: 'Fast Mode',
     oneLiner: 'One tap asks three ride apps at once, and the first to accept wins. I turned the wait into a race, from the first six directions to one you can play.',
     category: 'Motion & interaction', role: 'Product Designer', year: '2026', tag: 'Designed for bob 2.0',
@@ -55,12 +39,28 @@ const PROJECTS: WorkProject[] = [
     video: '/videos/fast-mode/flow.mp4',
   },
   {
-    frame: 'E', n: '05',
+    frame: 'C', n: '03',
     title: 'Safety',
     oneLiner: 'Getting help during a ride should be quick, and never an accident. I designed one choice and one slide, then every screen that comes after it.',
     category: 'Safety & edge cases', role: 'Product Designer', year: '2026', tag: 'Designed for bob 2.0',
     focal: '105mm', ratio: '6:13', url: ROUTES.safety,
     video: '/videos/safety/sos.mp4',
+  },
+  {
+    frame: 'D', n: '04',
+    title: 'Rewind',
+    oneLiner: 'Every control in a modern music app collapses to the same flat tap. I designed and built a hardware-metaphor player instead: disc rail, EQ knobs, click wheel, each one driving real audio through the Web Audio API.',
+    category: 'Hardware UI', role: 'Designer & Builder', year: '2026', tag: 'Submitted',
+    focal: '24mm', ratio: '4:3', url: ROUTES.rewindCaseStudy,
+    video: '/videos/rewind-preview.mp4',
+  },
+  {
+    frame: 'E', n: '05',
+    title: 'UUCMS Redesign',
+    oneLiner: 'A government student portal took 15 minutes to surface your own marks. I led the redesign, rebuilding the architecture around student goals instead of admin categories, down to two clicks.',
+    category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Concept',
+    focal: '50mm', ratio: '3:2', url: ROUTES.caseStudy,
+    video: '/videos/thumbs/uucms.mp4', fill: true,
   },
 ];
 

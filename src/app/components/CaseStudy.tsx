@@ -282,7 +282,7 @@ export default function CaseStudy() {
         {/* HERO */}
         <section id="hero" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>00</b>: UI/UX REDESIGN · 2026</Reveal>
+            <Reveal className="section-index">SEC.<b>00</b>: UI/UX REDESIGN · 2025</Reveal>
             <div className="hero-primary">
               <Reveal as="h1">UUCMS Student Portal</Reveal>
               <Reveal as="p" className="lede">Redesigning UUCMS, Karnataka's Department of Higher Education student portal, to cut the time it takes to find your results from about 15 minutes to a projected under 60 seconds.</Reveal>
@@ -292,7 +292,7 @@ export default function CaseStudy() {
             </Reveal>
             {/* Project info — admissions-required metadata (location, context,
                 individual/group, year of study, supervisor). Date is skipped:
-                already shown in the SEC.00 line above ("· 2026"). Second pill
+                already shown in the SEC.00 line above ("· 2025"). Second pill
                 row, identical shape to hero-tags, just visually quieter. */}
             <Reveal className="hero-tags hero-tags--meta">
               <span>Location: Bengaluru</span>
