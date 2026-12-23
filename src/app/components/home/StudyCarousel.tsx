@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 
-const SPEED = 16; // px per second
+const SPEED = 28; // px per second
+const HOVER_SPEED = 8; // slow enough to click, but still moving
 const DRAG_THRESHOLD = 6;
-// Smooth scrolling reads a sideways swipe as a tap and sends a late click, so clicks stay blocked this long after a drag.
-const CLICK_BLOCK_MS = 400;
 
 export type CarouselItem = { key: string; href: string; content: ReactNode };
 
@@ -14,8 +13,10 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
   const trackRef = useRef<HTMLUListElement>(null);
   const offset = useRef(0);
   const held = useRef({ hover: false, focus: false });
-  const drag = useRef<{ id: number; x: number; from: number; moved: boolean } | null>(null);
-  const lastDragAt = useRef(-Infinity);
+  const drag = useRef<{ id: number; x: number; y: number; from: number; moved: boolean } | null>(null);
+  // Smooth scrolling reads a sideways swipe as a tap and sends a late click.
+  // So after any swipe, clicks stay blocked until the next clean tap or key press.
+  const blockClicks = useRef(false);
 
   // One full set of cards. The second set is a copy, so jumping back by this much is invisible.
   const place = () => {
@@ -34,8 +35,8 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
     const tick = (now: number) => {
       const seconds = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      if (!held.current.hover && !held.current.focus && !drag.current) {
-        offset.current += SPEED * seconds;
+      if (!held.current.focus && !drag.current) {
+        offset.current += (held.current.hover ? HOVER_SPEED : SPEED) * seconds;
         place();
       }
       frame = requestAnimationFrame(tick);
@@ -52,24 +53,31 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
 
   const onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
-    drag.current = { id: e.pointerId, x: e.clientX, from: offset.current, moved: false };
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: offset.current, moved: false };
   };
   const onPointerMove = (e: PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
+    if (Math.abs(e.clientY - d.y) >= DRAG_THRESHOLD) blockClicks.current = true;
     if (!d.moved) {
       if (Math.abs(dx) < DRAG_THRESHOLD) return;
       d.moved = true;
+      blockClicks.current = true;
       viewRef.current!.setPointerCapture(e.pointerId);
     }
-    lastDragAt.current = performance.now();
     offset.current = d.from - dx;
     place();
   };
-  const endDrag = () => {
-    if (drag.current?.moved) lastDragAt.current = performance.now();
-    drag.current = null;
+  const endDrag = () => { drag.current = null; };
+  const onPointerUp = (e: PointerEvent) => {
+    const d = drag.current;
+    if (d && !d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < DRAG_THRESHOLD) blockClicks.current = false;
+    endDrag();
+  };
+  const onPointerCancel = () => {
+    blockClicks.current = true;
+    endDrag();
   };
   const onPointerLeave = () => {
     held.current.hover = false;
@@ -77,7 +85,7 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
   };
 
   const onClickCapture = (e: MouseEvent) => {
-    if (performance.now() - lastDragAt.current > CLICK_BLOCK_MS) return;
+    if (!blockClicks.current) return;
     e.preventDefault();
     e.stopPropagation();
   };
@@ -105,9 +113,10 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
         onPointerLeave={onPointerLeave}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
         onClickCapture={onClickCapture}
+        onKeyDown={() => { blockClicks.current = false; }}
         onFocus={onFocus}
         onBlur={() => { held.current.focus = false; }}
       >
