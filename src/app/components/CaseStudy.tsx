@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal, staggerDelay } from './camera/Reveal';
 import { MediaFallback } from './camera/MediaFallback';
 import { Nav } from './home/Nav';
+import { Tool } from './ToolLogo';
 import { Footer } from './home/Footer';
 import { CaseStudyNav, type NavSection } from './bob-case-study/BobRides';
 
@@ -215,9 +216,9 @@ export default function CaseStudy() {
             </Reveal>
             <Reveal className="pipeline-row">
               <span className="pipeline-label">Pipeline</span>
-              <span className="pipeline-tool">Figma</span>
+              <Tool name="Figma" />
               <span className="pipeline-arrow" aria-hidden="true">→</span>
-              <span className="pipeline-tool">Figma Make</span>
+              <Tool name="Figma" note="Make" />
             </Reveal>
           </div>
         </section>

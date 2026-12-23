@@ -4,6 +4,7 @@ import { Reveal } from '../camera/Reveal';
 import { CountUp } from '../camera/CountUp';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
+import { Tool } from '../ToolLogo';
 import { Footer } from '../home/Footer';
 import LineSidebar from '../LineSidebar';
 import { handleHashLinkClick, scrollToSection } from '../../lib/scrollToHash';
@@ -141,7 +142,7 @@ const facts = [
   { label: 'Role', value: 'Product Designer' },
   { label: 'Dates', value: 'Freelance Sep 2025 to Sep 2026, full-time since Sep 2026' },
   { label: 'Scope', value: 'Individual: design and research' },
-  { label: 'Icon tools', value: 'Figma, Maya, Photoshop, AI' },
+  { label: 'Icon tools', value: <span className="tool-row"><Tool name="Figma" /><Tool name="Maya" /><Tool name="Photoshop" /><span>+ AI</span></span> },
 ];
 
 const decisions = [

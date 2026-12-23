@@ -218,7 +218,10 @@
   margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--line-soft);
 }
 .camera-theme .pipeline-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; }
-.camera-theme .pipeline-tool { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); }
+.camera-theme .tool-logo { display: block; flex: none; width: 24px; height: 24px; object-fit: contain; }
+.camera-theme .tool { display: inline-flex; align-items: center; gap: 6px; }
+.camera-theme .tool > span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); }
+.camera-theme .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .camera-theme .pipeline-arrow { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
 
 .camera-theme .media-frame { border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; background: var(--paper); }
@@ -351,7 +354,8 @@
 .camera-theme .tools-remaining-groups { display: flex; flex-direction: column; gap: var(--space-3); }
 .camera-theme .tools-remaining-group-label { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 4px; }
 .camera-theme .tools-remaining-group .hero-tags { margin-top: 0; gap: 6px; }
-.camera-theme .tools-remaining-group .hero-tags span { font-size: 12px; padding: 4px 9px; }
+.camera-theme .tools-remaining-group .hero-tags span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 9px; }
+.camera-theme .tools-remaining-group .tool-logo { width: 16px; height: 16px; }
 @media (max-width: 640px) { .camera-theme .facts-subitem { grid-column: 1; } }
 .camera-theme .facts-subitem .meta-label { font-size: 12px; color: var(--ink-soft); margin-bottom: var(--space-3); }
 
@@ -360,7 +364,6 @@
 .camera-theme .tools-wheel-center { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--line); }
 .camera-theme .tools-wheel-item { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; display: flex; align-items: center; justify-content: center; }
 .camera-theme .tools-wheel-item-inner { display: flex; flex-direction: column; align-items: center; gap: 4px; animation: tools-wheel-spin-reverse 30s linear infinite; }
-.camera-theme .tools-wheel-item-inner svg { width: 20px; height: 20px; flex-shrink: 0; }
 .camera-theme .tools-wheel-item-inner span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; color: var(--ink-soft); white-space: nowrap; }
 @keyframes tools-wheel-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes tools-wheel-spin-reverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }

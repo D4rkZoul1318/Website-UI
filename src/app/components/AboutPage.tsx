@@ -3,6 +3,7 @@ import { Reveal, staggerDelay } from './camera/Reveal';
 import { RollingCounter } from './camera/DigitReel';
 import { Nav } from './home/Nav';
 import { ToolsWheel, WHEEL_TOOL_NAMES } from './ToolsWheel';
+import { ToolLogo, hasLogo } from './ToolLogo';
 import { Footer } from './home/Footer';
 
 const experience = [
@@ -104,7 +105,10 @@ export function AboutPage() {
                         <div className="tools-remaining-group" key={group.category}>
                           <span className="tools-remaining-group-label">{group.category}</span>
                           <div className="hero-tags">
-                            {group.items.map((item) => <span key={item}>{item}</span>)}
+                            {group.items.map((item) => {
+                              const logo = item === 'Figma Make' ? 'Figma' : item;
+                              return <span key={item}>{hasLogo(logo) && <ToolLogo name={logo} decorative />}{item}</span>;
+                            })}
                           </div>
                         </div>
                       ))}

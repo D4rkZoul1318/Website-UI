@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Reveal, staggerDelay } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
+import { Tool } from '../ToolLogo';
 import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { handleHashLinkClick } from '../../lib/scrollToHash';
@@ -46,9 +47,9 @@ const soundMap = [
 ];
 
 const aiRoles = [
-  { ord: 'Figma Make', body: 'Made the first layout and parts. I refined them by hand where it drifted.' },
-  { ord: 'Figma MCP', body: 'Checked the built app against the tokens and structure in my design file.' },
-  { ord: 'Claude Code', body: 'Connected the audio engine, the drag on the wheel and faders, and the state changes.' },
+  { ord: 'Figma Make', tool: <Tool name="Figma" note="Make" />, body: 'Made the first layout and parts. I refined them by hand where it drifted.' },
+  { ord: 'Figma MCP', tool: <Tool name="Figma" note="MCP" />, body: 'Checked the built app against the tokens and structure in my design file.' },
+  { ord: 'Claude Code', tool: <Tool name="Claude Code" />, body: 'Connected the audio engine, the drag on the wheel and faders, and the state changes.' },
 ];
 
 // The live prototype is a cross-origin iframe: a down/slow deployment
@@ -146,10 +147,10 @@ export default function RewindCaseStudy() {
             </Reveal>
             <Reveal className="pipeline-row">
               <span className="pipeline-label">Pipeline</span>
-              <span className="pipeline-tool">Figma Make</span><span className="pipeline-arrow">→</span>
-              <span className="pipeline-tool">Figma MCP</span><span className="pipeline-arrow">→</span>
-              <span className="pipeline-tool">Claude Code</span><span className="pipeline-arrow">→</span>
-              <span className="pipeline-tool">Runway</span>
+              <Tool name="Figma" note="Make" /><span className="pipeline-arrow">→</span>
+              <Tool name="Figma" note="MCP" /><span className="pipeline-arrow">→</span>
+              <Tool name="Claude Code" /><span className="pipeline-arrow">→</span>
+              <Tool name="Runway" />
             </Reveal>
           </div>
           <div className="wrap-wide" style={{ marginTop: 'var(--space-8)' }}>
@@ -249,7 +250,7 @@ export default function RewindCaseStudy() {
             <div className="feature-grid">
               {aiRoles.map((f, i) => (
                 <Reveal key={f.ord} delay={staggerDelay(i)} variant="scale" className="feature-cell">
-                  <span className="ord">{f.ord}</span><p>{f.body}</p>
+                  <span className="ord">{f.tool}</span><p>{f.body}</p>
                 </Reveal>
               ))}
             </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
+import { Tool } from '../ToolLogo';
 import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { ROUTES } from '../../routes';
@@ -31,7 +32,7 @@ const facts = [
   { label: 'Role', value: 'Product Designer' },
   { label: 'Company', value: 'Bob Rides' },
   { label: 'Year', value: '2026' },
-  { label: 'Tools', value: 'Figma, Figma motion, Claude (AI-assisted)' },
+  { label: 'Tools', value: <span className="tool-row"><Tool name="Figma" note="+ motion" /><Tool name="Claude" note="AI-assisted" /></span> },
   { label: 'Status', value: 'Designed for bob 2.0' },
 ];
 
