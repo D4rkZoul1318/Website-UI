@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 export function useReveal<T extends HTMLElement = HTMLDivElement>(
-  threshold = 0.15,
+  threshold = 0.1,
   rootMargin = '0px 0px -8% 0px'
 ) {
   const ref = useRef<T | null>(null);

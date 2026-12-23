@@ -52,11 +52,13 @@
 .camera-theme a { color: inherit; }
 
 /* ---- Reveal vocabulary --------------------------------------------- */
-.camera-theme .reveal { opacity: 0; transform: translateY(16px); transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
-.camera-theme .reveal.visible { opacity: 1; transform: translateY(0); }
-.camera-theme .reveal--scale { opacity: 0; transform: scale(0.96) translateY(10px); transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+/* Things rise and grow slightly as they arrive, then settle softly. */
+.camera-theme { --rise: opacity 450ms ease-out, transform 800ms var(--ease-out); }
+.camera-theme .reveal { opacity: 0; transform: translateY(40px) scale(0.97); transition: var(--rise); }
+.camera-theme .reveal.visible { opacity: 1; transform: none; }
+.camera-theme .reveal--scale { opacity: 0; transform: scale(0.94) translateY(10px); transition: var(--rise); }
 .camera-theme .reveal--scale.visible { opacity: 1; transform: scale(1) translateY(0); }
-.camera-theme .reveal--rotate { opacity: 0; transform: translateY(14px) rotate(-0.8deg); transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+.camera-theme .reveal--rotate { opacity: 0; transform: translateY(40px) rotate(-1.5deg); transition: var(--rise); }
 .camera-theme .reveal--rotate.visible { opacity: 1; transform: translateY(0) rotate(0deg); }
 .camera-theme .reveal--clip { clip-path: inset(0 0 100% 0); transition: clip-path 750ms var(--ease-in-out); }
 .camera-theme .reveal--clip.visible { clip-path: inset(0 0 0% 0); }
@@ -70,13 +72,14 @@
    feel). Desktop keeps each variant's own motion untouched. */
 @media (max-width: 860px) {
   .camera-theme .reveal--scale, .camera-theme .reveal--rotate, .camera-theme .reveal--clip {
-    opacity: 0; transform: translateY(16px); clip-path: none;
-    transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+    opacity: 0; transform: translateY(24px); clip-path: none;
+    transition: var(--rise);
   }
   .camera-theme .reveal--scale.visible, .camera-theme .reveal--rotate.visible, .camera-theme .reveal--clip.visible {
     opacity: 1; transform: translateY(0);
   }
-  .camera-theme .reveal--zoom { opacity: 0; transform: translateY(16px); transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+  .camera-theme .reveal { transform: translateY(24px) scale(0.98); }
+  .camera-theme .reveal--zoom { opacity: 0; transform: translateY(24px); transition: var(--rise); }
   .camera-theme .reveal--zoom.visible { opacity: 1; transform: translateY(0); }
   .camera-theme .reveal--zoom > * { transform: none; transition: none; }
   .camera-theme .reveal--zoom.visible > * { transform: none; }

@@ -5,6 +5,7 @@ import { PHOTOS, VISUALS } from '../data/explorations';
 import type { Piece } from '../data/explorations';
 import { handleHashLinkClick } from '../lib/scrollToHash';
 import { useSwipeGuard } from '../lib/useSwipeGuard';
+import { Reveal, staggerDelay } from './camera/Reveal';
 import { MediaFallback } from './camera/MediaFallback';
 import { ImageViewer, LiveViewer } from './explorations/Overlay';
 import type { LiveKind } from './explorations/Overlay';
@@ -38,17 +39,17 @@ function Room({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <section id={id} className="xp-room" aria-labelledby={`${id}-title`}>
       <div className="xp-wrap">
-        <div className="xp-head">
+        <Reveal className="xp-head">
           <h2 id={`${id}-title`}>{room.title}</h2>
           <p>{room.intro}</p>
-        </div>
+        </Reveal>
         {children}
       </div>
     </section>
   );
 }
 
-function VisualTile({ piece, onOpen }: { piece: Piece; onOpen: () => void }) {
+function VisualTile({ piece, delay, onOpen }: { piece: Piece; delay: number; onOpen: () => void }) {
   const inside = (
     <>
       <span className="xp-frame"><Picture src={piece.img} alt="" /></span>
@@ -57,11 +58,11 @@ function VisualTile({ piece, onOpen }: { piece: Piece; onOpen: () => void }) {
     </>
   );
   return (
-    <li>
+    <Reveal as="li" delay={delay}>
       {piece.url
         ? <a className="xp-card" href={piece.url} target="_blank" rel="noopener noreferrer">{inside}</a>
         : <button type="button" className="xp-card" onClick={onOpen}>{inside}</button>}
-    </li>
+    </Reveal>
   );
 }
 
@@ -105,36 +106,36 @@ export function ExplorationsPage() {
 
         <Room id="play">
           <ul className="xp-play">
-            {PLAY.map((item) => (
-              <li key={item.kind}>
+            {PLAY.map((item, i) => (
+              <Reveal as="li" key={item.kind} delay={staggerDelay(i)}>
                 <button type="button" className="xp-card" onClick={() => setLive(item.kind)}>
                   <span className="xp-frame"><Picture src={item.img} alt="" eager /></span>
                   <span className="xp-title">{item.title}</span>
                   <span className="xp-note">{item.note}</span>
                 </button>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Room>
 
-        <Room id="motion"><MotionRow onOpen={setMotion} /></Room>
+        <Room id="motion"><Reveal><MotionRow onOpen={setMotion} /></Reveal></Room>
 
         <Room id="visuals">
           <ul className="xp-visuals">
-            {VISUALS.map((piece) => <VisualTile key={piece.title} piece={piece} onOpen={() => setImage(piece)} />)}
+            {VISUALS.map((piece, i) => <VisualTile key={piece.title} piece={piece} delay={staggerDelay(i % 3)} onOpen={() => setImage(piece)} />)}
           </ul>
         </Room>
 
         <Room id="photos">
           <ul className="xp-photos">
-            {PHOTOS.map((piece) => (
-              <li key={piece.title}>
+            {PHOTOS.map((piece, i) => (
+              <Reveal as="li" key={piece.title} delay={staggerDelay(i % 3)}>
                 <button type="button" className="xp-print" onClick={() => setImage(piece)}>
                   <Picture src={piece.img} alt="" />
                   <span className="xp-title">{piece.title}</span>
                   {piece.note && <span className="xp-note">{piece.note}</span>}
                 </button>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Room>

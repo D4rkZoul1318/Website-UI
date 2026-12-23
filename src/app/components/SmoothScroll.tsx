@@ -18,10 +18,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       smootherRef.current = ScrollSmoother.create({
         wrapper: '#smooth-wrapper',
         content: '#smooth-content',
-        smooth: 2,
+        smooth: 1.65, // a wheel flick settles in about a second
         effects: true,
-        smoothTouch: 0,
-        normalizeScroll: { allowNestedScroll: true },
+        smoothTouch: 0, // phones and tablets keep their own native scroll
       });
     });
 

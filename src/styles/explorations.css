@@ -1,5 +1,8 @@
 /* Explorations: four rooms, each laid out for the kind of work in it. */
 .xp { --radius: clamp(14px, 1.6vw, 22px); }
+/* clip, not hidden: a hidden box can still be nudged sideways when something
+   scrolls a card into view, which makes a click miss. */
+.xp main { overflow-x: clip; }
 .xp .xp-wrap { max-width: 1280px; margin: 0 auto; padding-inline: 24px; }
 
 .xp .xp-hero { background: var(--paper); padding-block: clamp(48px, 7vw, 96px) 32px; }
@@ -34,7 +37,7 @@
 /* Motion: an endless row the width of the screen. Three cards fit between the
    arrows (one on phones), and the next ones fade out at the sides. */
 .xp .xp-carousel { --card: 72vw; position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
-.xp .xp-view { overflow: clip; padding-block: 8px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.xp .xp-view { overflow: clip; margin-block: -32px; padding-block: 40px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .xp .xp-view:active { cursor: grabbing; }
 .xp .xp-motion { display: grid; justify-items: center; }
 .xp .xp-motion li { grid-area: 1 / 1; width: var(--card); will-change: transform; }
@@ -81,11 +84,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .xp .xp-hero li a:hover { text-decoration-color: var(--accent); }
-  .xp .xp-frame img { transition: transform 400ms var(--ease-out); }
-  .xp .xp-card:hover .xp-frame img { transform: scale(1.02); }
+  .xp :is(.xp-frame, .xp-stage) { transition: transform 220ms var(--ease-out), box-shadow 220ms ease; }
+  .xp .xp-card:hover :is(.xp-frame, .xp-stage) { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(20, 20, 18, 0.16); }
   .xp .xp-card:hover .xp-title { text-decoration: underline; text-underline-offset: 4px; }
-  .xp .xp-photos li { transition: rotate 220ms var(--ease-out); }
+  .xp .xp-photos li { transition: var(--rise), rotate 220ms var(--ease-out); }
   .xp .xp-photos li:hover { rotate: 0deg; }
+  .xp .xp-print { transition: transform 220ms var(--ease-out), box-shadow 220ms ease; }
+  .xp .xp-print:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(20, 20, 18, 0.2); }
   .xp .xp-arrow { transition: transform 160ms var(--ease-out), scale 160ms var(--ease-out); }
   .xp .xp-arrow:hover { transform: scale(1.08); }
 }
