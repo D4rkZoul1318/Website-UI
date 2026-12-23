@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { gsap } from 'gsap';
-import { Check, Plus, Share } from 'lucide-react';
-import { RideCard, RideMap } from './screens';
+import { Check, Plus, Share, X } from 'lucide-react';
+import { behind, RideCard, RideMap } from './screens';
 import './safety.css';
 
 const PEOPLE = ['Amma', 'Rahul', 'Priya', 'Karthik'];
@@ -17,21 +17,27 @@ export function ShareDemo() {
   const toggle = (name: string) => setPicked((now) => (now.includes(name) ? now.filter((n) => n !== name) : PEOPLE.filter((n) => n === name || now.includes(n))));
   const save = () => { setSaved(picked); setView('sheet'); };
   const reset = () => { setPicked([]); setSaved([]); setView('ride'); };
+  const close = () => setView(view === 'pick' ? 'sheet' : 'ride');
+  const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+  const open = view === 'sheet' || view === 'pick';
   const names = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(saved);
 
   return (
     <section className="sf sf--ride" aria-label="Share your trip demo">
       <RideMap />
-      <RideCard>
-        {view === 'shared'
-          ? <button type="button" className="sf-button sf-button--line" onClick={reset}>Start again</button>
-          : <button type="button" className="sf-button" onClick={() => setView('sheet')}><Share /> Share trip</button>}
-      </RideCard>
+      <div {...behind(open)}>
+        <RideCard>
+          {view === 'shared'
+            ? <button type="button" className="sf-button sf-button--line" onClick={reset}>Start again</button>
+            : <button type="button" className="sf-button" onClick={() => setView('sheet')}><Share /> Share trip</button>}
+        </RideCard>
+      </div>
       {view === 'shared' && <div className="sf-toast" role="status">Live trip shared with {names}</div>}
 
-      {(view === 'sheet' || view === 'pick') && (
-        <div className="sf-scrim">
-          <div className="sf-sheet" key={view}>
+      {open && (
+        <div className="sf-scrim" onKeyDown={escape}>
+          <div className="sf-sheet" key={view} role="dialog" aria-label={view === 'pick' ? 'Trusted contacts' : 'Share your live trip'}>
+            <button type="button" className="sf-close" onClick={close} aria-label={view === 'pick' ? 'Back to sharing' : 'Close'}><X /></button>
             {view === 'sheet' ? (
               <>
                 <div className="sf-dialog-title">Share your live trip</div>
@@ -98,6 +104,13 @@ export function CheckInDemo() {
     path.style.strokeDasharray = `${length}`;
     path.style.strokeDashoffset = `${length}`;
     if (run === 0) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const { x, y } = path.getPointAtLength(length);
+      bikeRef.current!.setAttribute('transform', `translate(${x} ${y})`);
+      path.style.strokeDashoffset = '0';
+      setAsking(true);
+      return;
+    }
     const ride = { at: 0 };
     const tween = gsap.to(ride, {
       at: length, duration: 3.2, ease: 'power1.inOut',

@@ -105,7 +105,11 @@
 @starting-style { .sf-scrim { opacity: 0; } }
 .sf-sheet { padding: 24px 16px 20px; border-radius: 24px 24px 0 0; background: var(--sf-panel); animation: sf-sheet 320ms cubic-bezier(0.32, 0.72, 0, 1); }
 @keyframes sf-sheet { from { transform: translateY(100%); } }
+.sf-sheet { position: relative; }
 .sf-sheet .sf-button { margin-top: 12px; }
+.sf-close { position: absolute; top: 12px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.sf-close svg { width: 20px; height: 20px; }
+.sf-close ~ .sf-dialog-title { padding-right: 44px; }
 .sf-sheet > .sf-sub { margin-bottom: 18px; }
 .sf-dialog { align-self: center; margin: 0 16px; padding: 24px 16px 16px; border-radius: 18px; background: var(--sf-panel); text-align: center; animation: sf-dialog 220ms var(--sf-out); }
 @keyframes sf-dialog { from { opacity: 0; transform: scale(0.96); } }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ActiveScreen, DialerScreen, HelpScreen, SlideTrack, callSteps, silentSteps, type HelpKind } from './screens';
+import { ActiveScreen, behind, DialerScreen, HelpScreen, SlideTrack, callSteps, silentSteps, type HelpKind } from './screens';
 import './safety.css';
 
 type Screen = 'help' | 'dialer' | 'active';
@@ -81,7 +81,7 @@ export function SosDemo() {
 
   return (
     <section className="sf" aria-label="Emergency help demo">
-      <div className="sf-screen" key={screen} data-tone={screen === 'dialer' ? 'plain' : screen}>
+      <div className="sf-screen" key={screen} {...behind(ending)} data-tone={screen === 'dialer' ? 'plain' : screen}>
         {screen === 'help' && (
           <HelpScreen kind={kind} onKind={setKind}>
             <SlideToConfirm key={kind} label={kind === 'call' ? 'Slide to dial 112' : 'Slide to send silent alert'} onDone={done} />

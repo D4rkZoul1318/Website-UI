@@ -4,6 +4,9 @@ import { ArrowRight, BellOff, Check, Clock, Phone } from 'lucide-react';
 /** Everything on these screens is sample data. */
 export const RIDE = { driver: 'Ramesh K', plate: 'KA 00 AB 0000', near: 'Bannerghatta Main Rd, Hulimavu', drop: 'Begur Lake' };
 
+/** Takes what sits behind an open sheet out of reach of keyboards and screen readers. */
+export const behind = (open: boolean) => (open ? { inert: '' } : {});
+
 export type HelpKind = 'call' | 'silent';
 
 /** What a rider reads out when an operator asks where they are. */
