@@ -47,10 +47,10 @@ export function Footer({ showEmailCta = true, showBehance = true }: FooterProps)
 
         {showEmailCta && (
           <Reveal className="vf-footer-ctas">
-            <a href="mailto:sohum1311@gmail.com" className="vf-btn-terracotta" data-testid="footer-cta-mail">
-              sohum1311@gmail.com<span className="arrow">↗</span>
+            <a href="mailto:sohum1311@gmail.com" className="btn" data-testid="footer-cta-mail">
+              sohum1311@gmail.com<span className="arrow" aria-hidden="true">↗</span>
             </a>
-            <span className="vf-footer-link-underline" data-testid="footer-cta-role">
+            <span className="vf-footer-cta-note" data-testid="footer-cta-role">
               Or, talk about a role, a programme, or a collaboration
             </span>
           </Reveal>
@@ -76,7 +76,7 @@ export function Footer({ showEmailCta = true, showBehance = true }: FooterProps)
           <ul className="vf-footer-list">
             {DIRECTORY.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={(e) => handleHashLinkClick(e, l.href, location.pathname)}>→ {l.label}</a>
+                <a className="link" href={l.href} onClick={(e) => handleHashLinkClick(e, l.href, location.pathname)}>{l.label}</a>
               </li>
             ))}
           </ul>
@@ -89,8 +89,8 @@ export function Footer({ showEmailCta = true, showBehance = true }: FooterProps)
               const isMail = l.href.startsWith('mailto:');
               return (
                 <li key={l.href}>
-                  <a href={l.href} target={isMail ? undefined : '_blank'} rel={isMail ? undefined : 'noopener noreferrer'}>
-                    ↗ {l.label}
+                  <a className="link" href={l.href} target={isMail ? undefined : '_blank'} rel={isMail ? undefined : 'noopener noreferrer'}>
+                    {l.label}{!isMail && <> <span className="arrow" aria-hidden="true">↗</span></>}
                   </a>
                 </li>
               );

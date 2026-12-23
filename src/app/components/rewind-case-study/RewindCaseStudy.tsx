@@ -152,8 +152,8 @@ function LiveUnit() {
                 {timedOut ? (
                   <>
                     <span>Live unit didn&rsquo;t respond</span>
-                    <a href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">
-                      Open full screen instead ↗
+                    <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">
+                      Open full screen instead <span className="arrow" aria-hidden="true">↗</span>
                     </a>
                   </>
                 ) : (
@@ -177,7 +177,7 @@ function LiveUnit() {
       </div>
       <div className="live-unit__bar">
         <span>REWIND · V.01-Alpha · Live</span>
-        <a href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen ↗</a>
+        <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen <span className="arrow" aria-hidden="true">↗</span></a>
       </div>
     </Reveal>
   );
@@ -499,7 +499,7 @@ export default function RewindCaseStudy() {
               <div><span className="meta-label">Working prototype, not a mockup, submitted to Config Makeathon 2026</span><span className="meta-value">1 build</span></div>
             </Reveal>
             <Reveal style={{ marginTop: 'var(--space-7)' }}>
-              <a className="preview-cta" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Launch REWIND →</a>
+              <a className="btn btn--solid" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Launch REWIND <span className="arrow" aria-hidden="true">↗</span></a>
             </Reveal>
           </div>
         </section>

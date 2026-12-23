@@ -176,11 +176,6 @@
 
 .vf-home .vf-nav-right { display: flex; align-items: center; gap: 16px; }
 .vf-home .vf-nav-clock { display: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
-.vf-home .vf-nav-cta {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 6px 12px; border: 1px solid var(--ink); transition: background 150ms, color 150ms;
-}
-@media (hover: hover) and (pointer: fine) { .vf-home .vf-nav-cta:hover { background: var(--ink); color: var(--paper); } }
 .vf-home .vf-nav-track { position: relative; height: 1px; background: var(--hairline); }
 .vf-home .vf-nav-fill { position: absolute; inset: 0 auto 0 0; background: var(--terracotta); }
 @media (min-width: 768px) {
@@ -238,20 +233,6 @@
 .vf-home .vf-hero .vf-frame-count { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40); }
 .vf-home .vf-hero-side-copy { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; max-width: 46ch; }
 .vf-home .vf-hero-foot-ctas { display: flex; align-items: center; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
-.vf-home .vf-hero .vf-btn-solid {
-  display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono);
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 16px;
-  background: var(--ink); color: var(--paper); transition: background 150ms;
-}
-.vf-home .vf-hero .vf-btn-solid:hover { background: var(--terracotta-ink); }
-.vf-home .vf-hero .vf-btn-solid .arrow { transition: transform 150ms; }
-.vf-home .vf-hero .vf-btn-solid:hover .arrow { transform: translateX(3px); }
-.vf-home .vf-hero .vf-link-underline {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-  text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--hairline-strong);
-  transition: color 150ms, text-decoration-color 150ms;
-}
-.vf-home .vf-hero .vf-link-underline:hover { text-decoration-color: var(--terracotta); color: var(--terracotta-ink); }
 .vf-home .vf-hero-scroll {
   position: absolute; bottom: 24px; left: 24px; display: flex; align-items: center; gap: 12px;
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-60);
@@ -270,20 +251,6 @@
 .vf-home .vf-meta-text { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-meta-rule { height: 1px; flex: 1; background: var(--hairline); max-width: 240px; }
 .vf-home .vf-frame-count { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
-.vf-home .vf-btn-solid {
-  display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 16px;
-  background: var(--ink); color: var(--paper); transition: background 150ms;
-}
-@media (hover: hover) and (pointer: fine) { .vf-home .vf-btn-solid:hover { background: var(--terracotta-ink); } }
-.vf-home .vf-btn-solid .arrow { transition: transform 150ms; }
-@media (hover: hover) and (pointer: fine) { .vf-home .vf-btn-solid:hover .arrow { transform: translateX(3px); } }
-.vf-home .vf-link-underline {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-  text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--hairline-strong);
-  transition: color 150ms, text-decoration-color 150ms;
-}
-@media (hover: hover) and (pointer: fine) { .vf-home .vf-link-underline:hover { text-decoration-color: var(--terracotta); color: var(--terracotta-ink); } }
 
 /* ---- Marquee ------------------------------------------------------------ */
 .vf-home .vf-marquee { position: relative; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 32px 0; overflow: hidden; background: var(--paper); }
@@ -347,10 +314,11 @@
 .vf-home .vf-project-num-row .n { font-family: var(--font-display); font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-size: clamp(3rem, 5.5vw, 5rem); }
 .vf-home .vf-project-num-row .year { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-project-title { font-family: var(--font-display); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-variation-settings: "opsz" 32; }
-.vf-home .vf-project-title a:hover { color: var(--terracotta-ink); }
+.vf-home .vf-project-open { align-self: flex-start; }
 .vf-home .vf-project-oneliner { font-family: var(--font-display); font-size: 1rem; color: var(--ink-90); line-height: 1.55; max-width: 42ch; }
 .vf-home .vf-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.vf-home .vf-chip { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 12px; border: 1px solid var(--ink); color: var(--ink); border-radius: 9999px; }
+.vf-home .vf-chip { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-60); }
+.vf-home .vf-chip + .vf-chip::before { content: '·'; margin-right: 8px; }
 @media (min-width: 768px) {
   .vf-home .vf-project-row:nth-child(odd) .vf-project-media { grid-column: 1 / span 7; }
   .vf-home .vf-project-row:nth-child(odd) .vf-project-copy { grid-column: 9 / span 4; margin-top: 8px; }
@@ -456,17 +424,7 @@
    meant for a light background instead of paper-white on this dark one. */
 .camera-theme .vf-footer-title .vf-italic { font-style: italic; font-weight: 400; color: inherit; opacity: 0.9; }
 .camera-theme .vf-footer-ctas { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-.camera-theme .vf-btn-terracotta {
-  display: inline-flex; align-items: center; gap: 16px; font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 20px;
-  background: var(--terracotta); color: var(--ink); transition: transform 150ms;
-}
-@media (hover: hover) and (pointer: fine) { .camera-theme .vf-btn-terracotta:hover { transform: translateY(-1px); } }
-.camera-theme .vf-footer-link-underline {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-  text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(244,243,240,0.4);
-  opacity: 0.6;
-}
+.camera-theme .vf-footer-cta-note { color: rgba(244, 243, 240, 0.75); font-size: 1rem; }
 .camera-theme .vf-footer-cols {
   margin-top: auto; padding-top: 32px; padding-left: 24px; padding-right: 24px;
   border-top: 1px solid rgba(244, 243, 240, 0.15);
@@ -481,9 +439,7 @@
 .camera-theme .vf-footer-status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); }
 .camera-theme .vf-footer-status-text { font-family: var(--font-display); font-size: 1.125rem; font-variation-settings: "opsz" 32; }
 .camera-theme .vf-footer-location { margin-top: 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }
-.camera-theme .vf-footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-.camera-theme .vf-footer-list a { opacity: 0.8; transition: opacity 150ms, color 150ms; }
-@media (hover: hover) and (pointer: fine) { .camera-theme .vf-footer-list a:hover { opacity: 1; color: var(--terracotta); } }
+.camera-theme .vf-footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 .camera-theme .vf-footer-bottom { margin-top: 64px; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; }
 .camera-theme .vf-footer-ghost { font-family: var(--font-display); font-weight: 700; line-height: 1; letter-spacing: -0.06em; user-select: none; font-size: clamp(5rem, 14vw, 14rem); color: rgba(244, 243, 240, 0.06); }
 .camera-theme .vf-footer-fine { display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }

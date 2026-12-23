@@ -93,7 +93,7 @@ export function Nav() {
         />
         <div className="vf-nav-right">
           <span className="vf-nav-clock">IST · {time}</span>
-          <a href="mailto:sohum1311@gmail.com" className="vf-nav-cta">●&nbsp;&nbsp;Available</a>
+          <a href="mailto:sohum1311@gmail.com" className="btn btn--small">●&nbsp;&nbsp;Available</a>
         </div>
       </div>
       <div className="vf-nav-track">

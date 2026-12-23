@@ -85,28 +85,6 @@
   margin-top: 4px;
 }
 
-.contact-submit {
-  font-family: 'JetBrains Mono', Consolas, monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 12px 20px;
-  background: #d91e18;
-  color: #f4f3f0;
-  border: none;
-  cursor: pointer;
-  transition: opacity 150ms, transform 150ms;
-}
-
-@media (hover: hover) and (pointer: fine) { .contact-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-} }
-
-.contact-submit:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
 .contact-status {
   font-family: 'JetBrains Mono', Consolas, monospace;
   font-size: 12px;

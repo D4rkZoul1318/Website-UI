@@ -5,10 +5,10 @@
   --press: scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .camera-theme :is(
-  .vf-btn-solid, .vf-btn-terracotta, .vf-link-underline, .vf-nav-cta, .vf-logo,
-  .vf-pillnav-link, .vf-pillnav-mobile-link, .vf-pillnav-toggle, .vf-footer-list a,
-  .vf-project-frame, .vf-hero-project, .preview-cta, .contact-cta, .contact-submit,
-  .outcome-arrow, .live-unit__cover, .live-unit__bar a, .live-unit__bar button,
+  .btn, .link, .vf-logo,
+  .vf-pillnav-link, .vf-pillnav-mobile-link, .vf-pillnav-toggle,
+  .vf-project-frame, .vf-hero-project,
+  .outcome-arrow, .live-unit__cover, .live-unit__bar button,
   .explore-lightbox button
 ) {
   transition: var(--press),
@@ -16,7 +16,6 @@
     border-color 160ms ease-out, text-decoration-color 160ms ease-out, opacity 160ms ease-out;
 }
 .camera-theme .item-wrapper { transition: var(--press); }
-.camera-theme .vf-footer-list a { display: inline-block; }
 .camera-theme :is(a, button, [role='button']):active { scale: 0.97; }
 
 .camera-theme :is(a, button, [role='button'], [role='slider']):focus-visible {

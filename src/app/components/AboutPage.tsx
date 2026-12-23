@@ -177,14 +177,14 @@ export function AboutPage() {
             <Reveal as="h2">Get in touch.</Reveal>
             <Reveal as="p">Open to product design roles and apprenticeships.</Reveal>
             <div style={{ display: 'flex', gap: 'var(--space-3)', justifyContent: 'center', flexWrap: 'wrap', marginTop: 'var(--space-6)' }}>
-              <Reveal as="a" className="contact-cta" href="mailto:sohum1311@gmail.com">
-                <span>sohum1311@gmail.com</span><span className="arrow">→</span>
+              <Reveal as="a" className="btn" href="mailto:sohum1311@gmail.com">
+                <span>sohum1311@gmail.com</span><span className="arrow" aria-hidden="true">→</span>
               </Reveal>
-              <Reveal as="a" delay={staggerDelay(1)} className="contact-cta" href="https://www.linkedin.com/in/sohum-bhatnagar-9b2301276/" target="_blank" rel="noopener noreferrer">
-                <span>LinkedIn</span><span className="arrow">↗</span>
+              <Reveal as="a" delay={staggerDelay(1)} className="btn" href="https://www.linkedin.com/in/sohum-bhatnagar-9b2301276/" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span><span className="arrow" aria-hidden="true">↗</span>
               </Reveal>
-              <Reveal as="a" delay={staggerDelay(2)} className="contact-cta" href="https://www.behance.net/sohumbhatnagar" target="_blank" rel="noopener noreferrer">
-                <span>Behance</span><span className="arrow">↗</span>
+              <Reveal as="a" delay={staggerDelay(2)} className="btn" href="https://www.behance.net/sohumbhatnagar" target="_blank" rel="noopener noreferrer">
+                <span>Behance</span><span className="arrow" aria-hidden="true">↗</span>
               </Reveal>
             </div>
           </div>

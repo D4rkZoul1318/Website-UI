@@ -70,7 +70,7 @@ export default function FastModeCaseStudy() {
               <Reveal as="h1">Fast Mode</Reveal>
               <Reveal as="p" className="fm-tagline">One tap. Three apps. One ride.</Reveal>
               <Reveal as="p" className="lede">Fast Mode asks every linked ride app at once and books the first one to accept.</Reveal>
-              <Reveal as="p" className="fm-links"><a className="fm-button" href="#race">Play the race ↓</a></Reveal>
+              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#race">Play the race <span aria-hidden="true">↓</span></a></Reveal>
               <Reveal as="p" className="fm-note">The fares, times and drivers on this page are sample data.</Reveal>
             </div>
             <FlowVideo />
@@ -157,7 +157,7 @@ export default function FastModeCaseStudy() {
               <li>Does the race make the wait feel shorter?</li>
               <li>Do riders understand why the winner is not always the cheapest?</li>
             </Reveal>
-            <a className="fm-button" href={ROUTES.bobRides}>← Back to Bob Rides</a>
+            <a className="btn" href={ROUTES.bobRides}><span aria-hidden="true">←</span> Back to Bob Rides</a>
           </div>
         </section>
       </main>

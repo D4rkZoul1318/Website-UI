@@ -112,13 +112,14 @@ export function SelectedWork() {
                 <span className="n">{p.n}</span>
                 <span className="year">{p.year}</span>
               </div>
-              <h3 className="vf-project-title"><a href={p.url}>{p.title}</a></h3>
+              <h3 className="vf-project-title">{p.title}</h3>
               <p className="vf-project-oneliner">{p.oneLiner}</p>
               <div className="vf-chip-row">
                 <span className="vf-chip">{p.category}</span>
                 <span className="vf-chip">{p.role}</span>
                 <span className="vf-chip">{p.tag}</span>
               </div>
+              <a href={p.url} className="btn vf-project-open">View case study <span className="sr-only">of {p.title}</span><span className="arrow" aria-hidden="true">→</span></a>
             </Reveal>
           </div>
         ))}

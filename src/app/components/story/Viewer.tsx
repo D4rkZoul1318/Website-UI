@@ -74,11 +74,11 @@ export function Viewer({ pieces, index, label, onMove, onClose }: ViewerProps) {
             {pieces.length > 1 && (
               <>
                 <span className="story-count">{index + 1} of {pieces.length}</span>
-                <button type="button" className="story-button is-icon" onClick={() => step(-1)} aria-label="Previous">←</button>
-                <button type="button" className="story-button is-icon" onClick={() => step(1)} aria-label="Next">→</button>
+                <button type="button" className="btn btn--icon" onClick={() => step(-1)} aria-label="Previous">←</button>
+                <button type="button" className="btn btn--icon" onClick={() => step(1)} aria-label="Next">→</button>
               </>
             )}
-            <button type="button" className="story-button" onClick={onClose}>Close</button>
+            <button type="button" className="btn" onClick={onClose}>Close</button>
           </div>
         </div>
       </div>

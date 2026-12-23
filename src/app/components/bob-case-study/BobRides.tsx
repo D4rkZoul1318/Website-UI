@@ -208,7 +208,7 @@ export default function BobRides() {
             </Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-6)' }}>
               <p>A ground-up 3D vehicle icon system designed specifically for Bob Rides, replacing flat 2D silhouettes across the booking flow.</p>
-              <p style={{ marginTop: 'var(--space-4)' }}>I also designed <a className="fm-inline-link" href={ROUTES.fastMode}>Fast Mode</a> for bob 2.0, a way to ask every linked app for a ride at once.</p>
+              <p style={{ marginTop: 'var(--space-4)' }}>I also designed <a className="link link--inline" href={ROUTES.fastMode}>Fast Mode</a> for bob 2.0, a way to ask every linked app for a ride at once.</p>
             </Reveal>
           </div>
         </section>
@@ -266,7 +266,7 @@ export default function BobRides() {
                 <dl>
                   {rejected.map((r) => <div key={r.name}><dt>{r.name}</dt><dd>{r.why}</dd></div>)}
                 </dl>
-                <a className="preview-cta" href="https://www.figma.com/design/6doJgq0YhHNlCkv7mLwwLy/bob-UI-Sohum?node-id=732-1630" target="_blank" rel="noopener noreferrer">View icon versions in Figma →</a>
+                <a className="link" href="https://www.figma.com/design/6doJgq0YhHNlCkv7mLwwLy/bob-UI-Sohum?node-id=732-1630" target="_blank" rel="noopener noreferrer">View icon versions in Figma <span className="arrow" aria-hidden="true">↗</span></a>
               </Reveal>
             </div>
           </div>
@@ -321,7 +321,7 @@ export default function BobRides() {
             <div>
               <h2 id="next-fast-mode">Next: Fast Mode</h2>
               <p className="lede">One tap. Three apps. One ride. I turned the wait for a ride into a race between apps.</p>
-              <a className="fm-button" href={ROUTES.fastMode}>Open the Fast Mode case study →</a>
+              <a className="btn" href={ROUTES.fastMode}>Open the Fast Mode case study <span className="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>

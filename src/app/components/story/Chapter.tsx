@@ -49,8 +49,8 @@ export function Chapter({ title, children, piece, stage, versions, flipped }: Ch
           <h3>{piece ? 'Other versions' : 'Versions'}</h3>
           {others.length > 3 && (
             <div className="story-versions-nav">
-              <button type="button" className="story-button is-icon" onClick={() => move(-1)} aria-label="Earlier versions">←</button>
-              <button type="button" className="story-button is-icon" onClick={() => move(1)} aria-label="Later versions">→</button>
+              <button type="button" className="btn btn--icon" onClick={() => move(-1)} aria-label="Earlier versions">←</button>
+              <button type="button" className="btn btn--icon" onClick={() => move(1)} aria-label="Later versions">→</button>
             </div>
           )}
         </div>

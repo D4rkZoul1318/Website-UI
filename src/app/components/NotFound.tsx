@@ -17,10 +17,10 @@ export function NotFound() {
           <h1 className="vf-section-title">Frame not found</h1>
           <p>Nothing was captured at this address. The link may be old or mistyped.</p>
           <div className="vf-notfound-links">
-            <a href={ROUTES.home} className="vf-btn-solid">
+            <a href={ROUTES.home} className="btn btn--solid">
               <span>Back to home</span><span className="arrow" aria-hidden="true">→</span>
             </a>
-            <a href={ROUTES.explorations} className="vf-link-underline">See explorations</a>
+            <a href={ROUTES.explorations} className="link">See explorations</a>
           </div>
         </div>
       </main>

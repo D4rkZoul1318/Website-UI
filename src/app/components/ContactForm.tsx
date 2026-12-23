@@ -59,7 +59,7 @@ export function ContactForm() {
           disabled={status === 'sending'}
         />
         <div className="contact-form-footer">
-          <button type="submit" className="contact-submit" disabled={status === 'sending'} data-testid="contact-submit">
+          <button type="submit" className="btn btn--accent" disabled={status === 'sending'} data-testid="contact-submit">
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
           {status === 'success' && (
