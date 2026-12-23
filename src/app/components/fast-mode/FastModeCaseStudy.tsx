@@ -91,7 +91,7 @@ export default function FastModeCaseStudy() {
 
         <section id="loaders" className="section band bg-dark">
           <div className="band-inner wrap-wide">
-            <Chapter title="Making the wait worth watching" piece={piece('lanes')} versions={chapter(2)}>
+            <Chapter flipped title="Making the wait worth watching" piece={piece('lanes')} versions={chapter(2)}>
               <p>A spinner only says wait. A race shows that every app has been asked, and that one of them is about to answer.</p>
               <p>I tried four ways to show it. Lanes became the final race.</p>
             </Chapter>
@@ -109,7 +109,7 @@ export default function FastModeCaseStudy() {
 
         <section id="booked" className="section bg-soft">
           <div className="wrap-wide">
-            <Chapter title="The moment it is booked" piece={piece('final-rapido')} versions={chapter(4)}>
+            <Chapter flipped title="The moment it is booked" piece={piece('final-rapido')} versions={chapter(4)}>
               <p>The tick draws first, then the logo takes its place, so you have time to read who won. The glow takes the colour of the app.</p>
             </Chapter>
           </div>
