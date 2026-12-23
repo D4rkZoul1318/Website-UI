@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MOTION_IDEAS } from '../../data/motionIdeas';
 import type { MotionIdea } from '../../data/motionIdeas';
 import { usePlayInView } from '../story/playback';
@@ -21,39 +22,26 @@ function MotionTile({ idea, onOpen }: { idea: MotionIdea; onOpen: () => void }) 
   );
 }
 
-/** One row that scrolls sideways: swipe on touch, arrows or trackpad elsewhere. */
+/** A carousel: swipe on touch, side arrows elsewhere. The arrows loop at the ends. */
 export function MotionRow({ onOpen }: { onOpen: (idea: MotionIdea) => void }) {
   const row = useRef<HTMLUListElement>(null);
-  const [ends, setEnds] = useState({ start: true, end: false });
 
-  useEffect(() => {
+  const step = (direction: 1 | -1) => {
     const el = row.current!;
-    const measure = () => {
-      const start = el.scrollLeft < 8;
-      const end = el.scrollLeft + el.clientWidth > el.scrollWidth - 8;
-      setEnds((was) => (was.start === start && was.end === end ? was : { start, end }));
-    };
-    measure();
-    el.addEventListener('scroll', measure, { passive: true });
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => { el.removeEventListener('scroll', measure); ro.disconnect(); };
-  }, []);
-
-  const step = (direction: number) => {
+    const last = el.scrollWidth - el.clientWidth;
+    const atEnd = direction === 1 ? el.scrollLeft > last - 8 : el.scrollLeft < 8;
+    const next = el.scrollLeft + direction * el.clientWidth * 0.7;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.current!.scrollBy({ left: direction * row.current!.clientWidth * 0.8, behavior: calm ? 'instant' : 'smooth' });
+    el.scrollTo({ left: atEnd ? (direction === 1 ? 0 : last) : next, behavior: calm ? 'instant' : 'smooth' });
   };
 
   return (
-    <>
-      <div className="xp-arrows">
-        <button type="button" aria-label="Previous animations" aria-disabled={ends.start} onClick={() => step(-1)}>←</button>
-        <button type="button" aria-label="More animations" aria-disabled={ends.end} onClick={() => step(1)}>→</button>
-      </div>
+    <div className="xp-carousel" role="group" aria-label="Animations">
+      <button type="button" className="xp-arrow" aria-label="Previous animations" onClick={() => step(-1)}><ChevronLeft size={22} aria-hidden="true" /></button>
       <ul ref={row} className="xp-motion">
         {MOTION_IDEAS.map((idea) => <MotionTile key={idea.slug} idea={idea} onOpen={() => onOpen(idea)} />)}
       </ul>
-    </>
+      <button type="button" className="xp-arrow xp-arrow--next" aria-label="Next animations" onClick={() => step(1)}><ChevronRight size={22} aria-hidden="true" /></button>
+    </div>
   );
 }
