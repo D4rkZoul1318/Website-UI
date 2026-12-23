@@ -158,8 +158,3 @@
   .fmr .fmr-times { gap: 5px; }
   .fmr-time { gap: 4px; padding: 0 7px 0 4px; font-size: 12px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .fmr :is(.fmr-title, .fmr-subtitle, .fmr-badge) { animation: none; }
-  .fmr :is(.fmr-row, .fmr-action):active:not(:disabled) { scale: none; opacity: 0.8; }
-}

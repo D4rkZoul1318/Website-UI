@@ -85,8 +85,6 @@ function drawResult(ids: AppId[], lastWinners: AppId[]): Finisher[] {
   });
 }
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function Logo({ app }: { app: RideApp }) {
   return (
     <span className={`fmr-logo fmr-logo--${app.id}`}>
@@ -95,11 +93,12 @@ function Logo({ app }: { app: RideApp }) {
   );
 }
 
+/** The race only ever runs because someone tapped the button, so it plays in full
+    even when the device asks for reduced motion. Without it there is nothing to see. */
 export function FastModeRace() {
   const [selected, setSelected] = useState<AppId[]>(APPS.map((app) => app.id));
   const [phase, setPhase] = useState<Phase>('idle');
   const [result, setResult] = useState<Finisher[]>([]);
-  const [reduced, setReduced] = useState(false);
   const [minimumHint, setMinimumHint] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
@@ -135,14 +134,9 @@ export function FastModeRace() {
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
 
-  const showResult = (tl: gsap.core.Timeline, at: number, still: boolean) => {
+  const showResult = (tl: gsap.core.Timeline, at: number) => {
     tl.call(() => setPhase('booked'), undefined, at);
     tl.to(find('.fmr-grid'), { autoAlpha: 0, duration: 0.2, ease: 'none' }, at);
-    if (still) {
-      tl.set(find('.fmr-disc, .fmr-tick, .fmr-tick svg, .fmr-line'), { clearProps: 'all' }, at);
-      tl.to(find('.fmr-result'), { autoAlpha: 1, duration: 0.25, ease: 'none' }, at + 0.1);
-      return;
-    }
     const show = at + 0.2;
     tl.set(find('.fmr-result'), { autoAlpha: 1 }, show);
     tl.fromTo(find('.fmr-disc'), { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'fmr-enter' }, show);
@@ -155,12 +149,10 @@ export function FastModeRace() {
 
   const start = () => {
     reset();
-    const still = prefersReducedMotion();
     const finishers = drawResult(selected, lastWinnersRef.current);
     const winner = finishers[0];
     const names = APPS.filter((app) => selected.includes(app.id)).map((app) => app.name).join(', ');
 
-    setReduced(still);
     setResult(finishers);
     setMinimumHint(false);
     setPhase('race');
@@ -173,13 +165,6 @@ export function FastModeRace() {
 
     const tl = gsap.timeline();
     timelineRef.current = tl;
-
-    if (still) {
-      tl.call(announceWinner, undefined, 0.9);
-      showResult(tl, 0.9, true);
-      if (document.hidden) tl.pause();
-      return;
-    }
 
     const offsets = gsap.utils.shuffle(START_OFFSETS.slice(0, finishers.length));
     finishers.forEach(({ id, time }, i) => {
@@ -217,7 +202,7 @@ export function FastModeRace() {
 
     // The winner is declared at the exact moment its bar, the first one home, reaches the end.
     tl.call(() => { setPhase('won'); announceWinner(); }, undefined, winner.time);
-    showResult(tl, finishers[finishers.length - 1].time + 0.55, false);
+    showResult(tl, finishers[finishers.length - 1].time + 0.55);
     if (document.hidden) tl.pause();
   };
 
@@ -251,7 +236,7 @@ export function FastModeRace() {
   let title = 'Starting grid';
   let subtitle = minimumHint ? 'Keep at least two apps in the race.' : 'First to accept wins. Tap an app to skip it.';
   if (phase === 'race') {
-    title = `${reduced ? 'Asking' : 'Racing'} ${racing.length} apps…`;
+    title = `Racing ${racing.length} apps…`;
     subtitle = 'First to accept gets you.';
   } else if (phase !== 'idle' && winner) {
     title = `${winner.name} is on the way`;
@@ -348,8 +333,7 @@ export function FastModeRace() {
                     {place === 0 && <span className="fmr-p1">P1</span>}
                     <Logo app={appById(id)} />
                     <span className="fmr-sr">{appById(id).name}</span>
-                    {/* No bars ran with reduced motion, so there are no times to report. */}
-                    {!reduced && <span>{time.toFixed(1)}s</span>}
+                    <span>{time.toFixed(1)}s</span>
                   </li>
                 ))}
               </ol>

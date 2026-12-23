@@ -6,27 +6,25 @@ import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { ROUTES } from '../../routes';
 import { fastModeIterations } from '../../data/fastModeIterations';
-import { Strip } from '../story/Strip';
+import { Chapter } from '../story/Chapter';
 import { TapClip } from '../story/TapClip';
 import { FastModeRace } from './FastModeRace';
 
 const NAV_SECTIONS: readonly NavSection[] = [
   { id: 'result', title: 'Result', category: 'Overview' },
   { id: 'problem', title: 'Problem', category: 'Overview' },
-  { id: 'loaders', title: 'Loaders', category: 'Process' },
+  { id: 'loaders', title: 'The wait', category: 'Process' },
   { id: 'race', title: 'The race', category: 'Process' },
   { id: 'booked', title: 'Booked', category: 'Process' },
-  { id: 'choosing', title: 'Choosing apps', category: 'Process' },
   { id: 'switching', title: 'Switching', category: 'Process' },
-  { id: 'try-it', title: 'Try it', category: 'Outcome' },
-  { id: 'motion', title: 'Motion', category: 'Outcome' },
+  { id: 'details', title: 'Details', category: 'Outcome' },
   { id: 'next', title: 'Next tests', category: 'Outcome' },
 ];
 
 const DARK_SECTION_IDS = new Set(['loaders']);
 
 const chapter = (n: number) => fastModeIterations.filter((i) => i.chapter === n);
-const titled = (n: number, ...starts: string[]) => chapter(n).filter((i) => starts.some((s) => i.title.startsWith(s)));
+const piece = (slug: string) => fastModeIterations.find((i) => i.slug === slug)!;
 
 const facts = [
   { label: 'Role', value: 'Product Designer' },
@@ -72,119 +70,82 @@ export default function FastModeCaseStudy() {
               <Reveal as="h1">Fast Mode</Reveal>
               <Reveal as="p" className="fm-tagline">One tap. Three apps. One ride.</Reveal>
               <Reveal as="p" className="lede">Fast Mode asks every linked ride app at once and books the first one to accept.</Reveal>
-              <Reveal as="p" className="fm-links"><a className="fm-button" href="#try-it">Play the race ↓</a></Reveal>
+              <Reveal as="p" className="fm-links"><a className="fm-button" href="#race">Play the race ↓</a></Reveal>
               <Reveal as="p" className="fm-note">The fares, times and drivers on this page are sample data.</Reveal>
             </div>
             <FlowVideo />
           </div>
         </section>
 
-        <section id="facts" className="section section--tight bg-soft">
+        <section id="problem" className="section bg-soft">
           <div className="wrap-wide">
-            <Reveal as="h2">Facts</Reveal>
+            <Reveal className="problem-copy fm-problem">
+              <h2>Finding the quickest ride takes several apps</h2>
+              <p>My goal was to get people the quickest ride from every linked app, in at most two steps, on a screen that feels fast.</p>
+            </Reveal>
             <Reveal as="dl" className="fact-list">
               {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </Reveal>
           </div>
         </section>
 
-        <section id="problem" className="section">
-          <div className="wrap-wide fm-problem">
-            <Reveal className="problem-copy">
-              <h2>Finding the quickest ride takes several apps</h2>
-              <p style={{ marginTop: 'var(--space-4)' }}>People open several ride apps to find the quickest ride.</p>
-              <p>My goal was to get them the quickest ride from every linked app, in at most two steps, on a screen that feels fast.</p>
-            </Reveal>
-          </div>
-        </section>
-
         <section id="loaders" className="section band bg-dark">
           <div className="band-inner wrap-wide">
-            <Reveal className="story-chapter-copy">
-              <h2>Making the wait worth watching</h2>
-              <p>A spinner only says wait. A race shows that every app has been asked, and that one of them is about to answer. I tried four ways to show it.</p>
-              <p>Lanes became the final race. Slot reels lost because four reels could not fit “Rapido”. It needed six.</p>
-            </Reveal>
-            <Strip pieces={chapter(2)} label="ways to wait" columns={4} />
+            <Chapter title="Making the wait worth watching" piece={piece('lanes')} versions={chapter(2)}>
+              <p>A spinner only says wait. A race shows that every app has been asked, and that one of them is about to answer.</p>
+              <p>I tried four ways to show it. Lanes became the final race.</p>
+            </Chapter>
           </div>
         </section>
 
         <section id="race" className="section">
           <div className="wrap-wide">
-            <div className="story-chapter">
-              <Reveal className="story-chapter-copy">
-                <h2>No winner until someone wins</h2>
-                <p>My first race put a Fastest label on a lane before any app had accepted. Nobody knows who will be first at that point, so I took it off until the last burst.</p>
-                <p>Each app also moves with its own rhythm. Uber is steady with a late surge, Ola starts quickly and fades, and Rapido stutters. Identical timing felt mechanical.</p>
-              </Reveal>
-              <Strip pieces={chapter(3)} label="race versions" columns={3} />
-            </div>
+            <Chapter title="No winner until someone wins" stage={<FastModeRace />} versions={chapter(3)}>
+              <p>My first race put a Fastest label on a lane before any app had accepted. Nobody knows who will be first at that point, so I took it off until the last burst.</p>
+              <p>Race it yourself: tap the button and watch who accepts first. Tap a row to leave that app out.</p>
+            </Chapter>
           </div>
         </section>
 
         <section id="booked" className="section bg-soft">
           <div className="wrap-wide">
-            <div className="story-chapter">
-              <Reveal className="story-chapter-copy">
-                <h2>The moment it is booked</h2>
-                <p>I tried a tick, three flags and a seal. In the final the tick draws first, then the logo takes its place, so you have time to read who won. The glow takes the colour of the app.</p>
-              </Reveal>
-              <Strip pieces={titled(4, 'Final')} label="final versions" columns={3} />
-            </div>
-            <Strip pieces={titled(4, 'Tick', 'Flag', 'Glowing')} label="earlier versions" columns={6} />
+            <Chapter title="The moment it is booked" piece={piece('final-rapido')} versions={chapter(4)}>
+              <p>The tick draws first, then the logo takes its place, so you have time to read who won. The glow takes the colour of the app.</p>
+            </Chapter>
           </div>
         </section>
 
-        <section id="choosing" className="section">
+        <section id="switching" className="section">
           <div className="wrap-wide">
-            <div className="story-chapter is-half">
-              <Reveal className="story-chapter-copy">
-                <h2>Choosing who races</h2>
+            <Chapter title="Moving into the race" piece={piece('switch-to-race')} versions={chapter(6)}>
+              <p>If Ola has no driver after 20 seconds, you can slide into Fast Mode or tap a faster ride.</p>
+            </Chapter>
+          </div>
+        </section>
+
+        <section id="details" className="section bg-soft">
+          <div className="wrap-wide">
+            <Reveal as="h2">Smaller details</Reveal>
+            <Reveal className="fm-details">
+              <details>
+                <summary>Choosing who races</summary>
                 <p>You can leave an app out before the race starts. That small control went through nine styles, from a thin ring to filled dots, app colours, switches and raised knobs.</p>
-              </Reveal>
-              <Strip pieces={chapter(5)} label="selectors" columns={2} />
-            </div>
-          </div>
-        </section>
-
-        <section id="switching" className="section bg-soft">
-          <div className="wrap-wide">
-            <div className="story-chapter">
-              <Reveal className="story-chapter-copy">
-                <h2>Moving into the race</h2>
-                <p>If Ola has no driver after 20 seconds, you can slide into Fast Mode or tap a faster ride.</p>
-              </Reveal>
-              <Strip pieces={chapter(6)} label="clips" columns={3} />
-            </div>
-          </div>
-        </section>
-
-        <section id="try-it" className="section bg-paper" aria-label="Try it">
-          <div className="wrap-wide fm-try">
-            <div className="fm-try-copy">
-              <Reveal as="h2">Now race it yourself</Reveal>
-              <Reveal as="p">Tap the button and watch who accepts first. The winner can change each time. Tap a row to leave that app out.</Reveal>
-            </div>
-            <FastModeRace />
-          </div>
-        </section>
-
-        <section id="motion" className="section bg-soft">
-          <div className="wrap-wide">
-            <Reveal as="h2">Motion details I changed</Reveal>
-            <Reveal>
-              <table className="ed fm-changes">
-                <thead><tr><th scope="col">Detail</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-                <tbody>
-                  {changes.map((c) => (
-                    <tr key={c.what}><td>{c.what}</td><td data-label="Before">{c.before}</td><td data-label="After">{c.after}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-              <ul className="fm-also">
-                <li>Each lane dips back about 4 px before a burst.</li>
-                <li>Cancel works during the race.</li>
-              </ul>
+              </details>
+              <details>
+                <summary>How each app moves</summary>
+                <p>Uber is steady with a late surge, Ola starts quickly and fades, and Rapido stutters. Identical timing felt mechanical. Each lane dips back about 4 px before a burst.</p>
+              </details>
+              <details>
+                <summary>Motion values I changed</summary>
+                <table className="ed fm-changes">
+                  <thead><tr><th scope="col">Detail</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                  <tbody>
+                    {changes.map((c) => (
+                      <tr key={c.what}><td>{c.what}</td><td data-label="Before">{c.before}</td><td data-label="After">{c.after}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </details>
             </Reveal>
           </div>
         </section>
