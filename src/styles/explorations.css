@@ -1,0 +1,98 @@
+/* Explorations: four rooms, each laid out for the kind of work in it. */
+.xp .xp-wrap { max-width: 1280px; margin: 0 auto; padding-inline: 24px; }
+
+.xp .xp-hero { background: var(--paper); padding-block: clamp(48px, 7vw, 96px) 32px; }
+.xp .xp-hero h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+.xp .xp-hero p { max-width: 46ch; margin-top: 20px; font-size: 1.125rem; line-height: 1.55; color: var(--ink-soft); }
+.xp .xp-hero ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 32px; }
+.xp .xp-hero li a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; }
+.xp .xp-hero li span { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--ink-faint); }
+
+.xp .xp-room { padding-top: clamp(56px, 7vw, 96px); }
+.xp .xp-room:last-child { padding-bottom: clamp(64px, 8vw, 112px); }
+.xp .xp-room > .xp-wrap { position: relative; }
+.xp .xp-head { margin-bottom: 28px; }
+.xp .xp-head h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.xp .xp-head p { margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+
+/* Every piece is one button or link: picture, name, one short line. */
+.xp :is(.xp-card, .xp-print) { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.xp .xp-frame { display: block; overflow: hidden; background: var(--soft-grey); }
+.xp .xp-frame .media-fallback { height: 100%; }
+.xp .xp-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xp .xp-title { display: block; margin-top: 14px; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.xp .xp-note { display: block; margin-top: 2px; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-faint); }
+
+.xp :is(.xp-play, .xp-visuals) { display: grid; gap: 32px 24px; }
+.xp .xp-play .xp-frame { aspect-ratio: 14 / 9; }
+.xp .xp-play li:last-child .xp-frame { aspect-ratio: 4 / 5; }
+.xp .xp-visuals .xp-frame { aspect-ratio: 4 / 3; }
+.xp .xp-visuals li:last-child img { object-position: left; }
+
+/* Motion: a sideways row, all at one height. It bleeds to the screen edge so a
+   cut-off tile shows there is more. */
+.xp .xp-motion {
+  --tile: clamp(300px, 34vw, 440px);
+  display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none;
+  margin-inline: -24px; padding: 4px 24px 8px; scroll-padding-inline: 24px; scroll-snap-type: x proximity;
+}
+.xp .xp-motion::-webkit-scrollbar { display: none; }
+.xp .xp-motion li { flex: none; scroll-snap-align: start; }
+.xp .xp-motion .xp-card { width: min-content; }
+.xp .xp-screen { display: block; height: var(--tile); max-width: 78vw; overflow: hidden; border-radius: clamp(14px, 1.6vw, 22px); background: var(--screen-bg); }
+.xp .xp-screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left; }
+.xp .xp-arrows { display: none; }
+
+/* Photos: prints on the table, each at a slight angle. */
+.xp .xp-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+.xp .xp-photos li:first-child { grid-column: 1 / -1; }
+.xp .xp-print { display: flex; flex-direction: column; justify-content: flex-start; height: 100%; padding: 10px 10px 18px; background: var(--paper); border-radius: 3px; box-shadow: 0 10px 26px rgba(20, 20, 18, 0.14); }
+.xp .xp-print img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.xp .xp-print .xp-note { font-size: 0.875rem; }
+.xp .xp-photos li { rotate: -1deg; }
+.xp .xp-photos li:nth-child(even) { rotate: 0.8deg; }
+
+@media (min-width: 700px) {
+  .xp .xp-play { grid-template-columns: 2fr 1fr; }
+  .xp .xp-play .xp-frame, .xp .xp-play li:last-child .xp-frame { aspect-ratio: auto; height: clamp(300px, 38vw, 500px); }
+
+  .xp .xp-visuals { grid-template-columns: repeat(3, 1fr); }
+  .xp .xp-visuals li:nth-child(1) { grid-area: 1 / 1 / 3 / 3; }
+  .xp .xp-visuals li:nth-child(1) .xp-card { display: flex; flex-direction: column; height: 100%; }
+  .xp .xp-visuals li:nth-child(1) .xp-frame { position: relative; flex: 1; aspect-ratio: auto; }
+  .xp .xp-visuals li:nth-child(1) .xp-frame > * { position: absolute; inset: 0; }
+  .xp .xp-visuals li:nth-child(n + 4) .xp-frame { aspect-ratio: 1; }
+  .xp .xp-visuals li:last-child { grid-column: 1 / -1; }
+  .xp .xp-visuals li:last-child .xp-frame { aspect-ratio: 2400 / 459; }
+
+  .xp .xp-arrows { display: flex; gap: 8px; position: absolute; top: 0; right: 24px; }
+  .xp .xp-arrows button { width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 4px; background: none; color: var(--ink); font-size: 18px; cursor: pointer; }
+  .xp .xp-arrows button[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+
+  .xp .xp-photos { grid-template-columns: repeat(6, 1fr); gap: 32px 24px; }
+  .xp .xp-photos li, .xp .xp-photos li:first-child { grid-column: span 2; }
+  .xp .xp-photos li:nth-child(-n + 2) { grid-column: span 3; }
+}
+@media (min-width: 1328px) {
+  /* Line the first tile up with the page while the row still reaches both edges. */
+  .xp .xp-motion { margin-inline: calc(616px - 50vw); padding-inline: calc(50vw - 616px); scroll-padding-inline: calc(50vw - 616px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xp .xp-hero li a:hover { text-decoration-color: var(--accent); }
+  .xp .xp-frame img { transition: transform 400ms var(--ease-out); }
+  .xp .xp-card:hover .xp-frame img { transform: scale(1.02); }
+  .xp .xp-card:hover .xp-title { text-decoration: underline; text-underline-offset: 4px; }
+  .xp .xp-photos li { transition: rotate 220ms var(--ease-out); }
+  .xp .xp-photos li:hover { rotate: 0deg; }
+  .xp .xp-arrows button:not([aria-disabled='true']):hover { background: var(--ink); color: var(--paper); }
+}
+
+/* Viewer for a single picture. Long artwork scrolls at a readable size. */
+.camera-theme .explore-lightbox:focus { outline: none; }
+.camera-theme .explore-lightbox__frame { display: flex; }
+.camera-theme .explore-lightbox--wide .explore-lightbox__frame { width: 100%; overflow-x: auto; }
+.camera-theme .explore-lightbox--wide img { max-width: none; width: auto; height: min(70vh, 459px); border-radius: 0; }
+.camera-theme .explore-lightbox--tall .explore-lightbox__frame { height: 100%; width: min(900px, 100%); overflow-y: auto; }
+.camera-theme .explore-lightbox--tall img { max-height: none; max-width: 100%; width: 100%; height: max-content; border-radius: 0; }
+.camera-theme .explore-lightbox button { width: 48px; height: 48px; top: 16px; right: 16px; border-radius: 50%; background: rgba(12, 12, 12, 0.8); opacity: 1; }
