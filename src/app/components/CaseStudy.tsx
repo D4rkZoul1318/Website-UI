@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Reveal, staggerDelay } from './camera/Reveal';
 import { MediaFallback } from './camera/MediaFallback';
 import { Nav } from './home/Nav';
 import { Footer } from './home/Footer';
-import LineSidebar from './LineSidebar';
-import { handleHashLinkClick, scrollToSection } from '../lib/scrollToHash';
+import { CaseStudyNav, type NavSection } from './bob-case-study/BobRides';
 
 function CompareImage({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
@@ -13,49 +11,26 @@ function CompareImage({ src, alt }: { src: string; alt: string }) {
   return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
 }
 
-const NAV_SECTIONS = [
-  { id: 'hero', num: '00', title: 'UUCMS Portal', category: 'Overview' },
-  { id: 'the-problem', num: '01', title: 'The Problem', category: 'Discovery' },
-  { id: 'understanding-the-failure', num: '02', title: 'Understanding the Failure', category: 'Research' },
-  { id: 'key-research-findings', num: '03', title: 'Key Research Findings', category: 'Research' },
-  { id: 'competitive-analysis', num: '04', title: 'Competitive Analysis', category: 'Research' },
-  { id: 'before-after', num: '05', title: 'Before and After', category: 'Design' },
-  { id: 'decisions', num: '06', title: 'Decisions That Mattered', category: 'Design' },
-  { id: 'the-redesign', num: '07', title: 'The Redesign', category: 'Outcome' },
-  { id: 'what-changed', num: '08', title: 'What Changed', category: 'Outcome' },
-  { id: 'concept-validation', num: '09', title: 'Concept Validation', category: 'Outcome' },
-  { id: 'reflection', num: '10', title: 'Reflection', category: 'Outcome' },
-] as const;
-
-const NAV_HEADINGS = NAV_SECTIONS.reduce<Record<number, string>>((acc, s, i) => {
-  if (i === 0 || s.category !== NAV_SECTIONS[i - 1].category) acc[i] = s.category;
-  return acc;
-}, {});
+const NAV_SECTIONS: NavSection[] = [
+  { id: 'hero', title: 'Overview', category: 'Overview' },
+  { id: 'the-problem', title: 'Problem', category: 'Research' },
+  { id: 'understanding-the-failure', title: 'Research', category: 'Research' },
+  { id: 'key-research-findings', title: 'Findings', category: 'Research' },
+  { id: 'competitive-analysis', title: 'References', category: 'Research' },
+  { id: 'before-after', title: 'Before and after', category: 'Design' },
+  { id: 'decisions', title: 'Decisions', category: 'Design' },
+  { id: 'the-redesign', title: 'Redesign', category: 'Outcome' },
+  { id: 'what-changed', title: 'Results', category: 'Outcome' },
+  { id: 'concept-validation', title: 'Feedback', category: 'Outcome' },
+  { id: 'reflection', title: 'Next', category: 'Outcome' },
+];
 
 const DARK_SECTION_IDS = new Set(['before-after']);
 
-function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState<string>(ids[0] ?? '');
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-    );
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [ids]);
-  return active;
-}
-
 const researchCards = [
-  { eyebrow: 'Personal Observation', title: 'First-hand Experience', body: 'As a direct user of UUCMS, navigation patterns and failure states were documented through repeated use. Initial attempts to locate the marks card required navigating through multiple misleading subsections. Results were filed under exam and fee categories with no logical grouping.' },
-  { eyebrow: 'User Interviews', title: 'Peer Validation', body: 'Conversations with classmates revealed a consistent pattern. Students less familiar with technology could not navigate independently. Digitally fluent students resorted to phone calls with peers to navigate together. When a digital tool requires human assistance for a primary task, the tool has failed.' },
-  { eyebrow: 'Heuristic Evaluation', title: 'System Audit', body: "The portal was evaluated against Nielsen's 10 Usability Heuristics. Critical violations found: no system feedback, admin-centric labelling, zero back navigation, hover flyouts requiring pixel-precise interaction, and no wayfinding or breadcrumbs." },
+  { eyebrow: 'Personal Observation', title: 'Marks were filed under exams and fees', body: 'As a direct user of UUCMS, navigation patterns and failure states were documented through repeated use. Initial attempts to locate the marks card required navigating through multiple misleading subsections. Results were filed under exam and fee categories with no logical grouping.' },
+  { eyebrow: 'User Interviews', title: 'Classmates had to help each other', body: 'Conversations with classmates revealed a consistent pattern. Students less familiar with technology could not navigate independently. Digitally fluent students resorted to phone calls with peers to navigate together. When a digital tool requires human assistance for a primary task, the tool has failed.' },
+  { eyebrow: 'Heuristic Evaluation', title: 'No feedback, no way back, no breadcrumbs', body: "The portal was evaluated against Nielsen's 10 Usability Heuristics. Critical violations found: no system feedback, admin-centric labelling, zero back navigation, hover flyouts requiring pixel-precise interaction, and no wayfinding or breadcrumbs." },
 ];
 
 const keyFindings = [
@@ -73,9 +48,9 @@ const competitiveRows = [
 ];
 
 const decisions = [
-  { num: '01', title: 'Goal-oriented Information Architecture', body: 'The original portal organised information around administrative categories: Academics, Exam, Reports. Students think in goals: I want to see my marks, I want to pay my fee. Every navigation label was rewritten to reflect student intent, not backend structure.' },
-  { num: '02', title: 'Progressive Disclosure', body: 'The dashboard surfaces the most critical information immediately: current SGPA, payment status, upcoming events. Detail is accessible on demand. Students get answers in seconds without being overwhelmed by the full system complexity.' },
-  { num: '03', title: 'Wayfinding by Default', body: 'The original portal had zero back navigation. Every page in the redesign has breadcrumbs, an active sidebar state, and a consistent shell. Users always know where they are and how to get back.' },
+  { num: '01', title: 'Menus named after what students want to do', body: 'The original portal organised information around administrative categories: Academics, Exam, Reports. Students think in goals: I want to see my marks, I want to pay my fee. Every navigation label was rewritten to reflect student intent, not backend structure.' },
+  { num: '02', title: 'The answers students need most come first', body: 'The dashboard surfaces the most critical information immediately: current SGPA, payment status, upcoming events. Detail is accessible on demand. Students get answers in seconds without being overwhelmed by the full system complexity.' },
+  { num: '03', title: 'You always know where you are', body: 'The original portal had zero back navigation. Every page in the redesign has breadcrumbs, an active sidebar state, and a consistent shell. Users always know where they are and how to get back.' },
 ];
 
 const outcomeSlides = [
@@ -94,7 +69,7 @@ function CompareSlider() {
     setPct(Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100)));
   };
 
-  const afterDominant = pct >= 50;
+  const afterDominant = pct <= 50;
 
   return (
     <>
@@ -129,7 +104,7 @@ function CompareSlider() {
             }}
           >
             <div className="compare-pane compare-before"><CompareImage src="/images/original-uucms.webp" alt="Original UUCMS portal" /></div>
-            <div className="compare-pane compare-after" style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}>
+            <div className="compare-pane compare-after" style={{ clipPath: `inset(0 0 0 ${pct}%)` }}>
               <CompareImage src="/images/redesigned-dashboard.webp" alt="Redesigned UUCMS dashboard" />
             </div>
             <div className="compare-label before">Before</div>
@@ -209,74 +184,11 @@ function OutcomeCarousel() {
 
 export default function CaseStudy() {
   useEffect(() => { document.title = 'UUCMS Redesign, Sohum Bhatnagar'; }, []);
-  const activeSection = useActiveSection(NAV_SECTIONS.map((s) => s.id));
-  const navOnDark = DARK_SECTION_IDS.has(activeSection);
 
   return (
     <div className="camera-theme case-page uucms">
       <Nav />
-      {createPortal(
-        <>
-          <nav
-            aria-label="Case study sections"
-            className="mobile-nav-fallback"
-            style={{
-              position: 'fixed', top: 63, left: 0, right: 0, zIndex: 8,
-              gap: 'var(--space-4)', overflowX: 'auto',
-              padding: 'var(--space-2) var(--space-6)',
-              background: 'rgba(226, 224, 220, 0.97)', borderBottom: '1px solid var(--line-soft)',
-              WebkitOverflowScrolling: 'touch',
-            }}
-          >
-            {NAV_SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                onClick={(e) => handleHashLinkClick(e, `#${s.id}`, '')}
-                title={s.title}
-                aria-current={activeSection === s.id ? 'true' : undefined}
-                style={{
-                  flex: '0 0 auto', display: 'inline-flex', alignItems: 'center',
-                  padding: '13px 6px',
-                  fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.08em',
-                  textTransform: 'uppercase', textDecoration: 'none', whiteSpace: 'nowrap',
-                  color: activeSection === s.id ? 'var(--accent-text)' : 'var(--ink-faint)',
-                  fontWeight: activeSection === s.id ? 700 : 500,
-                }}
-              >
-                {s.num}
-              </a>
-            ))}
-          </nav>
-
-          <LineSidebar
-            items={NAV_SECTIONS.map((s) => s.title)}
-            headings={NAV_HEADINGS}
-            accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}
-            textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.7)'}
-            markerColor={navOnDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(26, 26, 26, 0.15)'}
-            headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.7)'}
-            showIndex
-            showMarker
-            proximityRadius={60}
-            maxShift={14}
-            falloff="smooth"
-            markerLength={20}
-            markerGap={0}
-            tickScale={0.44}
-            scaleTick
-            itemGap={4}
-            fontSize={0.75}
-            smoothing={220}
-            activeIndex={NAV_SECTIONS.findIndex((s) => s.id === activeSection)}
-            onItemClick={(index) => {
-              scrollToSection(NAV_SECTIONS[index].id);
-          history.pushState(null, '', `#${NAV_SECTIONS[index].id}`);
-            }}
-          />
-        </>,
-        document.getElementById('fixed-ui-root')!
-      )}
+      <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
       <main className="has-mobile-nav">
         {/* HERO */}
@@ -314,7 +226,7 @@ export default function CaseStudy() {
         <section id="the-problem" className="section bg-soft">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>01</b>: PROBLEM</Reveal>
-            <Reveal as="h2">The Problem</Reveal>
+            <Reveal as="h2">Finding your marks could take 10 to 15 minutes</Reveal>
             <div className="problem-composition">
               <Reveal className="problem-copy">
                 <p>UUCMS is the official student portal for Karnataka's Department of Higher Education. Despite being a primary academic tool, finding marks required navigating through an admin-centric structure that had no logical connection to how students think.</p>
@@ -333,7 +245,7 @@ export default function CaseStudy() {
         <section id="understanding-the-failure" className="section bg-paper">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>02</b>: RESEARCH</Reveal>
-            <Reveal as="h2">Understanding the Failure</Reveal>
+            <Reveal as="h2">Students needed each other’s help to use it</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>The redesign began by understanding why students struggled to complete everyday academic tasks. Rather than immediately redesigning screens, I focused on identifying recurring usability failures through first-hand observation, conversations with students, and heuristic evaluation of the existing portal.</p>
             </Reveal>
@@ -353,7 +265,7 @@ export default function CaseStudy() {
         <section id="key-research-findings" className="section bg-paper">
           <div className="wrap-wide">
             <Reveal className="section-index">SEC.<b>03</b>: RESEARCH</Reveal>
-            <Reveal as="h2">Key Research Findings</Reveal>
+            <Reveal as="h2">Students think in goals, the portal thinks in departments</Reveal>
             <div className="research-grid is-pairs">
               {keyFindings.map((f, i) => (
                 <Reveal key={f.num} variant="scale" delay={staggerDelay(i)} className="spec-plate" style={{ padding: 'var(--space-5)' }}>
@@ -374,7 +286,7 @@ export default function CaseStudy() {
             <div className="competitive-head">
               <div>
                 <Reveal className="section-index">SEC.<b>04</b>: RESEARCH</Reveal>
-                <Reveal as="h2">Competitive Analysis</Reveal>
+                <Reveal as="h2">What I took from four references</Reveal>
               </div>
               <Reveal as="p" className="lede">Four reference points studied to identify patterns worth adopting.</Reveal>
             </div>
@@ -402,7 +314,7 @@ export default function CaseStudy() {
         <section id="before-after" className="section section--cinema bg-dark">
           <div className="wrap-wide cinema-head">
             <Reveal className="section-index">SEC.<b>05</b>: DESIGN</Reveal>
-            <Reveal as="h2">Before and After</Reveal>
+            <Reveal as="h2">From admin menus to student goals</Reveal>
             <Reveal as="p" className="drag-cue">Drag to compare</Reveal>
           </div>
           <CompareSlider />
@@ -412,7 +324,7 @@ export default function CaseStudy() {
         <section id="decisions" className="section bg-paper">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>06</b>: DESIGN</Reveal>
-            <Reveal as="h2">Decisions That Mattered</Reveal>
+            <Reveal as="h2">Three decisions that make things easier to find</Reveal>
             <ol className="decision-column">
               {decisions.map((d, i) => (
                 <Reveal key={d.num} as="li" delay={staggerDelay(i)} className="decision-entry">
@@ -431,7 +343,7 @@ export default function CaseStudy() {
         <section id="the-redesign" className="section bg-soft">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>07</b>: OUTCOME</Reveal>
-            <Reveal as="h2">The Redesign</Reveal>
+            <Reveal as="h2">Marks, fees and events on one dashboard</Reveal>
             <Reveal as="p" className="lede">Finding your results is projected to drop from about 15 minutes to under 60 seconds, based on the redesign's 2-click path.</Reveal>
             <OutcomeCarousel />
           </div>
@@ -441,7 +353,7 @@ export default function CaseStudy() {
         <section id="what-changed" className="section bg-paper">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>08</b>: OUTCOME</Reveal>
-            <Reveal as="h2">What Changed</Reveal>
+            <Reveal as="h2">Your results are two clicks from the dashboard</Reveal>
             <Reveal variant="scale" className="facts-row">
               <div><span className="meta-label">To access results from dashboard</span><span className="meta-value">2 clicks</span></div>
               <div><span className="meta-label">Projected time reduction</span><span className="meta-value">15 min → ~60 sec (projected)</span></div>
@@ -454,7 +366,7 @@ export default function CaseStudy() {
         <section id="concept-validation" className="section bg-soft">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>09</b>: OUTCOME</Reveal>
-            <Reveal as="h2">Concept Validation</Reveal>
+            <Reveal as="h2">Five students found the new structure easier to understand</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>Before finalising the redesign, the prototype was reviewed by five university students through guided walkthroughs. Because the prototype was not fully interactive, the sessions focused on whether participants could understand the information architecture, predict navigation paths, and locate key academic tasks without assistance.</p>
               <p style={{ marginTop: 'var(--space-4)' }}>Participants consistently found the redesigned structure easier to understand than the existing UUCMS portal. They also pointed out several improvements. That feedback supported organising the interface around student goals rather than administrative categories.</p>
@@ -472,7 +384,7 @@ export default function CaseStudy() {
         <section id="reflection" className="section bg-paper">
           <div className="wrap">
             <Reveal className="section-index">SEC.<b>10</b>: OUTCOME</Reveal>
-            <Reveal as="h2">Reflection</Reveal>
+            <Reveal as="h2">Next, I would test a working prototype</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>This project reinforced that improving usability is often less about adding new functionality and more about organising information around how people naturally think. Designing for students required shifting the system from an administrative perspective to a task-oriented experience.</p>
               <p style={{ marginTop: 'var(--space-4)' }}>This project also highlighted how government digital services can benefit from applying user-centred design principles commonly found in consumer products, without increasing system complexity.</p>

@@ -19,12 +19,12 @@ export type NavSection = { id: string; title: string; category: string };
 
 const NAV_SECTIONS = [
   { id: 'result', num: '01', title: 'Result', category: 'Overview' },
-  { id: 'facts', num: '02', title: 'Facts', category: 'Overview' },
+  { id: 'facts', num: '02', title: 'My role', category: 'Overview' },
   { id: 'problem', num: '03', title: 'Problem', category: 'Process' },
   { id: 'decisions', num: '04', title: 'Decisions', category: 'Process' },
   { id: 'rejected', num: '05', title: 'Rejected', category: 'Process' },
   { id: 'final-screens', num: '06', title: 'Final screens', category: 'Outcome' },
-  { id: 'validation', num: '07', title: 'Validation', category: 'Outcome' },
+  { id: 'validation', num: '07', title: 'Release', category: 'Outcome' },
 ] as const;
 
 // Sections rendered with the bg-dark/band treatment — used to flip the
@@ -126,17 +126,17 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
 
 const decisions = [
   {
-    name: 'Vehicle direction: left-facing to isometric right-facing',
+    name: 'Facing right, because it looks ready to go',
     tradeoff: 'Took noticeably longer to iterate. Every vehicle had to be redrawn and retested until the new direction read clearly.',
     whyItWon: 'Facing right reads as forward motion, a vehicle ready to go, which fit the booking moment better than a static left-facing silhouette.',
   },
   {
-    name: 'Vehicle choice: recognizable over realistic',
+    name: 'Easy to recognise beats realistic',
     tradeoff: "Traded some visual realism for recognizability. The vehicle shapes aren't as photoreal as they could be.",
     whyItWon: 'Instant recognition mattered more than photorealism. Users identify the vehicle type without a second thought.',
   },
   {
-    name: 'Color system built for both light and dark',
+    name: 'One set of colours for light and dark',
     tradeoff: 'Ruled out bright, saturated colors to keep the set uniform across both themes.',
     whyItWon: 'The icons stay equally legible in both modes, so switching themes never costs clarity.',
   },
@@ -192,7 +192,7 @@ export default function BobRides() {
 
         <section id="facts" className="section section--tight bg-soft">
           <div className="wrap-wide">
-            <Reveal as="h2">Facts</Reveal>
+            <Reveal as="h2">My role</Reveal>
             <Reveal as="dl" className="fact-list">
               {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </Reveal>
@@ -217,7 +217,7 @@ export default function BobRides() {
 
         <section id="decisions" className="section band bg-dark">
           <div className="band-inner wrap-wide">
-            <Reveal as="h2">Three decisions that shaped the system</Reveal>
+            <Reveal as="h2">Vehicles you recognise at a glance, in light or dark</Reveal>
             <div className="feature-grid">
               {decisions.map((d, i) => (
                 <Reveal key={d.name} variant="scale" delay={staggerDelay(i)} className="spec-plate" style={{ padding: 'var(--space-5)' }}>
@@ -234,7 +234,7 @@ export default function BobRides() {
 
         <section id="rejected" className="section bg-paper">
           <div className="wrap-wide">
-            <Reveal as="h2">Sketches and what I rejected</Reveal>
+            <Reveal as="h2">Four directions I dropped</Reveal>
             <div className="bob-rejected">
               <Reveal variant="rotate" className="media-frame">
                 <CaseImage src="/images/bob-images/sketches.webp" alt="Pencil sketches of cars, bikes and autos above three hand-drawn phone wireframes" ratio="1760/1907" />
@@ -251,7 +251,7 @@ export default function BobRides() {
 
         <section id="final-screens" className="section band bg-dark">
           <div className="band-inner wrap-wide">
-            <Reveal as="h2">Final screens</Reveal>
+            <Reveal as="h2">From choosing a ride to finding one</Reveal>
             <div className="bob-final">
               <Reveal className="media-frame hero-video-frame" style={{ background: 'var(--screen-bg)', borderColor: 'rgba(244,243,240,0.16)' }}>
                 {heroVideoFailed ? (
@@ -282,7 +282,7 @@ export default function BobRides() {
 
         <section id="validation" className="section bg-soft">
           <div className="wrap-wide">
-            <Reveal as="h2">Validation</Reveal>
+            <Reveal as="h2">Riders used it in beta before it went live</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>The redesigned icon system and interface were released through the application's TestFlight beta programme before being promoted to production. Riders used it in the beta first, ahead of the production release.</p>
               <p style={{ marginTop: 'var(--space-4)' }}>After the beta, the redesigned experience was promoted to the live product.</p>

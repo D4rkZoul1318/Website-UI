@@ -330,13 +330,6 @@
 .camera-theme .cinema-stage { max-width: 1400px; margin: 0 auto; padding-inline: var(--space-5); }
 
 
-.camera-theme .flow-chart { display: flex; flex-direction: column; align-items: center; max-width: 620px; margin: var(--space-6) auto 0; }
-.camera-theme .flow-node { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: var(--space-4) var(--space-5); background: var(--paper); text-align: center; }
-.camera-theme .flow-node .flow-label { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 6px; }
-.camera-theme .flow-node p { color: var(--ink-soft); font-size: 0.94rem; line-height: 1.55; }
-.camera-theme .flow-node--accent { background: var(--accent-dim); border-color: rgba(217, 30, 24, 0.35); }
-.camera-theme .flow-node--accent .flow-label { color: var(--accent-text); }
-.camera-theme .flow-connector { width: 1px; height: var(--space-6); background: var(--line); }
 .camera-theme .flow-tap { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--ink-faint); text-transform: uppercase; margin: var(--space-2) 0; }
 
 .camera-theme .facts-row { display: grid; grid-template-columns: 0.7fr 1fr 1.3fr; gap: var(--space-7); border-top: 1px solid var(--line); padding-top: var(--space-5); margin-top: var(--space-6); }
