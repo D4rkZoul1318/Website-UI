@@ -5,6 +5,7 @@ import { Nav } from '../home/Nav';
 import { Tool } from '../ToolLogo';
 import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
+import { Power } from 'lucide-react';
 import { handleHashLinkClick } from '../../lib/scrollToHash';
 
 function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
@@ -25,6 +26,16 @@ const NAV_SECTIONS: NavSection[] = [
 ];
 
 const DARK_SECTION_IDS = new Set(['instrument', 'live-unit']);
+
+const facts = [
+  { label: 'Type', value: 'Hardware UI' },
+  { label: 'Context', value: 'Figma Config Makeathon submission' },
+  { label: 'Year', value: '2026' },
+  { label: 'Scope', value: 'Individual: design and build' },
+  { label: 'Location', value: 'Bengaluru' },
+  { label: 'Stage', value: 'Post-graduation, no formal supervisor' },
+  { label: 'Tools', value: <span className="tool-row"><Tool name="Figma" note="Make" /><Tool name="Figma" note="MCP" /><Tool name="Claude Code" /><Tool name="Runway" /></span> },
+];
 
 const directions = [
   { title: 'Playlist', body: 'Fast and familiar, but every action was still a scroll or a tap.', status: 'Dropped' },
@@ -103,7 +114,8 @@ function LiveUnit() {
             aria-label="Power on the live REWIND prototype"
             onClick={() => setPowered(true)}
           >
-            <span className="power-ring" aria-hidden="true">⏻</span>
+            <img src="/images/rewind/player.webp" alt="" loading="lazy" decoding="async" />
+            <span className="power-ring" aria-hidden="true"><Power size={26} strokeWidth={1.75} /></span>
             <span className="live-unit__label">Power On: Try the Live Unit</span>
             <span className="live-unit__sub">Loads the full prototype in place</span>
           </button>
@@ -126,35 +138,15 @@ export default function RewindCaseStudy() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav">
-        {/* SEC.00 — HERO */}
+      <main className="has-mobile-nav fm-page">
         <section id="hero" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>00</b>: Hardware UI · Figma Config Makeathon · 2026</Reveal>
             <Reveal as="h1">REWIND</Reveal>
             <Reveal as="p" className="lede">A music player for the browser with six discs, EQ knobs, faders and a click wheel. Every control changes the real sound.</Reveal>
             <Reveal as="p" style={{ marginBlock: 'var(--space-5)' }}><a className="btn btn--solid" href="#live-unit" onClick={(e) => handleHashLinkClick(e, '#live-unit', '')}>Try the player <span aria-hidden="true">↓</span></a></Reveal>
-            {/* Project info — admissions-required metadata (location, context,
-                individual/group, year of study, supervisor). Date is skipped:
-                already shown in the SEC.00 line above ("· 2026"). Second pill
-                row, identical shape to hero-tags, just visually quieter. */}
-            <Reveal className="hero-tags hero-tags--meta">
-              <span>Location: Bengaluru</span>
-              <span>Context: Makeathon submission</span>
-              <span>Individual: design &amp; build</span>
-              <span>Post-graduation</span>
-              <span>No formal supervisor</span>
-            </Reveal>
-            <Reveal className="pipeline-row">
-              <span className="pipeline-label">Pipeline</span>
-              <Tool name="Figma" note="Make" /><span className="pipeline-arrow">→</span>
-              <Tool name="Figma" note="MCP" /><span className="pipeline-arrow">→</span>
-              <Tool name="Claude Code" /><span className="pipeline-arrow">→</span>
-              <Tool name="Runway" />
-            </Reveal>
           </div>
-          <div className="wrap-wide" style={{ marginTop: 'var(--space-8)' }}>
-            <Reveal variant="zoom" className="media-frame hero-video-frame" data-speed="0.85">
+          <div className="wrap">
+            <Reveal variant="zoom" className="story-stage is-wide"><div className="media-frame">
               {/* Native 1280×720, streamed from the same source the homepage uses.
                   Untouched file: no re-encode, no crop; display capped at source width. */}
               {heroVideoFailed ? (
@@ -168,13 +160,15 @@ export default function RewindCaseStudy() {
                   <source src="/videos/rewind-preview.mp4" type="video/mp4" />
                 </video>
               )}
+            </div></Reveal>
+            <Reveal as="dl" className="fact-list is-four">
+              {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </Reveal>
           </div>
         </section>
 
         <section id="problem" className="section bg-soft">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>01</b>: PROBLEM</Reveal>
             <Reveal as="h2">Every control is the same tap</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>In most music apps, skipping a track, changing the volume and adjusting the EQ are all a flat tap on a flat surface. Nothing feels like hardware.</p>
@@ -186,7 +180,6 @@ export default function RewindCaseStudy() {
 
         <section id="design-exploration" className="section bg-paper">
           <div className="wrap-wide">
-            <Reveal className="section-index">SEC.<b>02</b>: DIRECTIONS</Reveal>
             <Reveal as="h2">I tried four directions and kept the CD changer</Reveal>
             <div className="feature-grid">
               {directions.map((d, i) => (
@@ -200,11 +193,10 @@ export default function RewindCaseStudy() {
 
         <section id="instrument" className="section band bg-dark">
           <div className="band-inner wrap-wide">
-            <Reveal className="section-index">SEC.<b>03</b>: CONTROLS</Reveal>
             <Reveal as="h2">Each control does one job and feels different</Reveal>
-            <Reveal variant="zoom" className="media-frame" style={{ marginTop: 'var(--space-7)', maxWidth: 839, marginInline: 'auto', borderColor: 'rgba(244,243,240,0.12)', background: 'var(--screen-bg)' }}>
+            <Reveal variant="zoom" className="story-stage is-wide"><div className="media-frame" style={{ maxWidth: 839 }}>
               <CaseImage src="/images/rewind/instrument.webp" alt="REWIND player: EQ knobs and meter on the left, screen and click wheel in the middle, two faders on the right" ratio="839/595" />
-            </Reveal>
+            </div></Reveal>
             <div className="feature-grid">
               {controls.map((c, i) => (
                 <Reveal key={c.name} delay={staggerDelay(i)} variant="scale" className="feature-cell">
@@ -217,7 +209,6 @@ export default function RewindCaseStudy() {
 
         <section id="how-its-built" className="section bg-paper">
           <div className="wrap-wide">
-            <Reveal className="section-index">SEC.<b>04</b>: SOUND</Reveal>
             <Reveal as="h2">Turn a knob and the sound really changes</Reveal>
             <Reveal as="p" className="lede">I chose the Web Audio API because each control could change live audio straight away. The hardest part was feel: I combined an iPod wheel with a turntable, then tuned the drag until spinning it felt smooth.</Reveal>
             <Reveal style={{ overflowX: 'auto', marginTop: 'var(--space-6)' }}>
@@ -234,17 +225,15 @@ export default function RewindCaseStudy() {
         </section>
 
         <section id="live-unit" className="section band bg-dark">
-          <div className="band-inner wrap-wide cinema-head">
-            <Reveal className="section-index">SEC.<b>05</b>: LIVE</Reveal>
+          <div className="band-inner wrap-wide">
             <Reveal as="h2">Try the build I submitted</Reveal>
-            <Reveal as="p" className="lede" style={{ marginInline: 'auto' }}>Power it on, load a disc and grab a fader.</Reveal>
+            <Reveal as="p" className="lede">Power it on, load a disc and grab a fader.</Reveal>
             <LiveUnit />
           </div>
         </section>
 
         <section id="process" className="section bg-soft">
           <div className="wrap-wide">
-            <Reveal className="section-index">SEC.<b>06</b>: PROCESS</Reveal>
             <Reveal as="h2">What AI did, and where I stepped in</Reveal>
             <Reveal as="p" className="lede">The makeathon brief was to push Figma’s AI tools as far as they would go. I also used Runway for the reveal video.</Reveal>
             <div className="feature-grid">
@@ -259,7 +248,6 @@ export default function RewindCaseStudy() {
 
         <section id="reflection" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>07</b>: LEARNED</Reveal>
             <Reveal as="h2">Movement matters more than looks</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>A knob that stutters when you grab it breaks the illusion faster than a plain texture does. So I built fewer features and spent the time on real drag and real audio.</p>

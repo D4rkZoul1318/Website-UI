@@ -18,7 +18,7 @@ const NAV_SECTIONS: NavSection[] = [
   { id: 'understanding-the-failure', title: 'Research', category: 'Research' },
   { id: 'key-research-findings', title: 'Findings', category: 'Research' },
   { id: 'competitive-analysis', title: 'References', category: 'Research' },
-  { id: 'before-after', title: 'Before and after', category: 'Design' },
+  { id: 'before-after', title: 'Compare', category: 'Design' },
   { id: 'decisions', title: 'Decisions', category: 'Design' },
   { id: 'the-redesign', title: 'Redesign', category: 'Outcome' },
   { id: 'what-changed', title: 'Results', category: 'Outcome' },
@@ -27,6 +27,16 @@ const NAV_SECTIONS: NavSection[] = [
 ];
 
 const DARK_SECTION_IDS = new Set(['before-after']);
+
+const facts = [
+  { label: 'Type', value: 'UI/UX redesign' },
+  { label: 'Context', value: 'Self-initiated' },
+  { label: 'Year', value: '2025' },
+  { label: 'Scope', value: 'Individual: research and design' },
+  { label: 'Location', value: 'Bengaluru' },
+  { label: 'Stage', value: 'Post-graduation, no formal supervisor' },
+  { label: 'Tools', value: <span className="tool-row"><Tool name="Figma" /><Tool name="Figma" note="Make" /></span> },
+];
 
 const researchCards = [
   { eyebrow: 'Personal Observation', title: 'Marks were filed under exams and fees', body: 'As a direct user of UUCMS, navigation patterns and failure states were documented through repeated use. Initial attempts to locate the marks card required navigating through multiple misleading subsections. Results were filed under exam and fee categories with no logical grouping.' },
@@ -56,7 +66,7 @@ const decisions = [
 
 const outcomeSlides = [
   { src: '/images/redesigned-dashboard.webp', alt: 'Redesigned Dashboard', caption: 'Simplified navigation with clear hierarchy and quick access to key student actions' },
-  { src: '/images/results.webp', alt: 'Results and Outcomes', caption: 'Time, clicks, and independence: the three outcomes below' },
+  { src: '/images/results.webp', alt: 'Redesigned results page', caption: 'Results page: every semester’s grades in one table' },
 ];
 
 function CompareSlider() {
@@ -74,7 +84,6 @@ function CompareSlider() {
 
   return (
     <>
-      <div className="cinema-stage">
         <Reveal
           as="div"
           ref={frameRef as never}
@@ -113,8 +122,6 @@ function CompareSlider() {
             <div className="compare-handle" style={{ left: `${pct}%` }}><div className="compare-handle-grip" /></div>
           </div>
         </Reveal>
-      </div>
-      <div className="cinema-tags-wrap">
         <div className="ba-tags reveal visible">
           <div className={`grp${afterDominant ? ' is-inactive' : ''}`}>
             <span className="grp-label">Before</span>
@@ -122,14 +129,13 @@ function CompareSlider() {
             <span className="dark-pill">No back button</span>
             <span className="dark-pill">Hover flyout menus</span>
           </div>
-          <div className={`grp${!afterDominant ? ' is-inactive' : ''}`} style={{ marginLeft: 'var(--space-8)' }}>
+          <div className={`grp${!afterDominant ? ' is-inactive' : ''}`}>
             <span className="grp-label">After</span>
             <span className="dark-pill">Goal-oriented navigation</span>
             <span className="dark-pill">Breadcrumb wayfinding</span>
             <span className="dark-pill">2-click to results</span>
           </div>
         </div>
-      </div>
     </>
   );
 }
@@ -158,26 +164,13 @@ function OutcomeCarousel() {
             />
           )
         )}
-        <button className="outcome-arrow outcome-arrow--prev" type="button" aria-label="Previous screen" onClick={() => setActive((a) => (a - 1 + outcomeSlides.length) % outcomeSlides.length)}>
-          <span aria-hidden="true">←</span>
-        </button>
-        <button className="outcome-arrow outcome-arrow--next" type="button" aria-label="Next screen" onClick={() => setActive((a) => (a + 1) % outcomeSlides.length)}>
-          <span aria-hidden="true">→</span>
-        </button>
       </div>
-      <p className="outcome-caption outcome-caption--primary">{slide.caption}</p>
-      <div className="outcome-dots" role="tablist" aria-label="Outcome screens">
-        {outcomeSlides.map((s, i) => (
-          <button
-            key={s.src}
-            className={`outcome-dot${i === active ? ' is-active' : ''}`}
-            role="tab"
-            aria-selected={i === active}
-            type="button"
-            aria-label={s.alt}
-            onClick={() => setActive(i)}
-          />
-        ))}
+      <div className="outcome-foot">
+        <p aria-live="polite">{slide.caption}</p>
+        <div className="story-versions-nav">
+          <button className="outcome-arrow" type="button" aria-label="Previous screen" onClick={() => setActive((a) => (a - 1 + outcomeSlides.length) % outcomeSlides.length)}><span aria-hidden="true">←</span></button>
+          <button className="outcome-arrow" type="button" aria-label="Next screen" onClick={() => setActive((a) => (a + 1) % outcomeSlides.length)}><span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </Reveal>
   );
@@ -191,34 +184,19 @@ export default function CaseStudy() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav">
+      <main className="has-mobile-nav fm-page">
         {/* HERO */}
         <section id="hero" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>00</b>: UI/UX REDESIGN · 2025</Reveal>
             <div className="hero-primary">
               <Reveal as="h1">UUCMS Student Portal</Reveal>
               <Reveal as="p" className="lede">Redesigning UUCMS, Karnataka's Department of Higher Education student portal, to cut the time it takes to find your results from about 15 minutes to a projected under 60 seconds.</Reveal>
             </div>
-            <Reveal className="hero-tags">
-              <span>15 min → ~60 sec (projected)</span><span>2-click navigation</span><span>Student-first IA</span>
+            <Reveal variant="zoom" className="story-stage is-wide">
+              <CompareImage src="/images/results.webp" alt="Redesigned results page with grades for every semester in one table" />
             </Reveal>
-            {/* Project info — admissions-required metadata (location, context,
-                individual/group, year of study, supervisor). Date is skipped:
-                already shown in the SEC.00 line above ("· 2025"). Second pill
-                row, identical shape to hero-tags, just visually quieter. */}
-            <Reveal className="hero-tags hero-tags--meta">
-              <span>Location: Bengaluru</span>
-              <span>Context: Self-initiated</span>
-              <span>Individual: research &amp; design</span>
-              <span>Post-graduation</span>
-              <span>No formal supervisor</span>
-            </Reveal>
-            <Reveal className="pipeline-row">
-              <span className="pipeline-label">Pipeline</span>
-              <Tool name="Figma" />
-              <span className="pipeline-arrow" aria-hidden="true">→</span>
-              <Tool name="Figma" note="Make" />
+            <Reveal as="dl" className="fact-list is-four">
+              {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </Reveal>
           </div>
         </section>
@@ -226,7 +204,6 @@ export default function CaseStudy() {
         {/* THE PROBLEM */}
         <section id="the-problem" className="section bg-soft">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>01</b>: PROBLEM</Reveal>
             <Reveal as="h2">Finding your marks could take 10 to 15 minutes</Reveal>
             <div className="problem-composition">
               <Reveal className="problem-copy">
@@ -245,7 +222,6 @@ export default function CaseStudy() {
         {/* RESEARCH */}
         <section id="understanding-the-failure" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>02</b>: RESEARCH</Reveal>
             <Reveal as="h2">Students needed each other’s help to use it</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>The redesign began by understanding why students struggled to complete everyday academic tasks. Rather than immediately redesigning screens, I focused on identifying recurring usability failures through first-hand observation, conversations with students, and heuristic evaluation of the existing portal.</p>
@@ -265,13 +241,11 @@ export default function CaseStudy() {
         {/* KEY RESEARCH FINDINGS */}
         <section id="key-research-findings" className="section bg-paper">
           <div className="wrap-wide">
-            <Reveal className="section-index">SEC.<b>03</b>: RESEARCH</Reveal>
             <Reveal as="h2">Students think in goals, the portal thinks in departments</Reveal>
             <div className="research-grid is-pairs">
               {keyFindings.map((f, i) => (
                 <Reveal key={f.num} variant="scale" delay={staggerDelay(i)} className="spec-plate" style={{ padding: 'var(--space-5)' }}>
-                  <span className="spec-label">Finding {f.num}</span>
-                  <span className="meta-label" style={{ marginTop: 'var(--space-5)' }}>Observation</span>
+                  <span className="meta-label">Observation</span>
                   <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.6 }}>{f.observation}</p>
                   <span className="meta-label" style={{ marginTop: 'var(--space-4)' }}>Design Opportunity</span>
                   <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.6 }}>{f.opportunity}</p>
@@ -286,7 +260,6 @@ export default function CaseStudy() {
           <div className="wrap-wide">
             <div className="competitive-head">
               <div>
-                <Reveal className="section-index">SEC.<b>04</b>: RESEARCH</Reveal>
                 <Reveal as="h2">What I took from four references</Reveal>
               </div>
               <Reveal as="p" className="lede">Four reference points studied to identify patterns worth adopting.</Reveal>
@@ -312,28 +285,23 @@ export default function CaseStudy() {
         </section>
 
         {/* BEFORE / AFTER */}
-        <section id="before-after" className="section section--cinema bg-dark">
-          <div className="wrap-wide cinema-head">
-            <Reveal className="section-index">SEC.<b>05</b>: DESIGN</Reveal>
+        <section id="before-after" className="section band bg-dark">
+          <div className="band-inner wrap-wide">
             <Reveal as="h2">From admin menus to student goals</Reveal>
             <Reveal as="p" className="drag-cue">Drag to compare</Reveal>
+            <CompareSlider />
           </div>
-          <CompareSlider />
         </section>
 
         {/* DESIGN DECISIONS */}
         <section id="decisions" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>06</b>: DESIGN</Reveal>
             <Reveal as="h2">Three decisions that make things easier to find</Reveal>
             <ol className="decision-column">
               {decisions.map((d, i) => (
                 <Reveal key={d.num} as="li" delay={staggerDelay(i)} className="decision-entry">
-                  <span className="decision-ghost" aria-hidden="true">{d.num}</span>
-                  <div>
-                    <h3>{d.title}</h3>
-                    <p>{d.body}</p>
-                  </div>
+                  <h3>{d.title}</h3>
+                  <p>{d.body}</p>
                 </Reveal>
               ))}
             </ol>
@@ -343,7 +311,6 @@ export default function CaseStudy() {
         {/* OUTCOME */}
         <section id="the-redesign" className="section bg-soft">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>07</b>: OUTCOME</Reveal>
             <Reveal as="h2">Marks, fees and events on one dashboard</Reveal>
             <Reveal as="p" className="lede">Finding your results is projected to drop from about 15 minutes to under 60 seconds, based on the redesign's 2-click path.</Reveal>
             <OutcomeCarousel />
@@ -353,7 +320,6 @@ export default function CaseStudy() {
         {/* WHAT CHANGED */}
         <section id="what-changed" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>08</b>: OUTCOME</Reveal>
             <Reveal as="h2">Your results are two clicks from the dashboard</Reveal>
             <Reveal variant="scale" className="facts-row">
               <div><span className="meta-label">To access results from dashboard</span><span className="meta-value">2 clicks</span></div>
@@ -366,7 +332,6 @@ export default function CaseStudy() {
         {/* CONCEPT VALIDATION */}
         <section id="concept-validation" className="section bg-soft">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>09</b>: OUTCOME</Reveal>
             <Reveal as="h2">Five students found the new structure easier to understand</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>Before finalising the redesign, the prototype was reviewed by five university students through guided walkthroughs. Because the prototype was not fully interactive, the sessions focused on whether participants could understand the information architecture, predict navigation paths, and locate key academic tasks without assistance.</p>
@@ -384,7 +349,6 @@ export default function CaseStudy() {
         {/* REFLECTION */}
         <section id="reflection" className="section bg-paper">
           <div className="wrap">
-            <Reveal className="section-index">SEC.<b>10</b>: OUTCOME</Reveal>
             <Reveal as="h2">Next, I would test a working prototype</Reveal>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-5)' }}>
               <p>This project reinforced that improving usability is often less about adding new functionality and more about organising information around how people naturally think. Designing for students required shifting the system from an administrative perspective to a task-oriented experience.</p>
@@ -395,8 +359,7 @@ export default function CaseStudy() {
         </section>
 
         <Reveal as="blockquote" className="moment">
-          <span className="moment-mark" aria-hidden="true">"</span>
-          <p>"The best redesign is the one students don't have to think about."</p>
+          <p>“The best redesign is the one students don’t have to think about.”</p>
         </Reveal>
       </main>
 

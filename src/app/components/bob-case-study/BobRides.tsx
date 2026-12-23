@@ -167,7 +167,7 @@ export default function BobRides() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav">
+      <main className="has-mobile-nav fm-page">
         <section id="result" className="section bg-paper bob-result">
           <div className="wrap-wide">
             <Reveal as="h1">Bob Rides</Reveal>
@@ -177,7 +177,7 @@ export default function BobRides() {
               <div className="icon-cell"><CaseImage src="/images/bob-images/Bike.webp" alt="3D bike icon" ratio="205/154" /><span>Bike</span></div>
               <div className="icon-cell"><CaseImage src="/images/bob-images/Auto.webp" alt="3D auto-rickshaw icon" ratio="205/154" /><span>Auto</span></div>
             </Reveal>
-            <Reveal as="dl" className="fact-list bob-facts">
+            <Reveal as="dl" className="fact-list is-four">
               {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </Reveal>
           </div>
@@ -222,7 +222,7 @@ export default function BobRides() {
             <Reveal as="p" className="lede">Riders tried it in the TestFlight beta first. Then it went live.</Reveal>
             <div className="bob-screens">
               <Reveal as="figure">
-                {heroVideoFailed ? (
+                <div className="story-cell">{heroVideoFailed ? (
                   <MediaFallback label="Bob app walkthrough" ratio="354/774" />
                 ) : (
                   <video
@@ -232,12 +232,12 @@ export default function BobRides() {
                     onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 1.25; }}
                     onError={() => setHeroVideoFailed(true)}
                   />
-                )}
+                )}</div>
                 <figcaption>In motion</figcaption>
               </Reveal>
               {finalScreens.map((f) => (
                 <Reveal as="figure" key={f.name}>
-                  <CaseImage src={`/images/bob-images/screen-${f.name}.webp`} alt={f.alt} ratio="354/774" />
+                  <div className="story-cell"><CaseImage src={`/images/bob-images/screen-${f.name}.webp`} alt={f.alt} ratio="354/774" /></div>
                   <figcaption>{f.label}</figcaption>
                 </Reveal>
               ))}
@@ -246,7 +246,7 @@ export default function BobRides() {
         </section>
 
         <section className="section section--tight bg-paper" aria-labelledby="next-fast-mode">
-          <div className="wrap-wide fm-next">
+          <div className="wrap-wide"><div className="fm-next">
             <a href={ROUTES.fastMode} className="media-frame fm-next-media" tabIndex={-1} aria-hidden="true">
               <CaseImage src="/images/fast-mode/flow.webp" alt="" ratio="624/1352" />
             </a>
@@ -255,7 +255,7 @@ export default function BobRides() {
               <p className="lede">I turned the wait for a ride into a race between apps.</p>
               <a className="btn" href={ROUTES.fastMode}>View case study <span className="arrow" aria-hidden="true">→</span></a>
             </div>
-          </div>
+          </div></div>
         </section>
       </main>
 

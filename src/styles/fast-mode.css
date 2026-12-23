@@ -20,7 +20,8 @@
 .camera-theme .fm-questions li { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.45; }
 .camera-theme .fm-questions li + li { margin-top: var(--space-4); }
 
-.camera-theme .fm-next { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+/* The link to the next study is one card, with its phone inside. */
+.camera-theme .fm-next { padding: var(--space-6); border-radius: 4px; background: var(--cream); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-7); align-items: center; }
 .camera-theme .fm-next-media { display: block; }
 .camera-theme .fm-next .btn { margin-top: var(--space-5); }
 
@@ -43,13 +44,16 @@
 }
 @media (max-width: 560px) {
   /* Wrapper and section both pad by 32px; one is enough for a 2-up grid. */
-  .camera-theme .fm-page .wrap-wide:not(.band-inner) { padding-inline: 0; }
-  .camera-theme .fm-next { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-inline: 0; }
+  .camera-theme .fm-page :is(.wrap, .wrap-wide):not(.band-inner) { padding-inline: 0; }
+  .camera-theme .fm-next { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .camera-theme .fm-page .fm-next { padding: var(--space-4); }
+  .camera-theme .fm-next .btn { padding-inline: 14px; white-space: nowrap; }
 }
 
 /* Closer sections, and five facts on one line. */
 .camera-theme .fm-page .section:not(.section--tight) { padding-block: var(--space-8); }
-@media (min-width: 861px) { .camera-theme .fm-page .fact-list { grid-template-columns: repeat(3, auto) minmax(0, 1.4fr) auto; } }
+@media (min-width: 861px) { .camera-theme .fm-page .fact-list { grid-template-columns: repeat(3, auto) minmax(0, 1.4fr) auto; } .camera-theme .fm-page .fact-list.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.camera-theme .fm-page h1 { line-height: 1.1; text-wrap: balance; }
 
 /* Extra depth stays closed until someone asks for it. */
 .camera-theme .fm-details { margin-top: var(--space-5); border-bottom: 1px solid var(--line); }
@@ -60,3 +64,4 @@
 .camera-theme .fm-details [open] > summary::after { content: '−'; }
 .camera-theme .fm-details details > p { max-width: 62ch; padding-bottom: var(--space-6); color: var(--ink-soft); line-height: 1.6; }
 .camera-theme .fm-details table.fm-changes { margin: 0 0 var(--space-6); }
+@media (max-width: 380px) { .camera-theme .fm-next { grid-template-columns: minmax(0, 1fr); } .camera-theme .fm-next-media { width: 120px; } }
