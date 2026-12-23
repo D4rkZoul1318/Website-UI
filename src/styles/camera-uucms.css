@@ -23,14 +23,11 @@
 .uucms .narrative-block p { color: var(--ink-soft); line-height: 1.6; font-size: 0.94rem; }
 
 .uucms .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-top: var(--space-7); }
-@media (max-width: 860px) { .uucms .research-grid { grid-template-columns: 1fr; } }
+.uucms .research-grid.is-pairs { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 860px) { .uucms .research-grid, .uucms .research-grid.is-pairs { grid-template-columns: 1fr; } }
+.uucms .problem-composition .problem-copy p + p { margin-top: var(--space-4); }
 
-.uucms .competitive-head { display: grid; grid-template-columns: auto 1fr; gap: var(--space-8); align-items: end; padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
-.uucms .competitive-intro { max-width: 32ch; margin-top: 0; text-align: right; }
-@media (max-width: 700px) {
-  .uucms .competitive-head { grid-template-columns: 1fr; align-items: start; }
-  .uucms .competitive-intro { text-align: left; max-width: 56ch; }
-}
+.uucms .competitive-head { display: grid; gap: 0; padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
 
 /* Device frame + compare slider — the before/after climax visual. */
 .uucms .device-frame {

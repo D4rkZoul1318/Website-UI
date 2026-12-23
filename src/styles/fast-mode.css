@@ -55,6 +55,7 @@
 /* Keep content clear of the fixed section rail until the page is wide enough. */
 @media (min-width: 861px) and (max-width: 1375px) {
   .camera-theme .fm-page .section { padding-right: 150px; }
+  .camera-theme .fm-page .band { padding-left: var(--space-6); }
   .camera-theme .fm-hero { gap: var(--space-7); }
 }
 @media (max-width: 860px) {
@@ -74,3 +75,7 @@
   .camera-theme .fm-page .wrap-wide:not(.band-inner) { padding-inline: 0; }
   .camera-theme .fm-next { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-inline: 0; }
 }
+
+/* Closer sections, and five facts on one line. */
+.camera-theme .fm-page .section:not(.section--tight) { padding-block: var(--space-8); }
+@media (min-width: 861px) { .camera-theme .fm-page .fact-list { grid-template-columns: repeat(3, auto) minmax(0, 1.4fr) auto; } }

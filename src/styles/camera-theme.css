@@ -106,6 +106,8 @@
 }
 
 .camera-theme .wrap { max-width: 900px; margin: 0 auto; padding-inline: var(--space-6); }
+/* Case studies use one width, so every section starts at the same left edge. */
+.camera-theme.case-page .wrap { max-width: 1100px; }
 .camera-theme .wrap-wide { max-width: 1100px; margin: 0 auto; padding-inline: var(--space-6); }
 
 /* ---- Chapter chrome — sticky topbar + progress bar ------------------ */
@@ -288,7 +290,9 @@
 .camera-theme .feature-cell .ord { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent-text); text-transform: uppercase; margin-bottom: 6px; }
 .camera-theme .feature-cell h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
 .camera-theme .feature-cell p { color: var(--ink-soft); line-height: 1.6; font-size: 0.96rem; }
-@media (max-width: 860px) { .camera-theme .feature-grid { grid-template-columns: 1fr; } }
+/* Four cells sit two by two instead of leaving one alone on the second row. */
+.camera-theme .feature-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 860px) { .camera-theme .feature-grid, .camera-theme .feature-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
 
 .camera-theme .feature-cell-icon {
   display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
@@ -538,8 +542,16 @@
 .camera-theme .bob-rejected dt { font-weight: 700; font-size: 1.05rem; }
 .camera-theme .bob-rejected dl { margin: 0; }
 .camera-theme .bob-rejected dd { margin: 4px 0 var(--space-5); color: var(--ink-soft); line-height: 1.6; }
-.camera-theme .bob-final { display: grid; grid-template-columns: 340px 1fr; gap: var(--space-8); align-items: start; margin-top: var(--space-7); }
+.camera-theme .bob-final { display: grid; gap: var(--space-6); margin-top: var(--space-7); }
 .camera-theme .bob-final-screens { display: grid; gap: var(--space-6); }
+/* The walkthrough and Home share a row at equal height, the other two screens share the next. */
+@media (min-width: 861px) {
+  .camera-theme .bob-final { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .camera-theme .bob-final > :first-child { flex: 0 0 28%; }
+  .camera-theme .bob-final-screens { display: contents; }
+  .camera-theme .bob-final-screens figure { flex: 0 0 calc(50% - var(--space-6) / 2); }
+  .camera-theme .bob-final-screens figure:first-child { flex-basis: calc(72% - var(--space-6)); }
+}
 .camera-theme .bob-final figure { margin: 0; }
 .camera-theme .bob-final figcaption { margin-top: var(--space-2); color: rgba(244, 243, 240, 0.8); }
 @media (max-width: 860px) { .camera-theme .bob-rejected, .camera-theme .bob-final { grid-template-columns: minmax(0, 1fr); } .camera-theme .bob-final > :first-child { max-width: 340px; width: 100%; margin-inline: auto; } }

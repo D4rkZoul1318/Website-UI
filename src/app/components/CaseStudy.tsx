@@ -226,7 +226,7 @@ export default function CaseStudy() {
   const navOnDark = DARK_SECTION_IDS.has(activeSection);
 
   return (
-    <div className="camera-theme uucms">
+    <div className="camera-theme case-page uucms">
       <Nav />
       {createPortal(
         <>
@@ -371,7 +371,7 @@ export default function CaseStudy() {
           <div className="wrap-wide">
             <Reveal className="section-index">SEC.<b>03</b>: RESEARCH</Reveal>
             <Reveal as="h2">Key Research Findings</Reveal>
-            <div className="research-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+            <div className="research-grid is-pairs">
               {keyFindings.map((f, i) => (
                 <Reveal key={f.num} variant="scale" delay={staggerDelay(i)} className="spec-plate" style={{ padding: 'var(--space-5)' }}>
                   <span className="spec-label">Finding {f.num}</span>
@@ -393,7 +393,7 @@ export default function CaseStudy() {
                 <Reveal className="section-index">SEC.<b>04</b>: RESEARCH</Reveal>
                 <Reveal as="h2">Competitive Analysis</Reveal>
               </div>
-              <Reveal as="p" className="lede competitive-intro">Four reference points studied to identify patterns worth adopting.</Reveal>
+              <Reveal as="p" className="lede">Four reference points studied to identify patterns worth adopting.</Reveal>
             </div>
             <Reveal className="problem-copy" style={{ marginTop: 'var(--space-6)' }}>
               <p>The objective of this analysis was not to replicate existing interfaces, but to identify interaction patterns that consistently reduced cognitive load and improved discoverability across successful digital products.</p>

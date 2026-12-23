@@ -6,7 +6,6 @@ import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { ROUTES } from '../../routes';
 import { fastModeIterations } from '../../data/fastModeIterations';
-import { Lead } from '../story/Lead';
 import { Strip } from '../story/Strip';
 import { TapClip } from '../story/TapClip';
 import { FastModeRace } from './FastModeRace';
@@ -27,7 +26,6 @@ const NAV_SECTIONS: readonly NavSection[] = [
 const DARK_SECTION_IDS = new Set(['loaders']);
 
 const chapter = (n: number) => fastModeIterations.filter((i) => i.chapter === n);
-const lead = (n: number) => chapter(n).find((i) => i.lead)!;
 const titled = (n: number, ...starts: string[]) => chapter(n).filter((i) => starts.some((s) => i.title.startsWith(s)));
 
 const facts = [
@@ -107,59 +105,57 @@ export default function FastModeCaseStudy() {
               <p>A spinner only says wait. A race shows that every app has been asked, and that one of them is about to answer. I tried four ways to show it.</p>
               <p>Lanes became the final race. Slot reels lost because four reels could not fit “Rapido”. It needed six.</p>
             </Reveal>
-            <div className="story-row">
-              {chapter(2).map((piece) => <Lead key={piece.id} piece={piece} caption />)}
-            </div>
+            <Strip pieces={chapter(2)} label="ways to wait" columns={4} />
           </div>
         </section>
 
         <section id="race" className="section">
           <div className="wrap-wide">
-            <div className="story-chapter is-flipped">
+            <div className="story-chapter">
               <Reveal className="story-chapter-copy">
                 <h2>No winner until someone wins</h2>
                 <p>My first race put a Fastest label on a lane before any app had accepted. Nobody knows who will be first at that point, so I took it off until the last burst.</p>
                 <p>Each app also moves with its own rhythm. Uber is steady with a late surge, Ola starts quickly and fades, and Rapido stutters. Identical timing felt mechanical.</p>
               </Reveal>
-              <Lead piece={titled(3, 'Race, Uber')[0]} />
+              <Strip pieces={chapter(3)} label="race versions" columns={3} />
             </div>
-            <Strip pieces={chapter(3)} label="race versions" />
           </div>
         </section>
 
         <section id="booked" className="section bg-soft">
           <div className="wrap-wide">
-            <Reveal className="story-chapter-copy">
-              <h2>The moment it is booked</h2>
-              <p>I tried a tick, three flags and a seal. In the final the tick draws first, then the logo takes its place, so you have time to read who won. The glow takes the colour of the app.</p>
-            </Reveal>
-            <div className="story-row is-trio">
-              {titled(4, 'Final').map((piece) => <Lead key={piece.id} piece={piece} caption />)}
+            <div className="story-chapter">
+              <Reveal className="story-chapter-copy">
+                <h2>The moment it is booked</h2>
+                <p>I tried a tick, three flags and a seal. In the final the tick draws first, then the logo takes its place, so you have time to read who won. The glow takes the colour of the app.</p>
+              </Reveal>
+              <Strip pieces={titled(4, 'Final')} label="final versions" columns={3} />
             </div>
-            <Strip pieces={titled(4, 'Tick', 'Flag', 'Glowing')} label="earlier versions" />
+            <Strip pieces={titled(4, 'Tick', 'Flag', 'Glowing')} label="earlier versions" columns={6} />
           </div>
         </section>
 
         <section id="choosing" className="section">
           <div className="wrap-wide">
-            <div className="story-chapter">
+            <div className="story-chapter is-half">
               <Reveal className="story-chapter-copy">
                 <h2>Choosing who races</h2>
                 <p>You can leave an app out before the race starts. That small control went through nine styles, from a thin ring to filled dots, app colours, switches and raised knobs.</p>
               </Reveal>
-              <Lead piece={lead(5)} />
+              <Strip pieces={chapter(5)} label="selectors" columns={2} />
             </div>
-            <Strip pieces={titled(5, 'One app')} label="selectors" />
           </div>
         </section>
 
         <section id="switching" className="section bg-soft">
           <div className="wrap-wide">
-            <Reveal className="story-chapter-copy">
-              <h2>Moving into the race</h2>
-              <p>If Ola has no driver after 20 seconds, you can slide into Fast Mode or tap a faster ride.</p>
-            </Reveal>
-            <Strip pieces={chapter(6)} label="clips" />
+            <div className="story-chapter">
+              <Reveal className="story-chapter-copy">
+                <h2>Moving into the race</h2>
+                <p>If Ola has no driver after 20 seconds, you can slide into Fast Mode or tap a faster ride.</p>
+              </Reveal>
+              <Strip pieces={chapter(6)} label="clips" columns={3} />
+            </div>
           </div>
         </section>
 

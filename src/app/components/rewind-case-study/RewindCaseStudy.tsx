@@ -190,7 +190,7 @@ export default function RewindCaseStudy() {
   const [heroVideoFailed, setHeroVideoFailed] = useState(false);
 
   return (
-    <div className="camera-theme">
+    <div className="camera-theme case-page">
       <Nav />
       {createPortal(
         <>

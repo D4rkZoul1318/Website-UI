@@ -9,7 +9,7 @@
 .camera-theme .story-button.is-icon { width: 44px; padding: 0; font-size: 16px; }
 .camera-theme .story-button:active { scale: 0.97; }
 .camera-theme .story-count { font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.camera-theme .bg-dark :is(.story-strip, .flow-explorer, .story-lead) { color: var(--paper); }
+.camera-theme .bg-dark :is(.story-strip, .flow-explorer) { color: var(--paper); }
 .camera-theme .bg-dark .story-count, .camera-theme .bg-dark .story-note { color: rgba(244, 243, 240, 0.72); }
 
 /* Strip */
@@ -34,29 +34,28 @@
   .camera-theme .story-strip li.is-wide { flex-basis: 320px; }
 }
 
-/* Chapter: one large piece beside the words, every other version below. */
-.camera-theme .story-chapter { display: grid; gap: var(--space-6); }
-.camera-theme .story-lead { width: 100%; max-width: 280px; margin: 0; justify-self: center; }
-.camera-theme .story-lead button { display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--screen-bg); cursor: pointer; transition: scale 160ms var(--ease-out); }
-.camera-theme .story-lead button:active { scale: 0.98; }
-.camera-theme .bg-dark .story-lead button { outline: 1px solid rgba(244, 243, 240, 0.18); }
-.camera-theme .story-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin-top: var(--space-6); }
-@media (min-width: 861px) { .camera-theme .story-row { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1040px; } .camera-theme .story-row.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 780px; } }
-@media (max-width: 860px) {
-  .camera-theme .story-row.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-  .camera-theme .story-row.is-trio .story-note { display: none; }
-}
-.camera-theme .story-group { margin-top: var(--space-7); }
-.camera-theme .story-group h3 { font-size: 1.15rem; font-weight: 700; }
-.camera-theme .story-group .story-strip { margin-top: var(--space-4); }
-.camera-theme .story-lead :is(img, video) { display: block; width: 100%; height: auto; }
+/* Strip as a full-width grid: every piece sits in the same phone-shaped frame. */
+.camera-theme .story-strip.is-grid ul { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-5) var(--strip-gap); padding: 0; overflow: visible; }
+.camera-theme .story-strip.is-grid { --cols: 3; --strip-gap: 12px; }
+.camera-theme .story-strip:is(.is-2-up, .is-4-up) { --cols: 2; --strip-gap: 16px; }
+/* Short clips are the top of a screen, so the frame carries on in the sheet's own colour. */
+.camera-theme .story-strip.is-grid .story-thumb.is-short { background: #15161a; }
+.camera-theme .story-strip.is-grid .story-thumb.is-short :is(img, video) { object-position: top; }
+@media (max-width: 860px) { .camera-theme .story-strip:is(.is-3-up, .is-6-up) .story-note { display: none; } }
+
+/* Chapter: words in the first column, clips in the rest of the same four columns. */
+.camera-theme .story-chapter .story-strip { margin-top: var(--space-6); }
 .camera-theme .story-chapter-copy p { max-width: 46ch; margin-top: var(--space-4); }
-.camera-theme .story-chapter-copy .story-pick { font-size: 0.9375rem; }
 @media (min-width: 861px) {
-  .camera-theme .story-chapter { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-8); align-items: center; }
-  .camera-theme .story-chapter.is-flipped { grid-template-columns: 300px minmax(0, 1fr); }
-  .camera-theme .story-chapter.is-flipped .story-lead { order: -1; }
-  .camera-theme .story-lead { max-width: none; }
+  .camera-theme .story-strip.is-grid { --strip-gap: 24px; }
+  .camera-theme .story-strip.is-4-up { --cols: 4; }
+  .camera-theme .story-strip.is-6-up { --cols: 6; --strip-gap: 16px; }
+  .camera-theme .story-chapter.is-half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .camera-theme .story-chapter.is-half .story-strip { margin-top: 0; }
+}
+@media (min-width: 1200px) {
+  .camera-theme .story-chapter:not(.is-half) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .camera-theme .story-chapter:not(.is-half) .story-strip { grid-column: span 3; margin-top: 0; }
 }
 
 /* Viewer */
