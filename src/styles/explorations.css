@@ -31,18 +31,16 @@
 .xp .xp-visuals .xp-frame { aspect-ratio: 4 / 3; }
 .xp .xp-visuals li:last-child img { object-position: left; }
 
-/* Motion: a sideways row, all at one height. It bleeds to the screen edge so a
-   cut-off tile shows there is more. */
-.xp .xp-carousel { --tile: clamp(300px, 34vw, 440px); position: relative; margin-inline: -24px; }
-.xp .xp-motion {
-  display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none;
-  padding: 8px 24px; scroll-padding-inline: 24px; scroll-snap-type: x proximity;
-}
-.xp .xp-motion::-webkit-scrollbar { display: none; }
-.xp .xp-motion li { flex: none; scroll-snap-align: start; }
-.xp .xp-motion .xp-card { width: min-content; }
-.xp .xp-screen { display: block; height: var(--tile); max-width: 78vw; overflow: hidden; border-radius: var(--radius); background: var(--screen-bg); }
-.xp .xp-screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left; }
+/* Motion: an endless row the width of the screen. Three cards fit between the
+   arrows (one on phones), and the next ones fade out at the sides. */
+.xp .xp-carousel { --card: 72vw; position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
+.xp .xp-view { overflow: clip; padding-block: 8px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.xp .xp-view:active { cursor: grabbing; }
+.xp .xp-motion { display: grid; justify-items: center; }
+.xp .xp-motion li { grid-area: 1 / 1; width: var(--card); will-change: transform; }
+.xp .xp-stage { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--soft-grey); }
+.xp .xp-stage video { display: block; width: auto; height: 88%; min-height: 0; border-radius: clamp(12px, 1.4vw, 20px); background: var(--screen-bg); object-fit: cover; }
+.xp .xp-stage video.is-wide { width: 88%; height: auto; }
 .xp .xp-arrow { display: none; }
 
 /* Photos: prints on the table, each at a slight angle. */
@@ -67,20 +65,18 @@
   .xp .xp-visuals li:last-child { grid-column: 1 / -1; }
   .xp .xp-visuals li:last-child .xp-frame { aspect-ratio: 2400 / 459; }
 
-  /* Round buttons over the row's left and right edges, centred on the tiles. */
-  .xp .xp-arrow { display: grid; place-items: center; position: absolute; z-index: 1; top: calc(8px + var(--tile) / 2 - 22px); left: 4px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 4px 16px rgba(20, 20, 18, 0.28); cursor: pointer; }
-  .xp .xp-arrow--next { left: auto; right: 4px; }
+  .xp .xp-carousel { --card: min(394px, (100vw - 176px) / 3); }
+  .xp .xp-arrow { display: grid; place-items: center; position: absolute; z-index: 1; top: calc(8px + var(--card) * 0.625 - 24px); left: 8px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 4px 16px rgba(20, 20, 18, 0.28); cursor: pointer; }
+  .xp .xp-arrow--next { left: auto; right: 8px; }
 
   .xp .xp-photos { grid-template-columns: repeat(6, 1fr); gap: 32px 24px; }
   .xp .xp-photos li, .xp .xp-photos li:first-child { grid-column: span 2; }
   .xp .xp-photos li:nth-child(-n + 2) { grid-column: span 3; }
 }
-@media (min-width: 1328px) {
-  /* Line the first tile up with the page while the row still reaches both edges. */
-  .xp .xp-carousel { margin-inline: calc(616px - 50vw); }
-  .xp .xp-arrow { top: calc(8px + var(--tile) / 2 - 26px); left: 16px; width: 52px; height: 52px; }
-  .xp .xp-arrow--next { left: auto; right: 16px; }
-  .xp .xp-motion { padding-inline: calc(50vw - 616px); scroll-padding-inline: calc(50vw - 616px); }
+
+@media (min-width: 1400px) {
+  .xp .xp-arrow { left: 28px; }
+  .xp .xp-arrow--next { left: auto; right: 28px; }
 }
 
 @media (hover: hover) and (pointer: fine) {
