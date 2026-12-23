@@ -13,7 +13,6 @@
   gap: var(--ls-item-gap, 16px);
   max-height: 74vh;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
   mask-image: linear-gradient(
     to bottom,

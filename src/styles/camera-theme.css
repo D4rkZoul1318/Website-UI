@@ -93,7 +93,8 @@
    reserves none, since they're now portaled out to #fixed-ui-root for
    ScrollSmoother compatibility) — without this, content starts 63px higher
    and the first ~63px scrolls in underneath the fixed bar. */
-.camera-theme main { overflow-x: hidden; padding-top: 63px; }
+/* clip, not hidden: hidden turns main into its own scroll box, which swallows the page's scroll. */
+.camera-theme main { overflow-x: clip; display: flow-root; padding-top: 63px; }
 /* BobRides only: .mobile-nav-fallback is also now fixed/portaled (same reason
    as topbar/progress-track above), so its own flow height needs compensating
    too, on top of the 63px above — but only where it's actually visible. */
