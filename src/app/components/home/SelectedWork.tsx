@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Reveal } from '../camera/Reveal';
-import { FastModeRace } from '../fast-mode/FastModeRace';
 import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
+import { StudyCarousel } from './StudyCarousel';
 
 type Clip = { video: string; /** Crop the clip to fill the frame. */ fill?: boolean };
 
@@ -82,43 +82,33 @@ function ProjectHead({ n, year, tag, name, title }: Pick<WorkProject, 'n' | 'yea
   );
 }
 
-/** One employer, one entry: the race to play, then the three case studies inside it. */
+const BOB_CARDS = BOB_STUDIES.map((s) => ({
+  key: s.name,
+  href: s.url,
+  content: (
+    <>
+      <span className="vf-project-frame"><ProjectMedia video={s.video} name={s.name} /></span>
+      <span className="vf-study-meta"><span className="vf-project-name">{s.name}</span><span>{s.tag}</span></span>
+      <h4 className="vf-study-title">{s.title} <span className="arrow" aria-hidden="true">→</span></h4>
+    </>
+  ),
+}));
+
+/** One employer, one entry: the problem, then its three case studies in a moving row. */
 function BobFeature() {
   return (
     <div className="vf-feature">
-      <div className="vf-project-row">
-        <Reveal className="vf-project-media">
-          <div className="vf-race-frame viewfinder-frame">
-            <span className="tick-tr" aria-hidden="true"></span>
-            <span className="tick-bl" aria-hidden="true"></span>
-            <FastModeRace />
-          </div>
-        </Reveal>
-        <Reveal className="vf-project-copy">
-          <ProjectHead n="01" year="2025–2026" tag="Playable" name="Bob Rides" title="Booking a ride without juggling three apps" />
+      <Reveal className="vf-feature-head">
+        <ProjectHead n="01" year="2025–2026" tag="In production" name="Bob Rides" title="Booking a ride without juggling three apps" />
+        <div className="vf-feature-text">
           <p className="vf-project-oneliner">Riders open Uber, Ola and Rapido just to compare a fare. Bob puts them on one screen.</p>
-          <p className="vf-project-oneliner"><strong>Try it:</strong> tap the blue button and see which app accepts first.</p>
           <div className="vf-chip-row">
             <span className="vf-chip">Ride-hailing</span>
             <span className="vf-chip">Product Designer</span>
           </div>
-        </Reveal>
-      </div>
-      <ul className="vf-studies">
-        {BOB_STUDIES.map((s) => (
-          <li key={s.name}>
-            <Reveal>
-              <a href={s.url} className="vf-study">
-                <span className="vf-project-frame"><ProjectMedia video={s.video} name={s.name} /></span>
-                <span className="vf-study-copy">
-                  <span className="vf-study-meta"><span className="vf-project-name">{s.name}</span><span>{s.tag}</span></span>
-                  <h4 className="vf-study-title">{s.title} <span className="arrow" aria-hidden="true">→</span></h4>
-                </span>
-              </a>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+        </div>
+      </Reveal>
+      <StudyCarousel items={BOB_CARDS} label="Bob Rides case studies" />
     </div>
   );
 }
@@ -138,7 +128,7 @@ export function SelectedWork() {
           </Reveal>
         </div>
         <div className="vf-section-head-side">
-          <p>Three projects. One you can play right here.</p>
+          <p>Three projects. Rewind and Fast Mode are playable inside.</p>
         </div>
       </div>
 
