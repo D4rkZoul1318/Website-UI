@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
@@ -59,8 +59,20 @@ const PROJECTS: WorkProject[] = [
 
 function ProjectMedia({ video, poster, fill, name }: Clip & { name: string }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLVideoElement>(null);
+  // Plays only while on screen, so hidden clips don't slow the page down.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [failed]);
   if (failed) return <MediaFallback label={name} />;
-  return <video src={video} poster={poster} style={fill ? { objectFit: 'cover' } : undefined} autoPlay loop muted playsInline onError={() => setFailed(true)} />;
+  return <video ref={ref} src={video} poster={poster} style={fill ? { objectFit: 'cover' } : undefined} preload="metadata" loop muted playsInline onError={() => setFailed(true)} />;
 }
 
 function ProjectHead({ n, year, tag, name, title }: Pick<WorkProject, 'n' | 'year' | 'tag' | 'name' | 'title'>) {
