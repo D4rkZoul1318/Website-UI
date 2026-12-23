@@ -4,7 +4,7 @@ import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
 import { StudyCarousel } from './StudyCarousel';
 
-type Clip = { video: string; /** Shown until the clip loads. */ poster?: string; /** Pixel size, so the screen keeps its shape before the clip loads. */ size?: [number, number]; /** Crop the clip to fill the frame. */ fill?: boolean };
+type Clip = { video: string; /** Shown until the clip loads. */ poster?: string; /** Pixel size, so the screen keeps its shape before the clip loads. */ size?: [number, number]; };
 
 type WorkProject = Clip & {
   frame: string;
@@ -53,11 +53,11 @@ const PROJECTS: WorkProject[] = [
     oneLiner: 'A government student portal took about 15 minutes to surface your own marks. I led the redesign, rebuilding the architecture around student goals instead of admin categories.',
     category: 'EdTech', role: 'Product Designer', year: '2025', tag: 'Concept',
     focal: '50mm', ratio: '3:2', url: ROUTES.caseStudy,
-    video: '/videos/thumbs/uucms.mp4', fill: true,
+    video: '/videos/thumbs/uucms.mp4', poster: '/videos/thumbs/uucms-poster.webp',
   },
 ];
 
-function ProjectMedia({ video, poster, size, fill, name }: Clip & { name: string }) {
+function ProjectMedia({ video, poster, size, name }: Clip & { name: string }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
   // Plays only while on screen, so hidden clips don't slow the page down.
@@ -72,7 +72,7 @@ function ProjectMedia({ video, poster, size, fill, name }: Clip & { name: string
     return () => observer.disconnect();
   }, [failed]);
   if (failed) return <MediaFallback label={name} />;
-  return <video ref={ref} src={video} poster={poster} width={size?.[0]} height={size?.[1]} style={fill ? { objectFit: 'cover' } : undefined} preload="metadata" loop muted playsInline onError={() => setFailed(true)} />;
+  return <video ref={ref} src={video} poster={poster} width={size?.[0]} height={size?.[1]} preload="metadata" loop muted playsInline onError={() => setFailed(true)} />;
 }
 
 function ProjectHead({ n, year, tag, name, title }: Pick<WorkProject, 'n' | 'year' | 'tag' | 'name' | 'title'>) {
@@ -152,8 +152,7 @@ export function SelectedWork() {
               <a href={p.url} className="vf-project-frame viewfinder-frame">
                 <span className="tick-tr" aria-hidden="true"></span>
                 <span className="tick-bl" aria-hidden="true"></span>
-                <ProjectMedia video={p.video} fill={p.fill} name={p.name} />
-                <span className="vf-project-num" aria-hidden="true">{p.n}</span>
+                <ProjectMedia video={p.video} poster={p.poster} name={p.name} />
                 <div className="vf-project-tag-tl">
                   <span className="vf-project-dot" aria-hidden="true"></span>
                   FRAME &middot; {p.frame}
