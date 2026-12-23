@@ -71,98 +71,77 @@ export function HolographicCard() {
   const cardRef = useRef<HTMLDivElement>(null);
   const octopusRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLDivElement>(null);
+  const foilARef = useRef<HTMLDivElement>(null);
+  const foilBRef = useRef<HTMLDivElement>(null);
 
-  // Animation state — all in refs, zero setState during RAF
-  const s = useRef({
-    mouseX: 0, mouseY: 0,
-    tiltX: 0, tiltY: 0,
-    scale: 1,
-    lightX: 50, lightY: 50,
-    parX: 0, parY: 0,
-    hovering: false,
-    rafId: 0,
-  });
-
-  // RAF loop
+  // Everything runs in refs and one frame loop, so moving never re-renders.
   useEffect(() => {
-    const st = s.current;
+    const wrapper = wrapperRef.current!;
+    // Listen on the whole stage, so the card answers before the pointer is on it.
+    const area = wrapper.closest<HTMLElement>('.live-tile__stage') ?? wrapper;
+    const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+    const pointer = { x: 0, y: 0, active: false };
+    const now = { x: 0, y: 0, scale: 1 };
+    let last = performance.now();
+    let rafId = 0;
 
-    function tick() {
-      st.rafId = requestAnimationFrame(tick);
-      if (!cardRef.current || !octopusRef.current || !lightRef.current) return;
+    const track = (e: PointerEvent) => {
+      const r = wrapper.getBoundingClientRect();
+      pointer.x = clamp((e.clientX - r.left - r.width / 2) / (r.width / 2));
+      pointer.y = clamp((e.clientY - r.top - r.height / 2) / (r.height / 2));
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') pointer.active = true;
+      if (pointer.active) track(e);
+    };
+    const onDown = (e: PointerEvent) => {
+      // Capture keeps a finger's drag on the card even when it strays outside.
+      if (e.pointerType !== 'mouse') area.setPointerCapture(e.pointerId);
+      pointer.active = true;
+      track(e);
+    };
+    const onUp = (e: PointerEvent) => { if (e.pointerType !== 'mouse') pointer.active = false; };
+    const onLeave = () => { pointer.active = false; };
 
-      // ── Tilt ──
-      const tX = st.hovering ? -st.mouseY * 13 : 0;
-      const tY = st.hovering ? st.mouseX * 18 : 0;
-      st.tiltX = lerp(st.tiltX, tX, 0.09);
-      st.tiltY = lerp(st.tiltY, tY, 0.09);
+    const tick = (t: number) => {
+      rafId = requestAnimationFrame(tick);
+      const dt = Math.min(t - last, 64);
+      last = t;
+      // Left alone it sways a little, which shows the foil and invites a touch.
+      const toX = pointer.active ? pointer.x : Math.sin(t / 1400) * 0.4;
+      const toY = pointer.active ? pointer.y : Math.cos(t / 1900) * 0.3;
+      // Time based, so it feels the same at 60Hz and 120Hz.
+      const k = 1 - Math.exp(-dt / (pointer.active ? 80 : 420));
+      now.x = lerp(now.x, toX, k);
+      now.y = lerp(now.y, toY, k);
+      now.scale = lerp(now.scale, pointer.active ? 1.04 : 1, k);
 
-      // ── Scale ──
-      st.scale = lerp(st.scale, st.hovering ? 1.045 : 1, 0.07);
+      cardRef.current!.style.transform = `rotateX(${-now.y * 13}deg) rotateY(${now.x * 18}deg) scale(${now.scale})`;
+      octopusRef.current!.style.transform = `translate(${-now.x * 9}px, ${-now.y * 7}px)`;
+      // Each shimmer layer follows a different axis, so the colours slide like real foil whichever way you move.
+      foilARef.current!.style.transform = `translate(-50%, -50%) rotate(${20 + now.x * 60 + now.y * 20}deg)`;
+      foilBRef.current!.style.transform = `translate(-50%, -50%) rotate(${20 - now.x * 20 + now.y * 60}deg)`;
+      lightRef.current!.style.background =
+        `radial-gradient(circle 240px at ${50 + now.x * 50}% ${50 + now.y * 50}%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.14) 50%, transparent 75%)`;
+    };
 
-      // ── Light ──
-      const lX = st.hovering ? (st.mouseX * 0.5 + 0.5) * 100 : 50;
-      const lY = st.hovering ? (st.mouseY * 0.5 + 0.5) * 100 : 50;
-      st.lightX = lerp(st.lightX, lX, 0.10);
-      st.lightY = lerp(st.lightY, lY, 0.10);
-
-      // ── Parallax ──
-      st.parX = lerp(st.parX, st.hovering ? -st.mouseX * 9 : 0, 0.07);
-      st.parY = lerp(st.parY, st.hovering ? -st.mouseY * 7 : 0, 0.07);
-
-      // ── Apply DOM mutations ──
-      cardRef.current.style.transform =
-        `rotateX(${st.tiltX}deg) rotateY(${st.tiltY}deg) scale(${st.scale})`;
-      octopusRef.current.style.transform =
-        `translate(${st.parX}px, ${st.parY}px)`;
-      lightRef.current.style.background =
-        `radial-gradient(circle 160px at ${st.lightX}% ${st.lightY}%,` +
-        `rgba(255,255,255,0.40) 0%,rgba(255,255,255,0.10) 50%,transparent 75%)`;
-    }
-
-    st.rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(st.rafId);
+    area.style.touchAction = 'none';
+    area.addEventListener('pointermove', onMove);
+    area.addEventListener('pointerdown', onDown);
+    area.addEventListener('pointerup', onUp);
+    area.addEventListener('pointercancel', onUp);
+    area.addEventListener('pointerleave', onLeave);
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      area.style.touchAction = '';
+      area.removeEventListener('pointermove', onMove);
+      area.removeEventListener('pointerdown', onDown);
+      area.removeEventListener('pointerup', onUp);
+      area.removeEventListener('pointercancel', onUp);
+      area.removeEventListener('pointerleave', onLeave);
+    };
   }, []);
-
-  // ── Event handlers ──
-  // Pointer events unify mouse, touch and pen into one gesture model.
-  // Raw touch events don't guarantee this element keeps receiving a
-  // gesture once it starts — a drag that strays near another layer or
-  // hits a quirky region of the card could get its touchmove stream cut
-  // short mid-drag (hovering/scale stays on, but position stops updating).
-  // setPointerCapture pins this element as the exclusive recipient of the
-  // gesture for as long as the pointer is down, regardless of where it
-  // moves, which raw touch listeners can't guarantee.
-  const updateFromPoint = (clientX: number, clientY: number) => {
-    const r = wrapperRef.current?.getBoundingClientRect();
-    if (!r) return;
-    s.current.mouseX = (clientX - r.left - r.width / 2) / (r.width / 2);
-    s.current.mouseY = (clientY - r.top - r.height / 2) / (r.height / 2);
-  };
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    updateFromPoint(e.clientX, e.clientY);
-  };
-  const onPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse') s.current.hovering = true;
-  };
-  const onPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    s.current.hovering = false;
-    s.current.mouseX = 0;
-    s.current.mouseY = 0;
-  };
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse') return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    s.current.hovering = true;
-    updateFromPoint(e.clientX, e.clientY);
-  };
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse') return;
-    s.current.hovering = false;
-    s.current.mouseX = 0;
-    s.current.mouseY = 0;
-  };
 
   // ── Shared absolute styles ──
   const abs: React.CSSProperties = { position: 'absolute' };
@@ -175,13 +154,7 @@ export function HolographicCard() {
       {/* ── Perspective wrapper ── */}
       <div
         ref={wrapperRef}
-        style={{ perspective: '1200px', touchAction: 'none' }}
-        onPointerMove={onPointerMove}
-        onPointerEnter={onPointerEnter}
-        onPointerLeave={onPointerLeave}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        style={{ perspective: '1200px' }}
       >
         {/* ── Card shell ── */}
         <div
@@ -221,8 +194,8 @@ export function HolographicCard() {
               background: HOLO_GRADIENT,
             }} />
 
-            {/* 2 — Conic shimmer  [difference] (static) */}
-            <div style={{
+            {/* 2 — Conic shimmer  [difference], turns with the pointer */}
+            <div ref={foilARef} style={{
               ...abs,
               top: '50%', left: '50%',
               width: '220%', height: '220%',
@@ -233,8 +206,8 @@ export function HolographicCard() {
               ...noPtr,
             }} />
 
-            {/* 3 — Conic shimmer  [screen] (static) */}
-            <div style={{
+            {/* 3 — Conic shimmer  [screen], turns with the pointer */}
+            <div ref={foilBRef} style={{
               ...abs,
               top: '50%', left: '50%',
               width: '220%', height: '220%',
