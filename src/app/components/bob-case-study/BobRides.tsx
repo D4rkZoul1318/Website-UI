@@ -206,7 +206,7 @@ export default function BobRides() {
             <div className="bob-screens">
               <Reveal as="figure">
                 {heroVideoFailed ? (
-                  <MediaFallback label="Bob app walkthrough" ratio="344/768" />
+                  <MediaFallback label="Bob app walkthrough" ratio="354/774" />
                 ) : (
                   <video
                     src="/videos/bob-rides-preview.mp4"
@@ -220,7 +220,7 @@ export default function BobRides() {
               </Reveal>
               {finalScreens.map((f) => (
                 <Reveal as="figure" key={f.name}>
-                  <CaseImage src={`/images/bob-images/screen-${f.name}.webp`} alt={f.alt} ratio="344/768" />
+                  <CaseImage src={`/images/bob-images/screen-${f.name}.webp`} alt={f.alt} ratio="354/774" />
                   <figcaption>{f.label}</figcaption>
                 </Reveal>
               ))}

@@ -528,7 +528,7 @@
 .camera-theme .bob-decisions dd { margin: 4px 0 0; color: var(--ink-soft); line-height: 1.55; }
 .camera-theme .bob-screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-7); }
 .camera-theme .bob-screens figure { margin: 0; }
-.camera-theme .bob-screens :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 344 / 768; object-fit: contain; border-radius: 20px; outline: 1px solid rgba(244, 243, 240, 0.16); background: #000; }
+.camera-theme .bob-screens :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 354 / 774; object-fit: contain; border-radius: 20px; outline: 1px solid rgba(244, 243, 240, 0.16); background: #000; }
 .camera-theme .bob-screens figcaption { margin-top: var(--space-3); text-align: center; color: rgba(244, 243, 240, 0.8); }
 @media (max-width: 860px) {
   .camera-theme .bob-facts { grid-template-columns: 1fr 1fr; }
