@@ -1,18 +1,20 @@
-import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import gsap from 'gsap';
 
-const SPEED = 28; // px per second
-const HOVER_SPEED = 8; // slow enough to click, but still moving
+const SECONDS_PER_CARD = 6;
+const HOVER_RATE = 0.25; // slow enough to click, but still moving
+const FRAME = 1 / 30; // 30fps, for this row only; gsap.ticker.fps() would slow the whole site
 const DRAG_THRESHOLD = 6;
 
 export type CarouselItem = { key: string; href: string; content: ReactNode };
 
-/** A row of links that keeps moving and loops. Drag or swipe it, or pause it. Starts paused for reduced motion. */
+/** A row of links that keeps moving and loops. Drag or swipe it; hover slows it, keyboard focus holds it. */
 export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: string }) {
-  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const viewRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const offset = useRef(0);
-  const held = useRef({ hover: false, focus: false });
+  const rate = useRef({ value: 1 });
+  const focused = useRef(false);
   const drag = useRef<{ id: number; x: number; y: number; from: number; moved: boolean } | null>(null);
   // Smooth scrolling reads a sideways swipe as a tap and sends a late click.
   // So after any swipe, clicks stay blocked until the next clean tap or key press.
@@ -25,31 +27,35 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
     if (!track || !copy) return;
     const loop = copy.offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
     if (loop > 0) offset.current = ((offset.current % loop) + loop) % loop;
-    track.style.transform = `translate3d(${-offset.current}px, 0, 0)`;
+    gsap.set(track, { x: -offset.current, force3D: true });
   };
 
   useEffect(() => {
-    if (paused) return;
-    let frame = 0;
     let last = 0;
-    const tick = (now: number) => {
-      const seconds = last ? Math.min((now - last) / 1000, 0.1) : 0;
-      last = now;
-      if (!held.current.focus && !drag.current) {
-        offset.current += (held.current.hover ? HOVER_SPEED : SPEED) * seconds;
-        place();
-      }
-      frame = requestAnimationFrame(tick);
+    let due = 0;
+    const tick = (time: number) => {
+      if (time < due - 0.002) return;
+      const elapsed = time - last;
+      last = time;
+      due = Math.max(due + FRAME, time); // keep to the 30fps grid; never queue up missed frames
+      if (focused.current || drag.current) return;
+      const card = trackRef.current?.children[0] as HTMLElement | undefined;
+      if (!card) return;
+      offset.current += (card.offsetWidth / SECONDS_PER_CARD) * rate.current.value * Math.min(elapsed, 0.25);
+      place();
     };
     // Only runs while the row is on screen.
     const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+      gsap.ticker.remove(tick);
+      last = due = gsap.ticker.time;
+      if (entry.isIntersecting) gsap.ticker.add(tick);
     });
     observer.observe(viewRef.current!);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [paused]);
+    const speed = rate.current;
+    return () => { observer.disconnect(); gsap.ticker.remove(tick); gsap.killTweensOf(speed); };
+  }, []);
+
+  const setRate = (value: number) => gsap.to(rate.current, { value, duration: 0.4, overwrite: true });
 
   const onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
@@ -80,7 +86,7 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
     endDrag();
   };
   const onPointerLeave = () => {
-    held.current.hover = false;
+    setRate(1);
     if (!drag.current?.moved) endDrag();
   };
 
@@ -93,7 +99,7 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
   // Keyboard: hold still and bring the focused card to the start of the row.
   const onFocus = (e: FocusEvent) => {
     if (!e.target.matches(':focus-visible')) return;
-    held.current.focus = true;
+    focused.current = true;
     const card = e.target.closest('li');
     if (card && trackRef.current) {
       offset.current = card.offsetLeft - (trackRef.current.children[0] as HTMLElement).offsetLeft;
@@ -103,13 +109,10 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
 
   return (
     <div className="vf-carousel" role="group" aria-label={label}>
-      <button type="button" className="btn vf-carousel-toggle" onClick={() => setPaused((p) => !p)}>
-        {paused ? 'Play' : 'Pause'}<span className="sr-only"> moving case studies</span>
-      </button>
       <div
         ref={viewRef}
         className="vf-carousel-view"
-        onPointerEnter={(e) => { if (e.pointerType === 'mouse') held.current.hover = true; }}
+        onPointerEnter={(e) => { if (e.pointerType === 'mouse') setRate(HOVER_RATE); }}
         onPointerLeave={onPointerLeave}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -118,7 +121,7 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
         onClickCapture={onClickCapture}
         onKeyDown={() => { blockClicks.current = false; }}
         onFocus={onFocus}
-        onBlur={() => { held.current.focus = false; }}
+        onBlur={() => { focused.current = false; }}
       >
         <ul ref={trackRef} className="vf-studies">
           {[false, true].map((copy) => items.map((item) => (

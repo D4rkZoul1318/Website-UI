@@ -4,7 +4,7 @@ import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
 import { StudyCarousel } from './StudyCarousel';
 
-type Clip = { video: string; /** Crop the clip to fill the frame. */ fill?: boolean };
+type Clip = { video: string; /** Shown until the clip loads. */ poster?: string; /** Crop the clip to fill the frame. */ fill?: boolean };
 
 type WorkProject = Clip & {
   frame: string;
@@ -26,15 +26,15 @@ type BobStudy = Clip & { name: string; title: string; tag: string; url: string }
 const BOB_STUDIES: BobStudy[] = [
   {
     name: 'The app', title: 'Every fare on one screen', tag: 'Shipped', url: ROUTES.bobRides,
-    video: '/videos/bob-rides-preview.mp4',
+    video: '/videos/bob-rides-preview.mp4', poster: '/images/bob-images/walkthrough-poster.webp',
   },
   {
     name: 'Fast Mode', title: 'Turning the wait into a race', tag: 'For bob 2.0', url: ROUTES.fastMode,
-    video: '/videos/fast-mode/flow.mp4',
+    video: '/videos/fast-mode/flow.mp4', poster: '/images/fast-mode/flow.webp',
   },
   {
     name: 'Safety', title: 'Calling for help without calling by accident', tag: 'For bob 2.0', url: ROUTES.safety,
-    video: '/videos/safety/sos.mp4',
+    video: '/videos/safety/sos.mp4', poster: '/images/safety/sos.webp',
   },
 ];
 
@@ -57,10 +57,10 @@ const PROJECTS: WorkProject[] = [
   },
 ];
 
-function ProjectMedia({ video, fill, name }: Clip & { name: string }) {
+function ProjectMedia({ video, poster, fill, name }: Clip & { name: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <MediaFallback label={name} />;
-  return <video src={video} style={fill ? { objectFit: 'cover' } : undefined} autoPlay loop muted playsInline onError={() => setFailed(true)} />;
+  return <video src={video} poster={poster} style={fill ? { objectFit: 'cover' } : undefined} autoPlay loop muted playsInline onError={() => setFailed(true)} />;
 }
 
 function ProjectHead({ n, year, tag, name, title }: Pick<WorkProject, 'n' | 'year' | 'tag' | 'name' | 'title'>) {
@@ -87,7 +87,7 @@ const BOB_CARDS = BOB_STUDIES.map((s) => ({
   href: s.url,
   content: (
     <>
-      <span className="vf-project-frame"><ProjectMedia video={s.video} name={s.name} /></span>
+      <span className="vf-project-frame"><ProjectMedia video={s.video} poster={s.poster} name={s.name} /></span>
       <span className="vf-study-meta"><span className="vf-project-name">{s.name}</span><span>{s.tag}</span></span>
       <h4 className="vf-study-title">{s.title} <span className="arrow" aria-hidden="true">→</span></h4>
     </>
