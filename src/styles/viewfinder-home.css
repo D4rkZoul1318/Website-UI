@@ -107,6 +107,8 @@
 /* The mark is a white silhouette (transparent elsewhere) — inverted to
    read dark against the nav bar's light (rgba(255,255,255,0.85)) background. */
 .vf-home .vf-logo-mark { height: 18px; width: auto; display: block; filter: invert(1); }
+/* The narrowest phones have no room for the word beside the menu button. */
+@media (max-width: 359px) { .vf-home .vf-logo span { display: none; } }
 /* ---- PillNav (rolling text-swap links, no pill chrome) -----------------
    Plain text links — no background, border, or fill. The only hover/active
    treatment is the label rolling from ink to the terracotta accent.

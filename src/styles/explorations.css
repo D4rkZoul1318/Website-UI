@@ -26,6 +26,8 @@
 .xp :is(.xp-play, .xp-visuals) { display: grid; gap: 32px 24px; }
 .xp .xp-play .xp-frame { aspect-ratio: 14 / 9; }
 .xp .xp-play li:last-child .xp-frame { aspect-ratio: 4 / 5; }
+/* The Rewind picture is the same cream as the page, so it needs an edge. */
+.xp .xp-play .xp-frame { border: 1px solid rgba(26, 26, 26, 0.28); }
 .xp .xp-visuals .xp-frame { aspect-ratio: 4 / 3; }
 .xp .xp-visuals li:last-child img { object-position: left; }
 
@@ -34,7 +36,7 @@
 .xp .xp-carousel { --tile: clamp(300px, 34vw, 440px); position: relative; margin-inline: -24px; }
 .xp .xp-motion {
   display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none;
-  padding: 4px 24px 8px; scroll-padding-inline: 24px; scroll-snap-type: x proximity;
+  padding: 8px 24px; scroll-padding-inline: 24px; scroll-snap-type: x proximity;
 }
 .xp .xp-motion::-webkit-scrollbar { display: none; }
 .xp .xp-motion li { flex: none; scroll-snap-align: start; }
@@ -66,8 +68,8 @@
   .xp .xp-visuals li:last-child .xp-frame { aspect-ratio: 2400 / 459; }
 
   /* Round buttons over the row's left and right edges, centred on the tiles. */
-  .xp .xp-arrow { display: grid; place-items: center; position: absolute; z-index: 1; top: calc(4px + var(--tile) / 2 - 26px); left: 16px; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 4px 16px rgba(20, 20, 18, 0.28); cursor: pointer; }
-  .xp .xp-arrow--next { left: auto; right: 16px; }
+  .xp .xp-arrow { display: grid; place-items: center; position: absolute; z-index: 1; top: calc(8px + var(--tile) / 2 - 22px); left: 4px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 4px 16px rgba(20, 20, 18, 0.28); cursor: pointer; }
+  .xp .xp-arrow--next { left: auto; right: 4px; }
 
   .xp .xp-photos { grid-template-columns: repeat(6, 1fr); gap: 32px 24px; }
   .xp .xp-photos li, .xp .xp-photos li:first-child { grid-column: span 2; }
@@ -76,6 +78,8 @@
 @media (min-width: 1328px) {
   /* Line the first tile up with the page while the row still reaches both edges. */
   .xp .xp-carousel { margin-inline: calc(616px - 50vw); }
+  .xp .xp-arrow { top: calc(8px + var(--tile) / 2 - 26px); left: 16px; width: 52px; height: 52px; }
+  .xp .xp-arrow--next { left: auto; right: 16px; }
   .xp .xp-motion { padding-inline: calc(50vw - 616px); scroll-padding-inline: calc(50vw - 616px); }
 }
 

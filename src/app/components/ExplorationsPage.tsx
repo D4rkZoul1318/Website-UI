@@ -52,7 +52,7 @@ function VisualTile({ piece, onOpen }: { piece: Piece; onOpen: () => void }) {
   const inside = (
     <>
       <span className="xp-frame"><Picture src={piece.img} alt="" /></span>
-      <span className="xp-title">{piece.title}{piece.url && <span aria-hidden="true"> ↗</span>}</span>
+      <span className="xp-title">{piece.title}{piece.url && <><span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></>}</span>
       <span className="xp-note">{piece.note}</span>
     </>
   );
