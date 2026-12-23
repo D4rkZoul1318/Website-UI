@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+import { setMotionPaused, useMotionPaused } from '../../lib/motionPause';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { ROUTES } from '../../routes';
@@ -19,22 +21,23 @@ const LINKS: { href: string; label: string; target?: string; rel?: string; ariaL
     label: 'Resume ↗',
     target: '_blank',
     rel: 'noopener noreferrer',
-    ariaLabel: 'Open résumé (opens in new tab)',
+    ariaLabel: 'Resume ↗ (opens in new tab)',
   },
 ];
 
-function useScrollProgress() {
-  const [pct, setPct] = useState(0);
+/** Writes the width straight to the bar, so scrolling never re-renders the nav. */
+function ScrollProgress() {
+  const fill = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(h > 0 ? (window.scrollY / h) * 100 : 0);
+      fill.current!.style.transform = `scaleX(${h > 0 ? window.scrollY / h : 0})`;
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  return pct;
+  return <div ref={fill} className="vf-nav-fill" />;
 }
 
 function useISTClock() {
@@ -52,9 +55,21 @@ function useISTClock() {
   return time;
 }
 
+function MotionButton() {
+  const paused = useMotionPaused();
+  const label = paused ? 'Play moving content' : 'Pause moving content';
+  return (
+    <button type="button" className="vf-nav-motion" aria-label={label} title={label} onClick={() => setMotionPaused(!paused)}>
+      {paused ? <Play size={16} fill="currentColor" aria-hidden="true" /> : <Pause size={16} fill="currentColor" aria-hidden="true" />}
+    </button>
+  );
+}
+
+function Clock() {
+  return <span className="vf-nav-clock">IST · {useISTClock()}</span>;
+}
+
 export function Nav() {
-  const pct = useScrollProgress();
-  const time = useISTClock();
   const location = useLocation();
 
   const activeHref =
@@ -92,12 +107,13 @@ export function Nav() {
           theme="light"
         />
         <div className="vf-nav-right">
-          <span className="vf-nav-clock">IST · {time}</span>
+          <MotionButton />
+          <Clock />
           <a href="mailto:sohum1311@gmail.com" className="btn btn--small">●&nbsp;&nbsp;Available</a>
         </div>
       </div>
       <div className="vf-nav-track">
-        <div className="vf-nav-fill" style={{ width: `${pct}%` }} />
+        <ScrollProgress />
       </div>
     </header>,
     document.getElementById('fixed-ui-root')!

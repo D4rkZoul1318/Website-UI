@@ -27,12 +27,6 @@ import { scrollToHashTarget } from "./lib/scrollToHash";
 // before that race window) reliably doesn't.
 function useHashScroll() {
   useEffect(() => {
-    const scrollTarget = sessionStorage.getItem("scrollTo");
-    if (scrollTarget) {
-      sessionStorage.removeItem("scrollTo");
-      scrollToHashTarget(scrollTarget);
-      return;
-    }
     const hash = window.location.hash;
     if (hash) {
       scrollToHashTarget(hash.replace("#", ""));
@@ -40,7 +34,25 @@ function useHashScroll() {
   }, []);
 }
 
+/** Sends the skip link in index.html to whichever page is showing. */
+function useSkipLink() {
+  useEffect(() => {
+    const link = document.querySelector<HTMLAnchorElement>(".skip-link")!;
+    const skip = (e: MouseEvent) => {
+      e.preventDefault();
+      const main = document.querySelector("main");
+      if (!main) return;
+      main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    };
+    link.addEventListener("click", skip);
+    return () => link.removeEventListener("click", skip);
+  }, []);
+}
+
 export default function App() {
+  useSkipLink();
   useHashScroll();
   return (
     <BrowserRouter>

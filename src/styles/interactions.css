@@ -31,3 +31,13 @@
 }
 .vf-home .vf-hero-project .arrow { display: inline-block; transition: transform 160ms ease-out; }
 
+
+/* The nav's pause button stops every loop that starts by itself. */
+[data-motion-paused] { --loops: paused; }
+[data-motion-paused] :is(.marquee-track, .aperture-spin, .vf-blink, .tools-wheel-track, .tools-wheel-item-inner, .sf-beacon span) { animation-play-state: paused; }
+.vf-nav-motion { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; background: none; color: var(--ink); cursor: pointer; }
+
+/* First stop for the keyboard; hidden until it has focus. */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 1001; padding: 12px 20px; background: #1a1a1a; color: #f4f3f0; font: 600 1rem 'Bricolage Grotesque', system-ui, sans-serif; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: none; outline: 2px solid #ff6f68; outline-offset: 2px; }
+main:focus { outline: none; }

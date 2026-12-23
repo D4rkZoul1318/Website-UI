@@ -1,3 +1,4 @@
+import { NextStudy } from '../camera/NextStudy';
 import { useEffect, useState } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
@@ -167,6 +168,7 @@ export default function SafetyCaseStudy() {
             </p>
           </div>
         </section>
+        <NextStudy name="Rewind" line="A browser music player where every control changes the real sound." href={ROUTES.rewindCaseStudy} image="/images/rewind/player.webp" wide />
       </main>
 
       <Footer showEmailCta={false} showBehance={false} />

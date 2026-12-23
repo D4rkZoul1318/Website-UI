@@ -1,3 +1,5 @@
+import { NextStudy } from './camera/NextStudy';
+import { ROUTES } from '../routes';
 import { useEffect, useRef, useState } from 'react';
 import { Reveal, staggerDelay } from './camera/Reveal';
 import { MediaFallback } from './camera/MediaFallback';
@@ -361,6 +363,7 @@ export default function CaseStudy() {
         <Reveal as="blockquote" className="moment">
           <p>“The best redesign is the one students don’t have to think about.”</p>
         </Reveal>
+        <NextStudy name="Bob Rides" line="Icons and screens for comparing rides across apps." href={ROUTES.bobRides} image="/images/bob-images/screen-home.webp" />
       </main>
 
       <Footer showEmailCta={false} showBehance={false} />

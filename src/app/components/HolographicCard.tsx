@@ -1,3 +1,4 @@
+import { isMotionPaused } from '../lib/motionPause';
 import { useRef, useEffect } from 'react';
 
 const imgBgTexture = '/images/explorations/octopus-card/bg-texture.webp';
@@ -108,8 +109,8 @@ export function HolographicCard() {
       const dt = Math.min(t - last, 64);
       last = t;
       // Left alone it sways a little, which shows the foil and invites a touch.
-      const toX = pointer.active ? pointer.x : Math.sin(t / 1400) * 0.4;
-      const toY = pointer.active ? pointer.y : Math.cos(t / 1900) * 0.3;
+      const toX = pointer.active ? pointer.x : isMotionPaused() ? 0 : Math.sin(t / 1400) * 0.4;
+      const toY = pointer.active ? pointer.y : isMotionPaused() ? 0 : Math.cos(t / 1900) * 0.3;
       // Time based, so it feels the same at 60Hz and 120Hz.
       const k = 1 - Math.exp(-dt / (pointer.active ? 80 : 420));
       now.x = lerp(now.x, toX, k);
@@ -248,6 +249,7 @@ export function HolographicCard() {
             boxSizing: 'border-box',
             zIndex: 20,
             animation: 'ohcBorderSpin 6s linear infinite',
+            animationPlayState: 'var(--loops, running)',
             ...noPtr,
           } as React.CSSProperties} />
 

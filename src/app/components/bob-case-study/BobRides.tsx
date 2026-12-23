@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { PlainClip } from '../story/PlainClip';
 import { createPortal } from 'react-dom';
 import { Reveal } from '../camera/Reveal';
 import { CountUp } from '../camera/CountUp';
@@ -65,7 +66,13 @@ function useAtFooter() {
 // Pass a module-level `sections` array: a new one each render re-observes.
 export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly NavSection[]; darkSectionIds: ReadonlySet<string> }) {
   const activeSection = useActiveSection(sections);
-  const navOnDark = darkSectionIds.has(activeSection);
+  const barRef = useRef<HTMLElement>(null);
+  // Keep the current tab in view. Scrolls the bar only, never the page.
+  useEffect(() => {
+    const bar = barRef.current;
+    const tab = bar?.querySelector<HTMLElement>('[aria-current]');
+    if (bar && tab) bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+  }, [activeSection]);
   const atFooter = useAtFooter();
   // Maps the first index of each new category to its heading, for
   // LineSidebar to render as a divider.
@@ -77,6 +84,7 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
   return createPortal(
     <>
       <nav
+        ref={barRef}
         aria-label="Case study sections"
         className="mobile-nav-fallback"
         style={{
@@ -111,10 +119,11 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
         className={atFooter ? 'is-away' : ''}
         items={sections.map((s) => s.title)}
         headings={headings}
-        accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}
-        textColor={navOnDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(26, 26, 26, 0.7)'}
-        markerColor={navOnDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(26, 26, 26, 0.15)'}
-        headingColor={navOnDark ? 'rgba(255, 255, 255, 0.85)' : 'rgba(26, 26, 26, 0.7)'}
+        accentColor="var(--ls-accent)"
+        textColor="var(--ls-text)"
+        markerColor="var(--ls-marker)"
+        headingColor="var(--ls-text)"
+        darkSectionIds={darkSectionIds}
         showIndex
         showMarker
         proximityRadius={60}
@@ -225,9 +234,9 @@ export default function BobRides() {
                 <div className="story-cell">{heroVideoFailed ? (
                   <MediaFallback label="Bob app walkthrough" ratio="354/774" />
                 ) : (
-                  <video
+                  <PlainClip
                     src="/videos/bob-rides-preview.mp4"
-                    autoPlay loop muted playsInline
+                    loop muted playsInline
                     aria-label="Bob app walkthrough"
                     onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 1.25; }}
                     onError={() => setHeroVideoFailed(true)}

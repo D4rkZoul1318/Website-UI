@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { gsap } from 'gsap';
 
 export interface LineSidebarProps {
   items: string[];
@@ -37,6 +38,8 @@ export interface LineSidebarProps {
    */
   headings?: Record<number, string>;
   headingColor?: string;
+  /** Sections with a dark background. Each row switches colour as one passes behind it. */
+  darkSectionIds?: ReadonlySet<string>;
   onItemClick?: (index: number, label: string) => void;
   className?: string;
 }
@@ -77,11 +80,32 @@ export default function LineSidebar({
   activeIndex,
   headings,
   headingColor = 'currentColor',
+  darkSectionIds,
   onItemClick,
   className = '',
 }: LineSidebarProps) {
   const [internalActive, setInternalActive] = useState(defaultActive);
   const active = activeIndex ?? internalActive;
+
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!darkSectionIds?.size) return;
+    const sections = [...darkSectionIds].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    let last = '';
+    // On the ticker because smooth scrolling keeps moving the page after the last scroll event.
+    const paint = () => {
+      if (!railRef.current?.offsetParent && getComputedStyle(railRef.current!).display === 'none') return;
+      const dark = sections.map((s) => s.getBoundingClientRect()).map((r) => [r.top, r.bottom]);
+      const key = dark.join();
+      if (key === last) return;
+      last = key;
+      const rows = [...railRef.current!.querySelectorAll<HTMLElement>('.line-sidebar__item, .line-sidebar__heading')];
+      const mids = rows.map((row) => { const r = row.getBoundingClientRect(); return r.top + r.height / 2; });
+      rows.forEach((row, i) => row.toggleAttribute('data-on-dark', dark.some(([top, bottom]) => mids[i] >= top && mids[i] < bottom)));
+    };
+    gsap.ticker.add(paint);
+    return () => gsap.ticker.remove(paint);
+  }, [darkSectionIds]);
 
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [mouseY, setMouseY] = useState<number | null>(null);
@@ -104,6 +128,7 @@ export default function LineSidebar({
 
   return (
     <div
+      ref={railRef}
       className={`line-sidebar ${className}`.trim()}
       style={{ '--ls-item-gap': `${itemGap}px` } as CSSProperties}
       onMouseMove={handleMouseMove}

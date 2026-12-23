@@ -1,3 +1,4 @@
+import { isMotionPaused, onMotionPause, useMotionPaused } from '../../lib/motionPause';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** One place decides which clips on the page play: every clip on screen, up to
@@ -6,15 +7,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const LIMIT = 12;
 const START = 0.1;
 
-type Clip = { ratio: number; held: boolean; overlay: boolean };
+type Clip = { ratio: number; /** What the visitor chose for this clip. It beats the page-wide pause. */ choice?: 'play' | 'pause'; overlay: boolean };
 
 const clips = new Map<HTMLVideoElement, Clip>();
 const playing = new Set<HTMLVideoElement>();
 let suspended = false; // a viewer is open over the page
 
+const wants = (clip: Clip) => (clip.choice ? clip.choice === 'play' : clip.overlay || !isMotionPaused());
+
 function settle() {
   const wanted = [...clips]
-    .filter(([, clip]) => clip.ratio >= START && !clip.held && (clip.overlay || !suspended))
+    .filter(([, clip]) => clip.ratio >= START && wants(clip) && (clip.overlay || !suspended))
     .sort((a, b) => b[1].ratio - a[1].ratio)
     .slice(0, LIMIT)
     .map(([video]) => video);
@@ -30,7 +33,10 @@ function settle() {
   }
 }
 
-const INPUTS = ['pointerup', 'keydown'];
+// The page-wide button resets every clip's own choice.
+onMotionPause(() => { clips.forEach((clip) => { clip.choice = undefined; }); settle(); });
+
+const INPUTS = ['click', 'keydown'];
 let waiting = false;
 function retryOnInput() {
   if (waiting) return;
@@ -51,7 +57,7 @@ export function suspendMotion(next: boolean) {
 
 /** Plays a clip while it is on screen. Overlay clips ignore suspendMotion. */
 export function watchClip(video: HTMLVideoElement, overlay = false) {
-  const clip: Clip = { ratio: 0, held: false, overlay };
+  const clip: Clip = { ratio: 0, overlay };
   clips.set(video, clip);
   const observer = new IntersectionObserver(
     ([entry]) => { clip.ratio = entry.intersectionRatio; settle(); },
@@ -71,7 +77,10 @@ export function watchClip(video: HTMLVideoElement, overlay = false) {
 export function usePlayInView(overlay = false) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
-  const [held, setHeld] = useState(false);
+  const [choice, setChoice] = useState<Clip['choice']>();
+  const pagePaused = useMotionPaused();
+  useEffect(() => setChoice(undefined), [pagePaused]);
+  const held = choice ? choice === 'pause' : !overlay && pagePaused;
 
   useEffect(() => {
     const video = ref.current;
@@ -85,8 +94,10 @@ export function usePlayInView(overlay = false) {
   const toggle = useCallback(() => {
     const clip = ref.current && clips.get(ref.current);
     if (!clip) return;
-    clip.held = !clip.held;
-    setHeld(clip.held);
+    // Autoplay was blocked, so this tap means play, not pause.
+    if (wants(clip) && ref.current!.paused) { settle(); return; }
+    clip.choice = wants(clip) ? 'pause' : 'play';
+    setChoice(clip.choice);
     settle();
   }, []);
 

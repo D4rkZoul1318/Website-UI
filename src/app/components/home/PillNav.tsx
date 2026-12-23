@@ -65,6 +65,18 @@ export function PillNav({
   const pillRefs = useRef<Array<HTMLAnchorElement | HTMLButtonElement | null>>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMobileOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (initialLoadAnimation) {
@@ -79,6 +91,8 @@ export function PillNav({
   useEffect(() => {
     const menu = mobileMenuRef.current;
     if (!menu) return;
+    // A close still in flight would hide the menu again after a quick reopen.
+    gsap.killTweensOf(menu);
     if (mobileOpen) {
       gsap.set(menu, { display: 'flex', height: 'auto' });
       const h = menu.scrollHeight;
@@ -96,7 +110,7 @@ export function PillNav({
 
   return (
     <div className={`vf-pillnav vf-pillnav--${theme} ${className}`.trim()} style={{ ['--pillnav-base' as string]: baseColor }}>
-      <ul className={`vf-pillnav-list${alwaysShowList ? ' is-always-visible' : ''}`} role="menubar">
+      <ul className={`vf-pillnav-list${alwaysShowList ? ' is-always-visible' : ''}`}>
         {items.map((item, i) => {
           const itemKey = item.href ?? item.label;
           const isActive = itemKey === activeHref;
@@ -109,7 +123,7 @@ export function PillNav({
             </span>
           );
           return (
-            <li key={itemKey} role="none">
+            <li key={itemKey}>
               {item.href ? (
                 <a
                   ref={(el) => { pillRefs.current[i] = el; }}
@@ -117,7 +131,6 @@ export function PillNav({
                   onClick={item.onClick}
                   target={item.target}
                   rel={item.rel}
-                  role="menuitem"
                   aria-label={item.ariaLabel ?? item.label}
                   aria-current={isActive ? 'page' : undefined}
                   className={`vf-pillnav-link${isActive ? ' is-active' : ''}`}
@@ -130,7 +143,6 @@ export function PillNav({
                   type="button"
                   ref={(el) => { pillRefs.current[i] = el; }}
                   onClick={item.onClick}
-                  role="menuitem"
                   aria-label={item.ariaLabel ?? item.label}
                   aria-current={isActive ? 'page' : undefined}
                   className={`vf-pillnav-link${isActive ? ' is-active' : ''}`}
@@ -150,7 +162,9 @@ export function PillNav({
             type="button"
             className={`vf-pillnav-toggle${mobileOpen ? ' is-open' : ''}`}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            ref={toggleRef}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
             style={{ background: baseColor }}
           >
@@ -158,7 +172,7 @@ export function PillNav({
             <span />
           </button>
 
-          <div ref={mobileMenuRef} className="vf-pillnav-mobile" style={{ display: 'none', background: baseColor }}>
+          <div ref={mobileMenuRef} id="mobile-menu" className="vf-pillnav-mobile" style={{ display: 'none', background: baseColor }}>
             {items.map((item) => {
               const itemKey = item.href ?? item.label;
               return item.href ? (

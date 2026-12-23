@@ -20,13 +20,13 @@ export function ScrollToTop() {
       onClick={scrollToTop}
       style={{
         position: 'fixed',
-        bottom: '40px',
-        right: '40px',
+        bottom: 'clamp(16px, 4vw, 40px)',
+        right: 'clamp(16px, 4vw, 40px)',
         zIndex: 200,
         width: '48px',
         height: '48px',
         borderRadius: '50%',
-        backgroundColor: '#4A5240',
+        backgroundColor: 'var(--ink)',
         border: 'none',
         cursor: 'pointer',
         display: 'flex',
@@ -38,8 +38,10 @@ export function ScrollToTop() {
         pointerEvents: visible ? 'auto' : 'none',
         boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
       }}
-      onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3a4032')}
-      onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5240')}
+      onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--accent-text)')}
+      onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'var(--ink)')}
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
       aria-label="Scroll to top"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

@@ -36,6 +36,9 @@
   border-radius: 2px;
 }
 
+.line-sidebar :is(.line-sidebar__item, .line-sidebar__heading) { --ls-text: rgba(26, 26, 26, 0.7); --ls-marker: rgba(26, 26, 26, 0.15); --ls-accent: var(--accent-text); }
+.line-sidebar [data-on-dark] { --ls-text: rgba(255, 255, 255, 0.75); --ls-marker: rgba(255, 255, 255, 0.5); --ls-accent: #ff6f68; }
+
 .line-sidebar__item {
   display: flex;
   flex-direction: row-reverse;
@@ -55,7 +58,6 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.5;
   margin-top: 6px;
 }
 

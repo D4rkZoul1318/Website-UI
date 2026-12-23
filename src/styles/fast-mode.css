@@ -65,3 +65,6 @@
 .camera-theme .fm-details details > p { max-width: 62ch; padding-bottom: var(--space-6); color: var(--ink-soft); line-height: 1.6; }
 .camera-theme .fm-details table.fm-changes { margin: 0 0 var(--space-6); }
 @media (max-width: 380px) { .camera-theme .fm-next { grid-template-columns: minmax(0, 1fr); } .camera-theme .fm-next-media { width: 120px; } }
+/* Landscape pictures need a wider first column than phone screens do. */
+@media (min-width: 700px) { .camera-theme .fm-next.is-wide { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); } }
+.camera-theme .fm-next-media img { display: block; width: 100%; height: auto; }

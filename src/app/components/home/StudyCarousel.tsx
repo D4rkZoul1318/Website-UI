@@ -1,3 +1,4 @@
+import { isMotionPaused, onMotionPause } from '../../lib/motionPause';
 import { useEffect, useRef, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 
 const MS_PER_CARD = 6000;
@@ -25,7 +26,7 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
     slides.current.forEach((a) => { a.currentTime = at * MS_PER_CARD; });
   };
   const resume = () => {
-    const run = onScreen.current && !focused.current && !drag.current?.moved;
+    const run = onScreen.current && !isMotionPaused() && !focused.current && !drag.current?.moved;
     slides.current.forEach((a) => { if (run) a.play(); else a.pause(); });
   };
 
@@ -48,7 +49,8 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
       resume();
     });
     visible.observe(viewRef.current!);
-    return () => { visible.disconnect(); slides.current.forEach((a) => a.cancel()); slides.current = []; };
+    const stopListening = onMotionPause(resume);
+    return () => { stopListening(); visible.disconnect(); slides.current.forEach((a) => a.cancel()); slides.current = []; };
   }, [count]);
 
   const onPointerDown = (e: PointerEvent) => {
@@ -63,11 +65,14 @@ export function StudyCarousel({ items, label }: { items: CarouselItem[]; label: 
     if (!d.moved) {
       if (Math.abs(dx) < DRAG_THRESHOLD) return;
       d.moved = true;
+      // The row kept moving until now, so start the drag from where it is.
+      d.from = offset();
+      d.x = e.clientX;
       blockClicks.current = true;
       viewRef.current!.setPointerCapture(e.pointerId);
       resume();
     }
-    moveTo(d.from - dx);
+    moveTo(d.from - (e.clientX - d.x));
   };
   const endDrag = () => {
     drag.current = null;

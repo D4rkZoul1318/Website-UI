@@ -16,6 +16,7 @@
 .camera-theme .story-stage.is-wide { margin-top: var(--space-6); padding: clamp(16px, 4vw, 48px); }
 .camera-theme .story-stage.is-wide > :is(.media-frame, img) { display: block; width: 100%; }
 .camera-theme .story-stage.is-wide video { display: block; width: 100%; height: auto; }
+.camera-theme .story-stage.is-dark { background: var(--screen-bg); }
 /* On phones the panel runs edge to edge, so the screen inside keeps its full size. */
 @media (max-width: 560px) { .camera-theme .story-stage { margin-inline: calc(50% - 50vw); padding-inline: var(--space-5); } .camera-theme .story-stage.is-wide { padding-inline: var(--space-4); } }
 @media (min-width: 861px) {

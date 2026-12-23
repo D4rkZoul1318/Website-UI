@@ -1,3 +1,6 @@
+import { PlainClip } from '../story/PlainClip';
+import { NextStudy } from '../camera/NextStudy';
+import { ROUTES } from '../../routes';
 import { useEffect, useState } from 'react';
 import { Reveal, staggerDelay } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
@@ -146,19 +149,19 @@ export default function RewindCaseStudy() {
             <Reveal as="p" style={{ marginBlock: 'var(--space-5)' }}><a className="btn btn--solid" href="#live-unit" onClick={(e) => handleHashLinkClick(e, '#live-unit', '')}>Try the player <span aria-hidden="true">↓</span></a></Reveal>
           </div>
           <div className="wrap">
-            <Reveal variant="zoom" className="story-stage is-wide"><div className="media-frame">
+            <Reveal variant="zoom" className="story-stage is-wide is-dark"><div className="media-frame">
               {/* Native 1280×720, streamed from the same source the homepage uses.
                   Untouched file: no re-encode, no crop; display capped at source width. */}
               {heroVideoFailed ? (
                 <MediaFallback label="REWIND device walkthrough" ratio="1280/720" />
               ) : (
-                <video
-                  autoPlay loop muted playsInline width={1280} height={720}
+                <PlainClip
+                  loop muted playsInline width={1280} height={720}
                   aria-label="REWIND, device walkthrough: discs loading, EQ manipulation, fader control"
                   onError={() => setHeroVideoFailed(true)}
                 >
                   <source src="/videos/rewind-preview.mp4" type="video/mp4" />
-                </video>
+                </PlainClip>
               )}
             </div></Reveal>
             <Reveal as="dl" className="fact-list is-four">
@@ -194,7 +197,7 @@ export default function RewindCaseStudy() {
         <section id="instrument" className="section band bg-dark">
           <div className="band-inner wrap-wide">
             <Reveal as="h2">Each control does one job and feels different</Reveal>
-            <Reveal variant="zoom" className="story-stage is-wide"><div className="media-frame" style={{ maxWidth: 839 }}>
+            <Reveal variant="zoom" className="story-stage is-wide is-dark"><div className="media-frame" style={{ maxWidth: 839 }}>
               <CaseImage src="/images/rewind/instrument.webp" alt="REWIND player: EQ knobs and meter on the left, screen and click wheel in the middle, two faders on the right" ratio="839/595" />
             </div></Reveal>
             <div className="feature-grid">
@@ -256,6 +259,7 @@ export default function RewindCaseStudy() {
             </Reveal>
           </div>
         </section>
+        <NextStudy name="UUCMS" line="A student portal concept that puts results two clicks away." href={ROUTES.caseStudy} image="/videos/thumbs/uucms-poster.webp" wide />
       </main>
 
       <Footer showEmailCta={false} showBehance={false} />

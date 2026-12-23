@@ -173,7 +173,7 @@
 .vf-home .vf-nav-right { display: flex; align-items: center; gap: 16px; }
 .vf-home .vf-nav-clock { display: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-nav-track { position: relative; height: 1px; background: var(--hairline); }
-.vf-home .vf-nav-fill { position: absolute; inset: 0 auto 0 0; background: var(--terracotta); }
+.vf-home .vf-nav-fill { position: absolute; inset: 0; background: var(--terracotta); transform: scaleX(0); transform-origin: left; }
 @media (min-width: 768px) {
   .vf-home .vf-nav-links { display: flex; }
 }
@@ -238,7 +238,6 @@
   .vf-home .vf-hero-col-main { grid-column: span 5; }
   .vf-home .vf-hero-col-side { grid-column: span 7; margin-top: 0; padding-left: 32px; border-left: 1px solid var(--hairline); }
 }
-.vf-home .vf-hero .line-mask { padding-bottom: 0; margin-bottom: 0; }
 
 /* Shared by the sections below the hero */
 .vf-home .vf-wrap { position: relative; z-index: 1; padding: 0 24px; }

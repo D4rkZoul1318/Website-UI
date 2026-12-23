@@ -175,7 +175,7 @@
 
 .camera-theme .section-index { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: var(--space-4); }
 .camera-theme .section-index b { color: var(--accent-text); font-weight: 500; }
-.camera-theme .section h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.02em; max-width: 16ch; }
+.camera-theme .section h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; max-width: 16ch; }
 .camera-theme .section h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--space-2); }
 
 /* ---- Asymmetric layout system: oversized bleeding index + offset containers ---- */
@@ -498,8 +498,8 @@
 
 
 /* ---- MEDIA FALLBACK ---- */
-.camera-theme .media-fallback { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; background: var(--cream); }
-.camera-theme .media-fallback-text { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+.camera-theme .media-fallback { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; background: #e2e0dc; }
+.camera-theme .media-fallback-text { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
 .uucms .device-frame .media-fallback { position: absolute; inset: 0; aspect-ratio: auto; }
 .camera-theme .icon-cell .media-fallback { width: clamp(120px, 16vw, 190px); aspect-ratio: 1; background: transparent; }
 
@@ -530,3 +530,10 @@
   .camera-theme .bob-decisions { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .camera-theme .bob-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
 }
+
+/* Phones: the bio polaroids sit two by two across the page. */
+@media (max-width: 560px) {
+  .camera-theme .photo-cluster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .camera-theme .photo-cluster .polaroid { width: 100%; }
+}
+.camera-theme .index-num[data-n]::before { content: attr(data-n); }

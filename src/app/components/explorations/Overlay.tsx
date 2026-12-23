@@ -16,7 +16,7 @@ function Overlay({ label, className, onClose, children }: { label: string; class
     const opener = document.activeElement as HTMLElement | null;
     const overlay = ref.current!;
     // Everything behind the dialog is out of reach while it is open.
-    const behind = [document.getElementById('root')!, ...Array.from(overlay.parentElement!.children)]
+    const behind = [document.getElementById('root')!, document.querySelector('.skip-link')!, ...Array.from(overlay.parentElement!.children)]
       .filter((el) => el !== overlay && !el.hasAttribute('inert'));
     behind.forEach((el) => el.setAttribute('inert', ''));
     overlay.focus({ preventScroll: true });
@@ -62,6 +62,30 @@ function FitToFrame({ width, height, children }: { width: number; height: number
   );
 }
 
+/** A blocked or slow site fires no error, so give up waiting after 8 seconds. */
+function RewindFrame({ label }: { label: string }) {
+  const [state, setState] = useState<'loading' | 'loaded' | 'late'>('loading');
+  useEffect(() => {
+    const id = setTimeout(() => setState((s) => (s === 'loading' ? 'late' : s)), 8000);
+    return () => clearTimeout(id);
+  }, []);
+  return (
+    <>
+      <iframe src="https://rewind-it.vercel.app" title={label} allow="autoplay" className="live-tile__iframe" onLoad={() => setState('loaded')} style={{ opacity: state === 'loaded' ? 1 : 0 }} />
+      {state !== 'loaded' && (
+        <div className="live-unit__status" role="status">
+          {state === 'late' ? (
+            <>
+              <span>Rewind didn&rsquo;t respond</span>
+              <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen instead <span className="arrow" aria-hidden="true">↗</span></a>
+            </>
+          ) : <span>Loading Rewind…</span>}
+        </div>
+      )}
+    </>
+  );
+}
+
 export function LiveViewer({ kind, onClose }: { kind: LiveKind; onClose: () => void }) {
   const label = kind === 'rewind' ? 'Rewind, live prototype' : 'Octopus holographic card';
   return (
@@ -69,7 +93,7 @@ export function LiveViewer({ kind, onClose }: { kind: LiveKind; onClose: () => v
       <div className="live-tile" onClick={(e) => e.stopPropagation()}>
         <div className={`live-tile__stage live-tile__stage--${kind === 'rewind' ? 'wide' : 'card'}`}>
           {kind === 'rewind'
-            ? <iframe src="https://rewind-it.vercel.app" title={label} allow="autoplay" className="live-tile__iframe" />
+            ? <RewindFrame label={label} />
             : <FitToFrame width={393} height={852}><HolographicCard /></FitToFrame>}
         </div>
         <div className="live-unit__bar">

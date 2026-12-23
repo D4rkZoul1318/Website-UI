@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
+import { watchClip } from '../story/playback';
 import { StudyCarousel } from './StudyCarousel';
 
 type Clip = { video: string; /** Shown until the clip loads. */ poster?: string; /** Pixel size, so the screen keeps its shape before the clip loads. */ size?: [number, number]; };
@@ -64,12 +65,7 @@ function ProjectMedia({ video, poster, size, name }: Clip & { name: string }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) el.play().catch(() => {});
-      else el.pause();
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
+    return watchClip(el);
   }, [failed]);
   if (failed) return <MediaFallback label={name} />;
   return <video ref={ref} src={video} poster={poster} width={size?.[0]} height={size?.[1]} preload="metadata" loop muted playsInline onError={() => setFailed(true)} />;
@@ -140,7 +136,7 @@ export function SelectedWork() {
           </Reveal>
         </div>
         <div className="vf-section-head-side">
-          <p>Three projects. Rewind and Fast Mode are playable inside.</p>
+          <p>Three projects. Rewind, Fast Mode and Safety are playable inside.</p>
         </div>
       </div>
 
@@ -149,7 +145,7 @@ export function SelectedWork() {
         {PROJECTS.map((p) => (
           <div className="vf-project-row" key={p.n}>
             <Reveal className="vf-project-media">
-              <a href={p.url} className="vf-project-frame viewfinder-frame">
+              <a href={p.url} className="vf-project-frame viewfinder-frame" tabIndex={-1} aria-hidden="true">
                 <span className="tick-tr" aria-hidden="true"></span>
                 <span className="tick-bl" aria-hidden="true"></span>
                 <ProjectMedia video={p.video} poster={p.poster} name={p.name} />
