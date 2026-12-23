@@ -54,6 +54,14 @@ const PROJECTS: WorkProject[] = [
     focal: '85mm', ratio: '9:19', url: ROUTES.fastMode,
     video: '/videos/fast-mode/flow.mp4',
   },
+  {
+    frame: 'E', n: '05',
+    title: 'Safety',
+    oneLiner: 'Getting help during a ride should be quick, and never an accident. I designed one choice and one slide, then every screen that comes after it.',
+    category: 'Safety & edge cases', role: 'Product Designer', year: '2026', tag: 'Designed for bob 2.0',
+    focal: '105mm', ratio: '6:13', url: ROUTES.safety,
+    video: '/videos/safety/sos.mp4',
+  },
 ];
 
 function ProjectMedia({ project }: { project: WorkProject }) {
@@ -74,14 +82,14 @@ export function SelectedWork() {
           <div className="vf-section-head-eyebrow">
             <span className="vf-eyebrow">01 &middot; Selected / Work</span>
             <span className="vf-meta-rule" style={{ maxWidth: 200 }} />
-            <span className="vf-meta-text">4 Frames &middot; 2024–2026</span>
+            <span className="vf-meta-text">5 Frames &middot; 2024–2026</span>
           </div>
           <Reveal as="h2" className="vf-section-title">
             Frames in focus,<br /><span className="vf-italic">everything else falls out.</span>
           </Reveal>
         </div>
         <div className="vf-section-head-side">
-          <p>Four selected projects from the current roll. Full case studies one click away.</p>
+          <p>Five selected projects from the current roll. Full case studies one click away.</p>
         </div>
       </div>
 

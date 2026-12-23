@@ -24,6 +24,7 @@
 .camera-theme .fm-next .btn { margin-top: var(--space-5); }
 
 .camera-theme .fm-links { margin-top: var(--space-5); }
+.camera-theme .fm-pair { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 
 /* Keep content clear of the fixed section rail until the page is wide enough. */
 @media (min-width: 861px) and (max-width: 1375px) {

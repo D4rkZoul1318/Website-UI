@@ -157,7 +157,10 @@ export default function FastModeCaseStudy() {
               <li>Does the race make the wait feel shorter?</li>
               <li>Do riders understand why the winner is not always the cheapest?</li>
             </Reveal>
-            <a className="btn" href={ROUTES.bobRides}><span aria-hidden="true">←</span> Back to Bob Rides</a>
+            <p className="fm-pair">
+              <a className="btn" href={ROUTES.safety}>Next: Safety <span className="arrow" aria-hidden="true">→</span></a>
+              <a className="link" href={ROUTES.bobRides}>Back to Bob Rides</a>
+            </p>
           </div>
         </section>
       </main>

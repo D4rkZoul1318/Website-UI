@@ -11,13 +11,15 @@ interface ChapterProps {
   /** Something other than a clip on the stage. */
   stage?: ReactNode;
   /** Every version, oldest first. The large one is left out of the row below. */
-  versions: StoryPiece[];
+  versions?: StoryPiece[];
+  /** Names the row of versions when the usual heading doesn't fit. */
+  versionsTitle?: string;
   /** Puts the stage on the left on wide screens. */
   flipped?: boolean;
 }
 
 /** One idea and one large clip, with the other versions side by side underneath. */
-export function Chapter({ title, children, piece, stage, versions, flipped }: ChapterProps) {
+export function Chapter({ title, children, piece, stage, versions = [], versionsTitle, flipped }: ChapterProps) {
   const [open, setOpen] = useState<number | null>(null);
   const rowRef = useRef<HTMLUListElement>(null);
   const others = versions.filter((v) => v !== piece);
@@ -44,9 +46,9 @@ export function Chapter({ title, children, piece, stage, versions, flipped }: Ch
         </div>
       </div>
 
-      <div className="story-versions">
+      {others.length > 0 && <div className="story-versions">
         <div className="story-versions-head">
-          <h3>{piece ? 'Other versions' : 'Versions'}</h3>
+          <h3>{versionsTitle ?? (piece ? 'Other versions' : 'Versions')}</h3>
           {others.length > 3 && (
             <div className="story-versions-nav">
               <button type="button" className="btn btn--icon" onClick={() => move(-1)} aria-label="Earlier versions">←</button>
@@ -64,7 +66,7 @@ export function Chapter({ title, children, piece, stage, versions, flipped }: Ch
             </li>
           ))}
         </ul>
-      </div>
+      </div>}
 
       {open !== null && <Viewer pieces={versions} index={open} label={title} onMove={setOpen} onClose={() => setOpen(null)} />}
     </>
