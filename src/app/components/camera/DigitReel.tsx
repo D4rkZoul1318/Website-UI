@@ -30,8 +30,7 @@ function Digit({ value }: { value: number }) {
 /** Odometer-style counter: each digit rolls independently from 0 up to its
  * final value once the element scrolls into view. Reuses the same
  * IntersectionObserver hook as CountUp/Reveal; final value is exposed via
- * aria-label rather than read out digit-by-digit mid-roll. Respects
- * prefers-reduced-motion by rendering the settled value immediately. */
+ * aria-label rather than read out digit-by-digit mid-roll. */
 export function RollingCounter({
   target,
   digits,
@@ -46,11 +45,6 @@ export function RollingCounter({
 
   useEffect(() => {
     if (!visible) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setValue(target);
-      return;
-    }
     const start = performance.now();
     const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
     let raf: number;

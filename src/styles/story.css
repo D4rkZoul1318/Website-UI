@@ -55,9 +55,6 @@
 .story-viewer-controls { display: flex; align-items: center; gap: 8px; }
 .camera-theme.story-viewer .story-count { color: rgba(244, 243, 240, 0.76); margin-right: 8px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .camera-theme .story-phone, .camera-theme .story-thumb, .story-viewer, .story-viewer-panel { transition: none; }
-}
 
 /* A clip that pauses and plays when tapped. */
 .tap-clip { display: block; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }

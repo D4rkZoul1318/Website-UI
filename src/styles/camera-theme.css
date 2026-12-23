@@ -406,14 +406,7 @@
 @media (hover: hover) and (pointer: fine) { .camera-theme .live-unit__bar button:hover { color: var(--accent-text); } }
 
 .camera-theme a:focus-visible, .camera-theme button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .camera-theme * { animation: none !important; }
-  .camera-theme .reveal, .camera-theme .reveal--scale, .camera-theme .reveal--rotate {
-    transform: none !important;
-    transition: opacity 200ms ease !important;
-  }
-  .camera-theme * { transition-duration: 200ms !important; transition-property: opacity, color, background-color !important; }
-}
+
 
 .camera-theme .live-tile { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--screen-bg); }
 .camera-theme .live-tile__stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; }
@@ -476,9 +469,7 @@
 .camera-theme .digit-reel__digit {
   display: block; height: 1em; line-height: 1; text-align: center;
 }
-@media (prefers-reduced-motion: reduce) {
-  .camera-theme .digit-reel__strip { transition: none; }
-}
+
 
 /* ---- Motif: retro perspective grid -------------------------------------- */
 .camera-theme .retro-grid {
@@ -500,9 +491,7 @@
   position: absolute; inset: 0; z-index: 1;
   background: radial-gradient(ellipse at 50% 30%, transparent 0%, var(--screen-bg) 75%);
 }
-@media (prefers-reduced-motion: reduce) {
-  .camera-theme .retro-grid__lines { animation: none; }
-}
+
 
 /* ---- MEDIA FALLBACK ---- */
 .camera-theme .media-fallback { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; background: var(--cream); }

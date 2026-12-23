@@ -3,8 +3,8 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /** Locks the page behind an open overlay. Pausing the smoother holds the wheel
- * and keyboard. Touch devices, and anyone with reduced motion, scroll natively,
- * so there the document itself is locked. */
+ * and keyboard. Touch devices scroll natively, so there
+ * the document itself is locked. */
 export function useLockPage() {
   useEffect(() => {
     const smoother = ScrollSmoother.get();

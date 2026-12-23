@@ -34,14 +34,9 @@ export function PhotoBurst({ active, children }: PhotoBurstProps) {
   const lineRef = useRef<SVGLineElement>(null);
   const draggingRef = useRef(false);
   const startRef = useRef({ x: 0, y: 0 });
-  const prefersReducedRef = useRef(false);
 
   useEffect(() => {
-    prefersReducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }, []);
-
-  useEffect(() => {
-    if (!active || prefersReducedRef.current) return;
+    if (!active) return;
     const proxy = proxyRef.current;
     const svg = svgRef.current;
     if (!proxy || !svg) return;
@@ -119,7 +114,7 @@ export function PhotoBurst({ active, children }: PhotoBurstProps) {
   return (
     <div style={{ position: 'relative' }}>
       {children}
-      {active && !prefersReducedRef.current && (
+      {active && (
         <>
           <div
             ref={proxyRef}

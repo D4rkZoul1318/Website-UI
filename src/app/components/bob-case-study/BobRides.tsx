@@ -46,11 +46,26 @@ function useActiveSection(sections: readonly NavSection[]) {
   return active;
 }
 
+/** True once the footer rises to the rail. The footer is dark and isn't a
+ * section, so the rail would sit unreadable on top of its links. */
+function useAtFooter() {
+  const [atFooter, setAtFooter] = useState(false);
+  useEffect(() => {
+    const footer = document.getElementById('contact');
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting), { rootMargin: '0px 0px -20% 0px' });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+  return atFooter;
+}
+
 // Mobile section bar plus the desktop rail. Shared with the Fast Mode page.
 // Pass a module-level `sections` array: a new one each render re-observes.
 export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly NavSection[]; darkSectionIds: ReadonlySet<string> }) {
   const activeSection = useActiveSection(sections);
   const navOnDark = darkSectionIds.has(activeSection);
+  const atFooter = useAtFooter();
   // Maps the first index of each new category to its heading, for
   // LineSidebar to render as a divider.
   const headings = sections.reduce<Record<number, string>>((acc, s, i) => {
@@ -92,6 +107,7 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
       </nav>
 
       <LineSidebar
+        className={atFooter ? 'is-away' : ''}
         items={sections.map((s) => s.title)}
         headings={headings}
         accentColor={navOnDark ? '#ff6f68' : 'var(--accent-text)'}

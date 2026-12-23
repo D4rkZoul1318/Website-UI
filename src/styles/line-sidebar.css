@@ -14,6 +14,7 @@
   max-height: 74vh;
   overflow-y: auto;
   scrollbar-width: thin;
+  transition: opacity 200ms ease-out, visibility 200ms;
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
@@ -22,6 +23,8 @@
     transparent 100%
   );
 }
+
+.line-sidebar.is-away { opacity: 0; visibility: hidden; }
 
 .line-sidebar::-webkit-scrollbar {
   width: 3px;

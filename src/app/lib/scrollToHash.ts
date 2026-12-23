@@ -22,9 +22,8 @@ export function scrollToSection(id: string) {
     smoother.scrollTo(el, true, `top top+=${barOffset()}`);
     return;
   }
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.style.scrollMarginTop = `${barOffset()}px`;
-  el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /** For a hash present on page load, which can beat SmoothScroll's deferred

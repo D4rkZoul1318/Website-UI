@@ -104,13 +104,6 @@ export function CheckInDemo() {
     path.style.strokeDasharray = `${length}`;
     path.style.strokeDashoffset = `${length}`;
     if (run === 0) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const { x, y } = path.getPointAtLength(length);
-      bikeRef.current!.setAttribute('transform', `translate(${x} ${y})`);
-      path.style.strokeDashoffset = '0';
-      setAsking(true);
-      return;
-    }
     const ride = { at: 0 };
     const tween = gsap.to(ride, {
       at: length, duration: 3.2, ease: 'power1.inOut',

@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 
 const imgBgTexture = '/images/explorations/octopus-card/bg-texture.webp';
 const imgOctopus = '/images/explorations/octopus-card/octopus.webp';
@@ -61,9 +61,6 @@ const FONT_STYLE = `
     to { --ohc-border-angle: 360deg; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ohc-border-spin { animation: none !important; }
-  }
 `;
 
 // ─────────────────────────────────────────────────────────
@@ -86,12 +83,6 @@ export function HolographicCard() {
     rafId: 0,
   });
 
-  const [reduced] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-
   // RAF loop
   useEffect(() => {
     const st = s.current;
@@ -99,7 +90,6 @@ export function HolographicCard() {
     function tick() {
       st.rafId = requestAnimationFrame(tick);
       if (!cardRef.current || !octopusRef.current || !lightRef.current) return;
-      if (reduced) return;
 
       // ── Tilt ──
       const tX = st.hovering ? -st.mouseY * 13 : 0;
@@ -132,7 +122,7 @@ export function HolographicCard() {
 
     st.rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(st.rafId);
-  }, [reduced]);
+  }, []);
 
   // ── Event handlers ──
   // Pointer events unify mouse, touch and pen into one gesture model.
@@ -284,7 +274,7 @@ export function HolographicCard() {
             maskComposite: 'exclude' as React.CSSProperties['maskComposite'],
             boxSizing: 'border-box',
             zIndex: 20,
-            animation: reduced ? 'none' : 'ohcBorderSpin 6s linear infinite',
+            animation: 'ohcBorderSpin 6s linear infinite',
             ...noPtr,
           } as React.CSSProperties} />
 

@@ -57,8 +57,7 @@ export function MotionRow({ onOpen }: { onOpen: (idea: MotionIdea) => void }) {
 
   const goTo = (value: number) => {
     target.current = value;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.to(at.current, { value, duration: calm ? 0 : 0.6, ease: 'power3.out', overwrite: true, onUpdate: draw, onComplete: draw });
+    gsap.to(at.current, { value, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: draw, onComplete: draw });
   };
   const step = (direction: 1 | -1) => goTo(Math.round(target.current) + direction * inFocus());
   /** Brings card i into focus by the shortest way round. */

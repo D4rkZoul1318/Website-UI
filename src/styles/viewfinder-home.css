@@ -91,14 +91,6 @@
 @keyframes vf-blink { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0.15; } }
 .vf-home .vf-blink { animation: vf-blink 1.8s steps(2, end) infinite; }
 
-@media (prefers-reduced-motion: reduce) {
-  .vf-home *, .vf-home *::before, .vf-home *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-  .vf-home .line-mask > span { transform: none !important; }
-}
 
 /* ---- Nav ------------------------------------------------------------- */
 .vf-home .vf-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }

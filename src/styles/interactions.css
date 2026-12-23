@@ -31,6 +31,3 @@
 }
 .vf-home .vf-hero-project .arrow { display: inline-block; transition: transform 160ms ease-out; }
 
-@media (prefers-reduced-motion: reduce) {
-  .camera-theme :is(a, button, [role='button']):active { scale: none; opacity: 0.8; }
-}

@@ -11,9 +11,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const location = useLocation();
 
   useLayoutEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
+    // Runs for everyone, whatever the device's reduced motion setting says; the
+    // site owner asked for that. The same goes for every other animation here.
     const id = requestAnimationFrame(() => {
       smootherRef.current = ScrollSmoother.create({
         wrapper: '#smooth-wrapper',

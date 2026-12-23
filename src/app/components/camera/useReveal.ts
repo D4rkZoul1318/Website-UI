@@ -8,11 +8,6 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setVisible(true);
-      return;
-    }
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(

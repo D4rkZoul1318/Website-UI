@@ -24,7 +24,6 @@ export default function AsciiVideo({ src, className, label }: AsciiVideoProps) {
     const pre = preRef.current;
     if (!container || !video || !pre) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sampleCanvas = document.createElement('canvas');
     const ctx = sampleCanvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
@@ -97,50 +96,40 @@ export default function AsciiVideo({ src, className, label }: AsciiVideoProps) {
 
     const onLoadedMeta = () => {
       measure();
-      if (prefersReduced) {
-        video.currentTime = Math.min(1, (video.duration || 2) / 3);
-      }
     };
     if (video.readyState >= 1) onLoadedMeta();
     else video.addEventListener('loadedmetadata', onLoadedMeta, { once: true });
-
-    const onSeeked = () => renderFrame();
-    if (prefersReduced) video.addEventListener('seeked', onSeeked);
 
     const resizeObserver = new ResizeObserver(() => {
       if (video.readyState >= 1) measure();
     });
     resizeObserver.observe(container);
 
-    let intersectionObserver: IntersectionObserver | null = null;
-    if (!prefersReduced) {
-      intersectionObserver = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            running = true;
-            video.play().catch(() => {});
-            if (!rafId) rafId = requestAnimationFrame(loop);
-          } else {
-            running = false;
-            video.pause();
-            if (rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = 0;
-            }
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          running = true;
+          video.play().catch(() => {});
+          if (!rafId) rafId = requestAnimationFrame(loop);
+        } else {
+          running = false;
+          video.pause();
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
           }
-        },
-        { threshold: 0.15 }
-      );
-      intersectionObserver.observe(container);
-    }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    intersectionObserver.observe(container);
 
     return () => {
       running = false;
       if (rafId) cancelAnimationFrame(rafId);
       video.removeEventListener('loadedmetadata', onLoadedMeta);
-      video.removeEventListener('seeked', onSeeked);
       resizeObserver.disconnect();
-      intersectionObserver?.disconnect();
+      intersectionObserver.disconnect();
     };
   }, [src]);
 
