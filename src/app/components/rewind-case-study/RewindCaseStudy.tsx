@@ -1,29 +1,16 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { Reveal, staggerDelay } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
 import { Footer } from '../home/Footer';
 import LineSidebar from '../LineSidebar';
+import { handleHashLinkClick, scrollToSection } from '../../lib/scrollToHash';
 
 function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <MediaFallback label={alt} ratio={ratio} />;
   return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
-}
-
-function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
-  e.preventDefault();
-  const target = document.getElementById(id);
-  if (!target) return;
-  const smoother = ScrollSmoother.get();
-  if (smoother) {
-    smoother.scrollTo(target, true, 'top top+=80');
-  } else {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  history.pushState(null, '', `#${id}`);
 }
 
 const NAV_SECTIONS = [
@@ -209,7 +196,7 @@ export default function RewindCaseStudy() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                onClick={(e) => scrollToSection(e, s.id)}
+                onClick={(e) => handleHashLinkClick(e, `#${s.id}`, '')}
                 title={s.title}
                 aria-current={activeSection === s.id ? 'true' : undefined}
                 style={{
@@ -247,12 +234,8 @@ export default function RewindCaseStudy() {
             smoothing={220}
             activeIndex={NAV_SECTIONS.findIndex((s) => s.id === activeSection)}
             onItemClick={(index) => {
-              const target = document.getElementById(NAV_SECTIONS[index].id);
-              if (!target) return;
-              const smoother = ScrollSmoother.get();
-              if (smoother) smoother.scrollTo(target, true, 'top top+=80');
-              else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              history.pushState(null, '', `#${NAV_SECTIONS[index].id}`);
+              scrollToSection(NAV_SECTIONS[index].id);
+          history.pushState(null, '', `#${NAV_SECTIONS[index].id}`);
             }}
           />
         </>,

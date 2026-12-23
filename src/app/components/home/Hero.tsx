@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { handleHashLinkClick } from '../../lib/scrollToHash';
 import { LineMask } from './LineMask';
 import { MediaFallback } from './MediaFallback';
 
@@ -72,11 +73,11 @@ export function Hero() {
             When I&rsquo;m away from my desk, I&rsquo;m usually behind a camera, waiting for wildlife to do something interesting. It teaches the same lesson as design: slow down, pay attention, and don&rsquo;t miss the details.
           </p>
           <div className="vf-hero-foot-ctas">
-            <a href="#work" className="btn btn--solid" data-testid="hero-cta-work">
+            <a href="#work" onClick={(e) => handleHashLinkClick(e, '#work', '')} className="btn btn--solid" data-testid="hero-cta-work">
               <span>Focus / Selected Work</span>
               <span className="arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#contact" className="link" data-testid="hero-cta-contact">Or, get in touch</a>
+            <a href="#contact" onClick={(e) => handleHashLinkClick(e, '#contact', '')} className="link" data-testid="hero-cta-contact">Or, get in touch</a>
           </div>
         </div>
 

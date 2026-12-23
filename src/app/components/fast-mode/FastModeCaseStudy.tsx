@@ -5,6 +5,7 @@ import { Nav } from '../home/Nav';
 import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
 import { ROUTES } from '../../routes';
+import { handleHashLinkClick } from '../../lib/scrollToHash';
 import { fastModeIterations } from '../../data/fastModeIterations';
 import { Chapter } from '../story/Chapter';
 import { TapClip } from '../story/TapClip';
@@ -70,7 +71,7 @@ export default function FastModeCaseStudy() {
               <Reveal as="h1">Fast Mode</Reveal>
               <Reveal as="p" className="fm-tagline">One tap. Three apps. One ride.</Reveal>
               <Reveal as="p" className="lede">Fast Mode asks every linked ride app at once and books the first one to accept.</Reveal>
-              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#race">Play the race <span aria-hidden="true">↓</span></a></Reveal>
+              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#race" onClick={(e) => handleHashLinkClick(e, '#race', '')}>Play the race <span aria-hidden="true">↓</span></a></Reveal>
               <Reveal as="p" className="fm-note">The fares, times and drivers on this page are sample data.</Reveal>
             </div>
             <FlowVideo />

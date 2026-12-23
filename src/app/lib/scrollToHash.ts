@@ -1,47 +1,51 @@
 import type { MouseEvent } from 'react';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 
+/** Space to leave above a section so its heading clears the fixed bars. Case
+ * studies add a second bar on phones, so measure it rather than assume. */
+function barOffset() {
+  const sectionBar = document.querySelector('.mobile-nav-fallback');
+  return Math.max(80, Math.ceil(sectionBar?.getBoundingClientRect().bottom ?? 0));
+}
+
 /**
- * Scrolls to #id through ScrollSmoother (SmoothScroll.tsx drives every
- * route's scroll via a transform, so native scrollIntoView has no effect
- * once it's active — same issue BobRides.tsx's own scrollToSection works
- * around for its in-page nav). A hash landing on a fresh page load can beat
- * SmoothScroll's deferred ScrollSmoother.create(), so this polls briefly
- * before falling back to a plain scrollIntoView (e.g. prefers-reduced-motion
- * visitors, for whom SmoothScroll never creates a smoother at all).
+ * Scrolls to #id. Every in-page link has to come through here: SmoothScroll
+ * moves the page with a transform, so the browser's own hash-jump scrolls the
+ * wrong element, and the page then snaps back on the next press, making that
+ * click miss its target.
  */
+export function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const smoother = ScrollSmoother.get();
+  if (smoother) {
+    smoother.scrollTo(el, true, `top top+=${barOffset()}`);
+    return;
+  }
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.style.scrollMarginTop = `${barOffset()}px`;
+  el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+}
+
+/** For a hash present on page load, which can beat SmoothScroll's deferred
+ * ScrollSmoother.create(): waits briefly for it before scrolling. */
 export function scrollToHashTarget(id: string) {
   let attempts = 0;
   const tryScroll = () => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const smoother = ScrollSmoother.get();
-    if (smoother) {
-      smoother.scrollTo(el, true, 'top top+=80');
-    } else if (attempts++ < 20) {
-      setTimeout(tryScroll, 100);
-    } else {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (ScrollSmoother.get() || attempts++ >= 20) scrollToSection(id);
+    else setTimeout(tryScroll, 100);
   };
   tryScroll();
 }
 
 /**
- * onClick for a "/path#id"-style link (Nav.tsx, home/Footer.tsx) that needs
- * to work correctly under ScrollSmoother. When we're already on the page
- * the link points to, this intercepts the click and drives ScrollSmoother
- * directly — same pattern as BobRides.tsx's own scrollToSection — instead
- * of letting the browser's native same-document hash-jump run, which
- * fights ScrollSmoother's transform-based scroll and lands somewhere
- * wildly wrong. When the route differs, it's a real cross-page navigation:
- * left alone to navigate normally, picked up by App.tsx's useHashScroll
- * once the new page finishes loading.
+ * onClick for "#id" and "/path#id" links. Links to another page are left
+ * alone; App.tsx's useHashScroll handles the hash once that page loads.
  */
 export function handleHashLinkClick(e: MouseEvent<HTMLAnchorElement>, href: string, currentPathname: string) {
   const [pathname, hash] = href.split('#');
-  if (!hash || pathname !== currentPathname) return;
+  if (!hash || (pathname && pathname !== currentPathname)) return;
   e.preventDefault();
   history.pushState(null, '', `#${hash}`);
-  scrollToHashTarget(hash);
+  scrollToSection(hash);
 }

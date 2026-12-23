@@ -185,7 +185,6 @@
 
 /* ---- Hero -------------------------------------------------------------- */
 .vf-home .vf-hero {
-  --ink-60: rgba(26, 26, 26, 0.6);
   position: relative; padding: 112px 0 64px; min-height: 100vh; }
 .vf-home .vf-hero-ghost {
   position: absolute; left: -2vw; top: 38%; pointer-events: none; user-select: none;
@@ -196,8 +195,8 @@
 .vf-home .vf-hero-meta-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: center; }
 .vf-home .vf-hero-meta-left { grid-column: span 12; display: flex; align-items: center; gap: 20px; }
 .vf-home .vf-hero-meta-right { grid-column: span 12; display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.vf-home .vf-hero .vf-eyebrow { font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
-.vf-home .vf-hero .vf-meta-text { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40); }
+.vf-home .vf-hero .vf-eyebrow { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.vf-home .vf-hero .vf-meta-text { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-hero .vf-meta-rule { height: 1px; flex: 1; background: var(--hairline); max-width: 240px; }
 .vf-home .vf-hero-title-wrap { position: relative; z-index: 1; text-align: center; padding: 0 24px; margin-top: 32px; }
 .vf-home .vf-hero-headline {
@@ -230,12 +229,12 @@
   .vf-home .vf-hero-photo:nth-child(3):hover { transform: rotate(1.5deg) translateY(-4px); }
   .vf-home .vf-hero-photo:nth-child(4):hover { transform: rotate(-2deg) translateY(-4px); }
 }
-.vf-home .vf-hero .vf-frame-count { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40); }
+.vf-home .vf-hero .vf-frame-count { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-hero-side-copy { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; max-width: 46ch; }
 .vf-home .vf-hero-foot-ctas { display: flex; align-items: center; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
 .vf-home .vf-hero-scroll {
   position: absolute; bottom: 24px; left: 24px; display: flex; align-items: center; gap: 12px;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-60);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60);
 }
 .vf-home .vf-hero-scroll-rule { display: inline-block; width: 24px; height: 1px; background: var(--ink-60); }
 @media (min-width: 1024px) {
@@ -264,7 +263,6 @@
 
 /* ---- Selected Work ------------------------------------------------------ */
 .vf-home .vf-work {
-  --ink-60: rgba(26, 26, 26, 0.6);
   position: relative; padding: 96px 0 160px; }
 .vf-home .vf-section-head { padding: 0 24px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 56px; align-items: end; }
 .vf-home .vf-section-head-main { grid-column: span 12; }
@@ -272,7 +270,7 @@
 .vf-home .vf-section-title { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; line-height: 0.92; font-size: clamp(2.5rem, 6.5vw, 6.25rem); font-variation-settings: "opsz" 72; }
 .vf-home .vf-section-title .vf-italic { font-style: italic; font-weight: 400; color: var(--ink-60); }
 .vf-home .vf-section-head-side { grid-column: span 12; }
-.vf-home .vf-section-head-side p { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); max-width: 32ch; line-height: 1.6; }
+.vf-home .vf-section-head-side p { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); max-width: 32ch; line-height: 1.6; }
 @media (min-width: 768px) {
   .vf-home .vf-section-head-main { grid-column: span 8; }
   .vf-home .vf-section-head-side { grid-column: span 4; text-align: right; }
@@ -294,25 +292,25 @@
 }
 .vf-home .vf-media-fallback { width: 100%; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; background: var(--paper-warm); }
 .vf-home .vf-project-frame .vf-media-fallback { position: absolute; inset: 0; aspect-ratio: auto; }
-.vf-home .vf-media-fallback-text { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40); }
+.vf-home .vf-media-fallback-text { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-project-num {
   position: absolute; bottom: -16px; right: -12px; pointer-events: none; z-index: 2;
   font-family: var(--font-display); font-weight: 700; line-height: 1; letter-spacing: -0.05em;
   font-size: clamp(6rem, 14vw, 12rem); color: var(--ink-08);
 }
 .vf-home .vf-project-tag-tl, .vf-home .vf-project-tag-tr, .vf-home .vf-project-tag-bl {
-  position: absolute; z-index: 2; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-60);
+  position: absolute; z-index: 2; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-60);
 }
 .vf-home .vf-project-tag-tl { top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; }
 .vf-home .vf-project-tag-tr { top: 12px; right: 12px; }
 .vf-home .vf-project-tag-bl { bottom: 12px; left: 12px; }
 .vf-home .vf-project-dot { display: inline-block; width: 6px; height: 6px; background: var(--terracotta); }
 .vf-home .vf-project-copy { grid-column: span 12; display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
-.vf-home .vf-project-status { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta-ink); }
+.vf-home .vf-project-status { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta-ink); }
 .vf-home .vf-project-status-dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); }
 .vf-home .vf-project-num-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--hairline); padding-bottom: 16px; }
 .vf-home .vf-project-num-row .n { font-family: var(--font-display); font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-size: clamp(3rem, 5.5vw, 5rem); }
-.vf-home .vf-project-num-row .year { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-60); }
+.vf-home .vf-project-num-row .year { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 .vf-home .vf-project-title { font-family: var(--font-display); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-variation-settings: "opsz" 32; }
 .vf-home .vf-project-open { align-self: flex-start; }
 .vf-home .vf-project-oneliner { font-family: var(--font-display); font-size: 1rem; color: var(--ink-90); line-height: 1.55; max-width: 42ch; }
@@ -325,8 +323,8 @@
   .vf-home .vf-project-row:nth-child(even) .vf-project-media { grid-column: 6 / span 7; }
   .vf-home .vf-project-row:nth-child(even) .vf-project-copy { grid-column: 1 / span 4; grid-row: 1; margin-top: 8px; }
 }
-.vf-home .vf-work .vf-eyebrow { font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
-.vf-home .vf-work .vf-meta-text { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40); }
+.vf-home .vf-work .vf-eyebrow { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.vf-home .vf-work .vf-meta-text { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-60); }
 
 /* ---- Manifesto ----------------------------------------------------------- */
 .vf-home .vf-manifesto { position: relative; padding: 96px 0 160px; background: var(--paper-band); }

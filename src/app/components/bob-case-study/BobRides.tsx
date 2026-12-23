@@ -1,37 +1,18 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { Reveal, staggerDelay } from '../camera/Reveal';
 import { CountUp } from '../camera/CountUp';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
 import { Footer } from '../home/Footer';
 import LineSidebar from '../LineSidebar';
+import { handleHashLinkClick, scrollToSection } from '../../lib/scrollToHash';
 import { ROUTES } from '../../routes';
 
 export function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <MediaFallback label={alt} ratio={ratio} />;
   return <img src={src} alt={alt} loading="lazy" decoding="async" style={ratio ? { aspectRatio: ratio } : undefined} onError={() => setFailed(true)} />;
-}
-
-// Anchor links don't work under ScrollSmoother: it fixes #smooth-wrapper in
-// place and drives scroll entirely through a transform on #smooth-content,
-// so the browser's native hash-jump (which tries to move window.scrollY)
-// has nothing to act on. Route section links through the smoother's own
-// scrollTo instead, with a top offset so content doesn't land under the
-// fixed Nav bar.
-function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
-  e.preventDefault();
-  const target = document.getElementById(id);
-  if (!target) return;
-  const smoother = ScrollSmoother.get();
-  if (smoother) {
-    smoother.scrollTo(target, true, 'top top+=80');
-  } else {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  history.pushState(null, '', `#${id}`);
 }
 
 export type NavSection = { id: string; title: string; category: string };
@@ -97,7 +78,7 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
           <a
             key={s.id}
             href={`#${s.id}`}
-            onClick={(e) => scrollToSection(e, s.id)}
+            onClick={(e) => handleHashLinkClick(e, `#${s.id}`, '')}
             aria-current={activeSection === s.id ? 'true' : undefined}
             style={{
               flex: '0 0 auto', display: 'inline-flex', alignItems: 'center',
@@ -134,11 +115,7 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
         smoothing={220}
         activeIndex={sections.findIndex((s) => s.id === activeSection)}
         onItemClick={(index) => {
-          const target = document.getElementById(sections[index].id);
-          if (!target) return;
-          const smoother = ScrollSmoother.get();
-          if (smoother) smoother.scrollTo(target, true, 'top top+=80');
-          else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          scrollToSection(sections[index].id);
           history.pushState(null, '', `#${sections[index].id}`);
         }}
       />
