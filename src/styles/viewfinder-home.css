@@ -45,7 +45,6 @@
   pointer-events: none;
   z-index: 60;
   opacity: 0.055;
-  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
@@ -335,9 +334,9 @@
 }
 .vf-home .vf-carousel-view { overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .vf-home .vf-carousel-view:active { cursor: grabbing; }
-.vf-home .vf-studies { list-style: none; margin: 0; padding: 0; display: flex; will-change: transform; }
-/* Three cards must be wider than the row, or the loop would show a gap. */
-.vf-home .vf-studies li { flex: 0 0 82%; padding-right: 24px; }
+.vf-home .vf-studies { list-style: none; margin: 0; padding: 0; display: flex; }
+/* Five of the six cards must cover the row, or a card would be seen jumping back. */
+.vf-home .vf-studies li { flex: 0 0 82%; padding-right: 24px; will-change: transform; }
 @media (min-width: 768px) { .vf-home .vf-studies li { flex-basis: 40%; } }
 .vf-home .vf-study { display: grid; gap: 8px; align-content: start; -webkit-touch-callout: none; }
 .vf-home .vf-study:focus-visible { outline-offset: -2px; }

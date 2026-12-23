@@ -26,15 +26,15 @@ type BobStudy = Clip & { name: string; title: string; tag: string; url: string }
 const BOB_STUDIES: BobStudy[] = [
   {
     name: 'The app', title: 'Every fare on one screen', tag: 'Shipped', url: ROUTES.bobRides,
-    video: '/videos/bob-rides-preview.mp4', poster: '/images/bob-images/walkthrough-poster.webp',
+    video: '/videos/thumbs/bob.mp4', poster: '/images/bob-images/walkthrough-poster.webp',
   },
   {
     name: 'Fast Mode', title: 'Turning the wait into a race', tag: 'For bob 2.0', url: ROUTES.fastMode,
-    video: '/videos/fast-mode/flow.mp4', poster: '/images/fast-mode/flow.webp',
+    video: '/videos/thumbs/fast-mode.mp4', poster: '/images/fast-mode/flow.webp',
   },
   {
     name: 'Safety', title: 'Calling for help without calling by accident', tag: 'For bob 2.0', url: ROUTES.safety,
-    video: '/videos/safety/sos.mp4', poster: '/images/safety/sos.webp',
+    video: '/videos/thumbs/safety.mp4', poster: '/images/safety/sos.webp',
   },
 ];
 
