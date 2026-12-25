@@ -384,7 +384,7 @@
 .camera-theme .live-unit__cover > span { position: relative; }
 .camera-theme .live-unit__cover > :is(.live-unit__label, .live-unit__sub) { color: var(--paper); }
 .camera-theme .power-ring {
-  width: 72px; height: 72px; border-radius: 4px; border: 1.5px solid var(--paper); font-size: 26px;
+  width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid var(--paper); font-size: 26px;
   display: flex; align-items: center; justify-content: center; color: var(--paper);
   transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out, transform 160ms var(--ease-out);
 }

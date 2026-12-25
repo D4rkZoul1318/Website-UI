@@ -6,12 +6,12 @@
 .camera-theme :is(a, button).btn {
   --face: transparent; --text: var(--ink); --edge: var(--text); --hot: var(--ink); --hot-text: var(--paper);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-width: 48px; min-height: 48px; padding: 10px 20px; border: 1.5px solid var(--edge); border-radius: 4px;
+  min-width: 48px; min-height: 48px; padding: 10px 24px; border: 1.5px solid var(--edge); border-radius: 999px;
   background: var(--face); color: var(--text); cursor: pointer;
   font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0;
   text-align: center; text-decoration: none; text-transform: none; touch-action: manipulation;
 }
-.camera-theme :is(a, button).btn--small { flex: none; min-width: 44px; min-height: 44px; padding: 8px 14px; font-size: 0.9375rem; white-space: nowrap; }
+.camera-theme :is(a, button).btn--small { flex: none; min-width: 44px; min-height: 44px; padding: 8px 18px; font-size: 0.9375rem; white-space: nowrap; }
 .camera-theme :is(a, button).btn--solid { --face: var(--ink); --text: var(--paper); --edge: var(--ink); --hot: var(--accent-text); }
 .camera-theme :is(a, button).btn--accent { --face: var(--accent); --text: #fff; --edge: var(--accent); --hot: var(--accent-text); --hot-text: #fff; }
 .camera-theme :is(a, button).btn--quiet { --edge: transparent; }
@@ -26,9 +26,9 @@
 .camera-theme :is(a, button).btn:active:not(:disabled) { border-color: var(--hot-edge, var(--hot)); background: var(--hot); color: var(--hot-text); }
 
 /* An icon carries its own white space, so its side of the button is 4px tighter. */
-.camera-theme :is(a, button).btn:has(> .icon:first-child) { padding-left: 16px; }
-.camera-theme :is(a, button).btn:has(> .icon:last-child) { padding-right: 16px; }
-.camera-theme :is(a, button).btn--small:has(> .icon:first-child) { padding-left: 11px; }
+.camera-theme :is(a, button).btn:has(> .icon:first-child) { padding-left: 20px; }
+.camera-theme :is(a, button).btn:has(> .icon:last-child) { padding-right: 20px; }
+.camera-theme :is(a, button).btn--small:has(> .icon:first-child) { padding-left: 15px; }
 .camera-theme :is(a, button).btn--icon:has(> .icon) { flex: none; width: 48px; height: 48px; padding: 0; }
 .camera-theme :is(a, button).btn--icon.btn--small { width: 44px; height: 44px; }
 

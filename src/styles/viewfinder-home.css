@@ -138,10 +138,10 @@
 }
 :where(.vf-home, .camera-theme) .vf-pillnav-mobile {
   position: absolute; top: calc(100% + 8px); right: 0; flex-direction: column; gap: 4px;
-  padding: 12px; border-radius: 8px; min-width: 180px; overflow: hidden; z-index: 60;
+  padding: 12px; border-radius: 20px; min-width: 180px; overflow: hidden; z-index: 60;
   box-shadow: 0 8px 24px rgba(26, 26, 26, 0.18);
 }
-:where(.vf-home, .camera-theme) .vf-pillnav-mobile-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 12px; border-radius: 4px; transition: background 150ms; background: none; border: none; cursor: pointer; }
+:where(.vf-home, .camera-theme) .vf-pillnav-mobile-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 12px; border-radius: 999px; transition: background 150ms; background: none; border: none; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { :where(.vf-home, .camera-theme) .vf-pillnav-mobile-link:hover, :where(.vf-home, .camera-theme) .vf-pillnav-mobile-link.is-active { background: rgba(244, 243, 240, 0.14); } }
 
 /* ---- PillNav "tabs" variant: same roll links, grouped in one large pill -- */
