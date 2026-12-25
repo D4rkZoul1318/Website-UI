@@ -50,7 +50,8 @@
   border-bottom: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   color: inherit;
   font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
-  font-size: 0.95rem;
+  font-size: 1rem; /* under 16px, iPhones zoom in on tap */
+  min-height: 44px;
   padding: 8px 2px;
   resize: none;
   transition: border-color 150ms;

@@ -86,7 +86,7 @@ export function CaseStudyNav({ sections, darkSectionIds }: { sections: readonly 
       <nav
         ref={barRef}
         aria-label="Case study sections"
-        className="mobile-nav-fallback"
+        className={`mobile-nav-fallback${atFooter ? ' is-away' : ''}`}
         style={{
           position: 'fixed', top: 63, left: 0, right: 0, zIndex: 8,
           gap: 'var(--space-4)', overflowX: 'auto',

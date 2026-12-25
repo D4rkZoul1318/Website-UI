@@ -57,7 +57,7 @@ export function Footer({ showEmailCta = true, showBehance = true }: FooterProps)
         )}
       </div>
 
-      <div style={{ padding: '40px 24px 0' }}>
+      <div className="vf-footer-form">
         <ContactForm />
       </div>
 

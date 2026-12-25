@@ -45,3 +45,25 @@
 .camera-theme .vf-nav .vf-pillnav-link::after { bottom: 8px; height: 2px; }
 .camera-theme .vf-nav .vf-pillnav-toggle { width: 44px; height: 44px; }
 .camera-theme .vf-nav .vf-pillnav-mobile-link { min-height: 44px; font-size: 13px; }
+
+/* ---- Phones and small tablets ------------------------------------------- */
+.camera-theme .vf-footer-form { padding: 40px 24px 0; }
+.camera-theme .mobile-nav-fallback { transition: opacity 200ms ease-out, visibility 200ms; }
+.camera-theme .mobile-nav-fallback.is-away { opacity: 0; visibility: hidden; }
+.camera-theme .live-unit__bar .link { flex: none; white-space: nowrap; }
+
+/* The menu button sits at the right edge, after pause and contact. */
+@media (max-width: 767px) {
+  .camera-theme .vf-nav-right { margin-left: auto; }
+  .camera-theme .vf-nav .vf-pillnav { order: 1; margin-left: 12px; }
+  .camera-theme .vf-nav .btn--small { min-height: 44px; }
+}
+/* The section already has side space; a second helping squeezes the text. */
+@media (max-width: 560px) {
+  .camera-theme .section > :is(.wrap, .wrap-wide):not(.band-inner) { padding-inline: 0; }
+  .camera-theme .vf-footer-form { padding-inline: 0; }
+}
+/* A phone on its side is too short for two fixed bars. */
+@media (max-height: 480px) and (max-width: 860px) {
+  .camera-theme .mobile-nav-fallback { display: none; }
+}
