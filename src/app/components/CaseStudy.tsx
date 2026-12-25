@@ -43,7 +43,7 @@ const facts = [
 const researchCards = [
   { eyebrow: 'Personal Observation', title: 'Marks were filed under exams and fees', body: 'As a direct user of UUCMS, navigation patterns and failure states were documented through repeated use. Initial attempts to locate the marks card required navigating through multiple misleading subsections. Results were filed under exam and fee categories with no logical grouping.' },
   { eyebrow: 'User Interviews', title: 'Classmates had to help each other', body: 'Conversations with classmates revealed a consistent pattern. Students less familiar with technology could not navigate independently. Digitally fluent students resorted to phone calls with peers to navigate together. When a digital tool requires human assistance for a primary task, the tool has failed.' },
-  { eyebrow: 'Heuristic Evaluation', title: 'No feedback, no way back, no breadcrumbs', body: "The portal was evaluated against Nielsen's 10 Usability Heuristics. Critical violations found: no system feedback, admin-centric labelling, zero back navigation, hover flyouts requiring pixel-precise interaction, and no wayfinding or breadcrumbs." },
+  { eyebrow: 'Heuristic Evaluation', title: 'No feedback, no back button, and breadcrumbs that didn’t help', body: "The portal was evaluated against Nielsen's 10 Usability Heuristics. Critical violations found: no system feedback, admin-centric labelling, zero back navigation, hover flyouts requiring pixel-precise interaction, and breadcrumbs that did little to show you where you were." },
 ];
 
 const keyFindings = [
@@ -63,7 +63,7 @@ const competitiveRows = [
 const decisions = [
   { num: '01', title: 'Menus named after what students want to do', body: 'The original portal organised information around administrative categories: Academics, Exam, Reports. Students think in goals: I want to see my marks, I want to pay my fee. Every navigation label was rewritten to reflect student intent, not backend structure.' },
   { num: '02', title: 'The answers students need most come first', body: 'The dashboard surfaces the most critical information immediately: current SGPA, payment status, upcoming events. Detail is accessible on demand. Students get answers in seconds without being overwhelmed by the full system complexity.' },
-  { num: '03', title: 'You always know where you are', body: 'The original portal had zero back navigation. Every page in the redesign has breadcrumbs, an active sidebar state, and a consistent shell. Users always know where they are and how to get back.' },
+  { num: '03', title: 'You always know where you are', body: 'The old portal had no back button, and its breadcrumbs didn’t help much. In the redesign, the sidebar shows which section you’re in, and inner pages have breadcrumbs that take you back.' },
 ];
 
 const outcomeSlides = [
@@ -327,7 +327,7 @@ export default function CaseStudy() {
             <Reveal variant="scale" className="facts-row">
               <div><span className="meta-label">To access results from dashboard</span><span className="meta-value">2 clicks</span></div>
               <div><span className="meta-label">Projected time reduction</span><span className="meta-value">15 min → ~60 sec (projected)</span></div>
-              <div><span className="meta-label">Student feedback</span><span className="meta-value">Positive validation</span></div>
+              <div><span className="meta-label">Student feedback</span><span className="meta-value">Walked through by five students</span></div>
             </Reveal>
           </div>
         </section>
@@ -344,7 +344,7 @@ export default function CaseStudy() {
               <div><span className="meta-label">Participants</span><span className="meta-value">5 Students</span></div>
               <div><span className="meta-label">Evaluation Method</span><span className="meta-value">Guided Walkthrough</span></div>
               <div><span className="meta-label">Focus</span><span className="meta-value">Navigation &amp; IA</span></div>
-              <div><span className="meta-label">Outcome</span><span className="meta-value">Positive Direction</span></div>
+              <div><span className="meta-label">Outcome</span><span className="meta-value">Easier to follow than the current portal</span></div>
             </Reveal>
           </div>
         </section>
