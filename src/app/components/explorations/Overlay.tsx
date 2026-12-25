@@ -109,7 +109,7 @@ export function ImageViewer({ piece, onClose }: { piece: Piece; onClose: () => v
   return (
     <Overlay label={piece.title} className={`explore-lightbox${piece.long ? ` explore-lightbox--${piece.long}` : ''}`} onClose={onClose}>
       {/* Long artwork scrolls, so the frame takes focus for the arrow keys. */}
-      <div className="explore-lightbox__frame" tabIndex={piece.long ? 0 : undefined} onClick={(e) => { if (piece.long) e.stopPropagation(); }}>
+      <div className="explore-lightbox__frame" tabIndex={piece.long ? 0 : undefined} role={piece.long ? 'region' : undefined} aria-label={piece.long ? `${piece.title}, scrollable` : undefined} onClick={(e) => { if (piece.long) e.stopPropagation(); }}>
         <img src={piece.full ?? piece.img} alt={piece.title} onClick={(e) => e.stopPropagation()} />
       </div>
       <button type="button" onClick={onClose} aria-label={`Close ${piece.title}`}>✕</button>

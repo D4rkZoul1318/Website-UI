@@ -14,7 +14,7 @@
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.55;
+  opacity: 0.75;
   margin-bottom: 16px;
 }
 
@@ -47,7 +47,7 @@
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   color: inherit;
   font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
   font-size: 0.95rem;
@@ -59,7 +59,7 @@
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
   color: currentColor;
-  opacity: 0.45;
+  opacity: 0.7;
 }
 
 .contact-form input:focus,
@@ -96,5 +96,14 @@
 }
 
 .contact-status--err {
-  color: #d91e18;
+  color: #ff8a84;
 }
+.contact-status a { color: inherit; }
+
+.contact-form label { display: block; width: 100%; font-size: 0.875rem; font-weight: 600; }
+.contact-form label :is(input, textarea) { font-weight: 400; }
+/* The footer styles every span, so the results need the extra weight. */
+.vf-footer .contact-box .contact-status { font-size: 0.9375rem; font-weight: 600; }
+.vf-footer .contact-box .contact-status--ok { color: #7fd29a; }
+.vf-footer .contact-box .contact-status--err { color: #ff8a84; }
+.vf-footer .contact-box .contact-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -9,7 +9,7 @@ export function NotFound() {
     <div className="camera-theme vf-home">
       <div className="grain" aria-hidden="true" />
       <Nav />
-      <main className="vf-notfound">
+      <main id="main" className="vf-notfound">
         <div className="vf-notfound-frame viewfinder-frame">
           <span className="tick-tr" aria-hidden="true"></span>
           <span className="tick-bl" aria-hidden="true"></span>

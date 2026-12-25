@@ -10,7 +10,7 @@ const CHAPTERS = [
   {
     n: '02', tag: 'METHOD',
     title: 'Exposure is never automatic.',
-    body: 'Typography, motion, color, and timing all behave like exposure controls: how loud, how quiet, how legible under pressure. I set every one of them by hand, because a system running on defaults eventually feels like nobody was behind the camera.',
+    body: 'Typography, motion, colour, and timing all behave like exposure controls: how loud, how quiet, how legible under pressure. I set every one of them by hand, because a system running on defaults eventually feels like nobody was behind the camera.',
     active: true,
   },
   {

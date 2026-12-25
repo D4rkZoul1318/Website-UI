@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useFocusMove } from '../../lib/useFocusMove';
 import { gsap } from 'gsap';
 import { Check, Plus, Share, X } from 'lucide-react';
 import { behind, RideCard, RideMap } from './screens';
@@ -20,10 +21,12 @@ export function ShareDemo() {
   const close = () => setView(view === 'pick' ? 'sheet' : 'ride');
   const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
   const open = view === 'sheet' || view === 'pick';
+  const rootRef = useRef<HTMLElement>(null);
+  useFocusMove(rootRef, view, open ? '.sf-sheet' : '.sf-button');
   const names = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(saved);
 
   return (
-    <section className="sf sf--ride" aria-label="Share your trip demo">
+    <section ref={rootRef} className="sf sf--ride" aria-label="Share your trip demo">
       <RideMap />
       <div {...behind(open)}>
         <RideCard>
@@ -36,7 +39,7 @@ export function ShareDemo() {
 
       {open && (
         <div className="sf-scrim" onKeyDown={escape}>
-          <div className="sf-sheet" key={view} role="dialog" aria-label={view === 'pick' ? 'Trusted contacts' : 'Share your live trip'}>
+          <div className="sf-sheet" key={view} tabIndex={-1} role="dialog" aria-label={view === 'pick' ? 'Trusted contacts' : 'Share your live trip'}>
             <button type="button" className="sf-close" onClick={close} aria-label={view === 'pick' ? 'Back to sharing' : 'Close'}><X /></button>
             {view === 'sheet' ? (
               <>
@@ -117,11 +120,14 @@ export function CheckInDemo() {
     return () => { tween.kill(); };
   }, [run]);
 
+  useFocusMove(rootRef, `${answer} ${run}`, answer ? '.sf-button' : '.sf-map-start');
+
   const reply = (next: keyof typeof ANSWERS) => { setAsking(false); setAnswer(next); };
   const replay = () => { setAnswer(null); setAsking(false); setRun((n) => n + 1); };
 
   return (
     <section ref={rootRef} className="sf sf--ride" aria-label="Off-route check demo">
+      <span className="sf-map-start sr-only" tabIndex={-1}>The ride is on its way</span>
       <RideMap detour bikeRef={bikeRef} pathRef={pathRef} />
       <RideCard>
         {answer && <button type="button" className="sf-button sf-button--line" onClick={replay}>Play it again</button>}
@@ -130,7 +136,7 @@ export function CheckInDemo() {
       {asking && (
         <div className="sf-scrim sf-scrim--light">
           <div className="sf-sheet">
-            <div className="sf-dialog-title">Are you OK?</div>
+            <div className="sf-dialog-title" role="status">Are you OK?</div>
             <div className="sf-sub">Your ride has gone off the usual route. Ramesh may be avoiding traffic, but if anything feels wrong, get help now.</div>
             <button type="button" className="sf-button sf-button--red" onClick={() => reply('help')}>Get emergency help</button>
             <button type="button" className="sf-button sf-button--line" onClick={() => reply('report')}>Report wrong route</button>

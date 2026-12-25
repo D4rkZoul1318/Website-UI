@@ -96,7 +96,8 @@ function CompareSlider() {
             className="compare-slider"
             role="slider"
             tabIndex={0}
-            aria-label="Before and after comparison. Use left and right arrow keys to adjust."
+            aria-label="Before and after comparison"
+            aria-valuetext={`${Math.round(pct)}% before, ${100 - Math.round(pct)}% after`}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pct)}
@@ -109,8 +110,8 @@ function CompareSlider() {
             onPointerUp={() => { draggingRef.current = false; }}
             onPointerCancel={() => { draggingRef.current = false; }}
             onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') { setPct((p) => Math.max(0, p - 5)); e.preventDefault(); }
-              else if (e.key === 'ArrowRight') { setPct((p) => Math.min(100, p + 5)); e.preventDefault(); }
+              if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setPct((p) => Math.max(0, p - 5)); e.preventDefault(); }
+              else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setPct((p) => Math.min(100, p + 5)); e.preventDefault(); }
               else if (e.key === 'Home') { setPct(0); e.preventDefault(); }
               else if (e.key === 'End') { setPct(100); e.preventDefault(); }
             }}
@@ -186,7 +187,7 @@ export default function CaseStudy() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav fm-page">
+      <main id="main" className="has-mobile-nav fm-page">
         {/* HERO */}
         <section id="hero" className="section bg-paper">
           <div className="wrap">

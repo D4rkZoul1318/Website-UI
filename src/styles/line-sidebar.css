@@ -12,6 +12,7 @@
   align-items: flex-end;
   gap: var(--ls-item-gap, 16px);
   max-height: 74vh;
+  padding-block: 12px; /* clears the fade at both ends */
   overflow-y: auto;
   scrollbar-width: thin;
   transition: opacity 200ms ease-out, visibility 200ms;

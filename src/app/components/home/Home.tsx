@@ -13,7 +13,7 @@ export default function Home() {
     <div className="camera-theme vf-home" data-testid="home">
       <div className="grain" aria-hidden="true" />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Marquee />
         <SelectedWork />

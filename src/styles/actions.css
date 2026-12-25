@@ -12,7 +12,7 @@
 .camera-theme :is(a, button).btn--icon { width: 48px; padding: 0; font-size: 1.125rem; }
 .camera-theme :is(a, button).btn--solid { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .camera-theme :is(a, button).btn--accent { border-color: var(--accent); background: var(--accent); color: #fff; }
-.camera-theme .btn:disabled { opacity: 0.6; cursor: default; }
+.camera-theme .btn:is(:disabled, [aria-disabled='true']) { opacity: 0.6; cursor: default; }
 
 .camera-theme a.link {
   display: inline-block; padding-block: 10px; color: var(--ink);

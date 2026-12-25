@@ -8,6 +8,18 @@ function barOffset() {
   return Math.max(80, Math.ceil(sectionBar?.getBoundingClientRect().bottom ?? 0));
 }
 
+/** True while focus moves to a section that is still scrolling into view, so
+ * SmoothScroll doesn't jump there at once. */
+export const focusTravel = { active: false };
+
+/** The next Tab press then continues from the section, not from the link. */
+function moveFocus(el: HTMLElement) {
+  if (el.tabIndex < 0) el.tabIndex = -1;
+  focusTravel.active = true;
+  el.focus({ preventScroll: true });
+  focusTravel.active = false;
+}
+
 /**
  * Scrolls to #id. Every in-page link has to come through here: SmoothScroll
  * moves the page with a transform, so the browser's own hash-jump scrolls the
@@ -20,10 +32,12 @@ export function scrollToSection(id: string) {
   const smoother = ScrollSmoother.get();
   if (smoother) {
     smoother.scrollTo(el, true, `top top+=${barOffset()}`);
+    moveFocus(el);
     return;
   }
   el.style.scrollMarginTop = `${barOffset()}px`;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  moveFocus(el);
 }
 
 /** For a hash present on page load, which can beat SmoothScroll's deferred

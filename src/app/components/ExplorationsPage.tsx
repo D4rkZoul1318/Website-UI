@@ -85,7 +85,7 @@ export function ExplorationsPage() {
     <div className="camera-theme xp">
       <Nav />
 
-      <main {...swipeGuard}>
+      <main id="main" {...swipeGuard}>
         <header className="xp-hero">
           <div className="xp-wrap">
             <h1>Explorations</h1>

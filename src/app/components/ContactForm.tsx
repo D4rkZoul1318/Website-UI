@@ -53,32 +53,36 @@ export function ContactForm() {
           aria-hidden="true"
         />
         <div className="contact-form-row">
-          <input type="text" name="name" aria-label="Name" autoComplete="name" placeholder="Name" pattern=".*\S.*" title="Enter your name" required disabled={status === 'sending'} />
-          <input type="email" name="email" aria-label="Email" autoComplete="email" placeholder="Email" required disabled={status === 'sending'} />
+          <label>Name <input type="text" name="name" autoComplete="name" pattern=".*\S.*" title="Enter your name" required readOnly={status === 'sending'} /></label>
+          <label>Email <input type="email" name="email" autoComplete="email" required readOnly={status === 'sending'} /></label>
         </div>
+        <label>Message
         <textarea
           name="message"
-          aria-label="Message"
           placeholder="What are you building?"
           onInput={(e) => e.currentTarget.setCustomValidity(e.currentTarget.value && !e.currentTarget.value.trim() ? 'Write a short message first.' : '')}
           required
           rows={4}
-          disabled={status === 'sending'}
+          readOnly={status === 'sending'}
         />
+        </label>
         <div className="contact-form-footer">
-          <button type="submit" className="btn btn--accent" disabled={status === 'sending'} data-testid="contact-submit">
+          <button type="submit" className="btn btn--accent" aria-disabled={status === 'sending'} data-testid="contact-submit">
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
-          {status === 'success' && (
-            <span role="status" className="contact-status contact-status--ok" data-testid="contact-status-ok">
-              Sent. I&rsquo;ll get back to you soon.
-            </span>
-          )}
-          {status === 'error' && (
-            <span role="alert" className="contact-status contact-status--err" data-testid="contact-status-error">
-              Your message didn’t send. Email <a href="mailto:sohum1311@gmail.com">sohum1311@gmail.com</a> instead.
-            </span>
-          )}
+          {/* Always in the page, so screen readers announce what appears in it. */}
+          <div role="status">
+            {status === 'success' && (
+              <span className="contact-status contact-status--ok" data-testid="contact-status-ok">
+                Sent. I&rsquo;ll get back to you soon.
+              </span>
+            )}
+            {status === 'error' && (
+              <span className="contact-status contact-status--err" data-testid="contact-status-error">
+                Your message didn’t send. Email <a href="mailto:sohum1311@gmail.com">sohum1311@gmail.com</a> instead.
+              </span>
+            )}
+          </div>
         </div>
       </form>
     </div>

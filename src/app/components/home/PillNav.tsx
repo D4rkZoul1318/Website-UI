@@ -109,7 +109,7 @@ export function PillNav({
   }, [mobileOpen, ease]);
 
   return (
-    <div className={`vf-pillnav vf-pillnav--${theme} ${className}`.trim()} style={{ ['--pillnav-base' as string]: baseColor }}>
+    <nav aria-label="Main" className={`vf-pillnav vf-pillnav--${theme} ${className}`.trim()} style={{ ['--pillnav-base' as string]: baseColor }}>
       <ul className={`vf-pillnav-list${alwaysShowList ? ' is-always-visible' : ''}`}>
         {items.map((item, i) => {
           const itemKey = item.href ?? item.label;
@@ -203,6 +203,6 @@ export function PillNav({
           </div>
         </>
       )}
-    </div>
+    </nav>
   );
 }

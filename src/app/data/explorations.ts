@@ -29,6 +29,6 @@ export const PHOTOS: Piece[] = [
   { title: 'Crested Hawk-Eagle', note: 'Patience is just focus with nowhere to be.', img: `${THUMBS}/eagle.webp`, full: '/images/about/eagle.webp' },
   { title: 'Leopard', note: 'Spent 20 minutes staring before I saw it.', img: `${THUMBS}/leopard.webp`, full: '/images/about/leopard.webp' },
   { title: 'Indian Peacock', note: 'The blue that made me reconsider every UI I had ever built.', img: `${THUMBS}/peacock.webp`, full: '/images/about/peacock.webp' },
-  { title: 'Green Bee-eater', note: 'Nature’s color palette beats any Figma swatch.', img: `${THUMBS}/bee-eater.webp`, full: '/images/about/bee-eater.webp' },
+  { title: 'Green Bee-eater', note: 'Nature’s colour palette beats any Figma swatch.', img: `${THUMBS}/bee-eater.webp`, full: '/images/about/bee-eater.webp' },
   { title: 'Macaques on the Riverbank', img: '/images/about-photos/macaques.webp' },
 ];

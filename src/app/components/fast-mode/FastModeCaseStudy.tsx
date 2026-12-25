@@ -65,7 +65,7 @@ export default function FastModeCaseStudy() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav fm-page">
+      <main id="main" className="has-mobile-nav fm-page">
         <section id="result" className="section section--tight bg-paper">
           <div className="wrap-wide fm-hero">
             <div className="fm-hero-text">

@@ -41,3 +41,11 @@
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 1001; padding: 12px 20px; background: #1a1a1a; color: #f4f3f0; font: 600 1rem 'Bricolage Grotesque', system-ui, sans-serif; text-decoration: none; transform: translateY(-200%); }
 .skip-link:focus { transform: none; outline: 2px solid #ff6f68; outline-offset: 2px; }
 main:focus { outline: none; }
+[tabindex='-1']:focus { outline: none; }
+
+/* Phones: the mark alone, so the menu, pause and contact buttons all fit. */
+@media (max-width: 560px) {
+  .vf-home .vf-logo { min-width: 44px; }
+  .vf-home .vf-logo > span { display: none; }
+  .vf-home .vf-nav-right { gap: 4px; }
+}

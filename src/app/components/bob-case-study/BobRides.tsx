@@ -176,7 +176,7 @@ export default function BobRides() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav fm-page">
+      <main id="main" className="has-mobile-nav fm-page">
         <section id="result" className="section bg-paper bob-result">
           <div className="wrap-wide">
             <Reveal as="h1">Bob Rides</Reveal>

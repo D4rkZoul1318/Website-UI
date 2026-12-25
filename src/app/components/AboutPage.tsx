@@ -56,7 +56,7 @@ export function AboutPage() {
     <div className="camera-theme">
       <Nav />
 
-      <main>
+      <main id="main">
         {/* HERO */}
         <section className="section bg-paper index-bleed num-left">
           <span className="index-num" data-speed="0.65" data-n="00" aria-hidden="true" />

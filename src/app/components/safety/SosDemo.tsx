@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import { useFocusMove } from '../../lib/useFocusMove';
 import { ArrowRight } from 'lucide-react';
 import { ActiveScreen, behind, DialerScreen, HelpScreen, SlideTrack, callSteps, silentSteps, type HelpKind } from './screens';
 import './safety.css';
@@ -75,12 +76,14 @@ export function SosDemo() {
   const [kind, setKind] = useState<HelpKind>('call');
   const [screen, setScreen] = useState<Screen>('help');
   const [ending, setEnding] = useState(false);
+  const rootRef = useRef<HTMLElement>(null);
+  useFocusMove(rootRef, `${screen} ${ending}`, ending ? '.sf-dialog .sf-button' : '.sf-title, .sf-screen .sf-label');
 
   const done = useCallback(() => setScreen(kind === 'call' ? 'dialer' : 'active'), [kind]);
   const end = () => { setEnding(false); setScreen('help'); };
 
   return (
-    <section className="sf" aria-label="Emergency help demo">
+    <section ref={rootRef} className="sf" aria-label="Emergency help demo">
       <div className="sf-screen" key={screen} {...behind(ending)} data-tone={screen === 'dialer' ? 'plain' : screen}>
         {screen === 'help' && (
           <HelpScreen kind={kind} onKind={setKind}>
@@ -99,7 +102,7 @@ export function SosDemo() {
           <div className="sf-dialog" role="alertdialog" aria-label="End emergency mode?">
             <div className="sf-dialog-title">{kind === 'call' ? 'End emergency mode?' : 'End silent alert?'}</div>
             <div className="sf-sub">We’ll text Amma and Rahul that you’re safe and stop sharing your live trip.</div>
-            <button type="button" className="sf-button" onClick={end} autoFocus>Yes, I’m safe</button>
+            <button type="button" className="sf-button" onClick={end}>Yes, I’m safe</button>
             <button type="button" className="sf-button sf-button--line" onClick={() => setEnding(false)}>Keep it on</button>
           </div>
         </div>

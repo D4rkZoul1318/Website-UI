@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import { focusTravel } from '../lib/scrollToHash';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -19,6 +20,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         content: '#smooth-content',
         smooth: 1.65, // a wheel flick settles in about a second
         effects: true,
+        onFocusIn: () => !focusTravel.active,
         smoothTouch: 0, // phones and tablets keep their own native scroll
       });
     });
@@ -38,7 +40,22 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       : null;
     if (content) resizeObserver!.observe(content);
 
+    // The smoother sometimes leaves a newly focused element off screen, so check again.
+    let recheck = 0;
+    const onFocus = (e: FocusEvent) => {
+      clearTimeout(recheck);
+      const el = e.target as HTMLElement;
+      if (focusTravel.active || !content?.contains(el)) return;
+      recheck = window.setTimeout(() => {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (document.activeElement === el && (bottom < 64 || top > window.innerHeight)) smootherRef.current?.scrollTo(el, false, 'center center');
+      }, 150);
+    };
+    document.addEventListener('focusin', onFocus);
+
     return () => {
+      clearTimeout(recheck);
+      document.removeEventListener('focusin', onFocus);
       cancelAnimationFrame(id);
       window.removeEventListener('load', refresh);
       resizeObserver?.disconnect();

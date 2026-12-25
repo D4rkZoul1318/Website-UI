@@ -1,7 +1,8 @@
 import { PlainClip } from '../story/PlainClip';
+import { useFocusMove } from '../../lib/useFocusMove';
 import { NextStudy } from '../camera/NextStudy';
 import { ROUTES } from '../../routes';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Reveal, staggerDelay } from '../camera/Reveal';
 import { MediaFallback } from '../camera/MediaFallback';
 import { Nav } from '../home/Nav';
@@ -75,6 +76,8 @@ function LiveUnit() {
   const [powered, setPowered] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
+  const unitRef = useRef<HTMLDivElement>(null);
+  useFocusMove(unitRef, powered, 'iframe');
 
   useEffect(() => {
     if (!powered || loaded) return;
@@ -84,7 +87,7 @@ function LiveUnit() {
 
   return (
     <Reveal variant="scale" className="live-unit">
-      <div className="live-unit__stage">
+      <div className="live-unit__stage" ref={unitRef}>
         {powered ? (
           <>
             <iframe
@@ -141,7 +144,7 @@ export default function RewindCaseStudy() {
       <Nav />
       <CaseStudyNav sections={NAV_SECTIONS} darkSectionIds={DARK_SECTION_IDS} />
 
-      <main className="has-mobile-nav fm-page">
+      <main id="main" className="has-mobile-nav fm-page">
         <section id="hero" className="section bg-paper">
           <div className="wrap">
             <Reveal as="h1">REWIND</Reveal>
