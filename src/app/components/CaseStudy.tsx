@@ -61,7 +61,7 @@ const competitiveRows = [
 ];
 
 const decisions = [
-  { num: '01', title: 'Menus named after what students want to do', body: 'The original portal organised information around administrative categories: Academics, Exam, Reports. Students think in goals: I want to see my marks, I want to pay my fee. Every navigation label was rewritten to reflect student intent, not backend structure.' },
+  { num: '01', title: 'Menus named after what students want to do', body: 'The original portal organised information around administrative categories: Academics, Exam, Reports. Students think in goals: I want to see my marks, I want to pay my fee. Most of the menu was renamed to match what students want to do, not how the backend is built.' },
   { num: '02', title: 'The answers students need most come first', body: 'The dashboard surfaces the most critical information immediately: current SGPA, payment status, upcoming events. Detail is accessible on demand. Students get answers in seconds without being overwhelmed by the full system complexity.' },
   { num: '03', title: 'You always know where you are', body: 'The old portal had no back button, and its breadcrumbs didn’t help much. In the redesign, the sidebar shows which section you’re in, and inner pages have breadcrumbs that take you back.' },
 ];
