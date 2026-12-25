@@ -4,6 +4,7 @@ import { ROUTES } from '../../routes';
 import { MediaFallback } from './MediaFallback';
 import { watchClip } from '../story/playback';
 import { StudyCarousel } from './StudyCarousel';
+import { Icon } from '../Icon';
 
 type Clip = { video: string; /** Shown until the clip loads. */ poster?: string; /** Pixel size, so the screen keeps its shape before the clip loads. */ size?: [number, number]; };
 
@@ -97,7 +98,7 @@ const BOB_CARDS = BOB_STUDIES.map((s) => ({
     <>
       <span className="vf-project-frame"><ProjectMedia video={s.video} poster={s.poster} size={s.size} name={s.name} /></span>
       <span className="vf-study-meta"><span className="vf-project-name">{s.name}</span><span>{s.tag}</span></span>
-      <h4 className="vf-study-title">{s.title} <span className="arrow" aria-hidden="true">→</span></h4>
+      <h4 className="vf-study-title">{s.title}<Icon name="arrow-right" /></h4>
     </>
   ),
 }));
@@ -165,7 +166,7 @@ export function SelectedWork() {
                 <span className="vf-chip">{p.category}</span>
                 <span className="vf-chip">{p.role}</span>
               </div>
-              <a href={p.url} className="btn vf-project-open">View case study <span className="sr-only">of {p.name}</span><span className="arrow" aria-hidden="true">→</span></a>
+              <a href={p.url} className="btn vf-project-open">View case study <span className="sr-only">of {p.name}</span><Icon name="arrow-right" /></a>
             </Reveal>
           </div>
         ))}

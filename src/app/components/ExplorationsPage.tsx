@@ -15,6 +15,7 @@ import { ScrollToTop } from './ScrollToTop';
 import { suspendMotion } from './story/playback';
 import { Nav } from './home/Nav';
 import { Footer } from './home/Footer';
+import { Icon } from './Icon';
 
 const PLAY: { kind: LiveKind; title: string; note: string; img: string }[] = [
   { kind: 'rewind', title: 'Rewind', note: 'Launch the live prototype', img: '/images/explorations/rewind-01.webp' },
@@ -53,7 +54,7 @@ function VisualTile({ piece, delay, onOpen }: { piece: Piece; delay: number; onO
   const inside = (
     <>
       <span className="xp-frame"><Picture src={piece.img} alt="" /></span>
-      <span className="xp-title">{piece.title}{piece.url && <><span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></>}</span>
+      <span className="xp-title">{piece.title}{piece.url && <><Icon name="arrow-up-right" /><span className="sr-only"> (opens in a new tab)</span></>}</span>
       <span className="xp-note">{piece.note}</span>
     </>
   );

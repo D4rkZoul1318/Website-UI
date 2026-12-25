@@ -44,7 +44,7 @@
 .xp .xp-stage { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--soft-grey); }
 .xp .xp-stage video { display: block; width: auto; height: 88%; min-height: 0; border-radius: clamp(12px, 1.4vw, 20px); background: var(--screen-bg); object-fit: cover; }
 .xp .xp-stage video.is-wide { width: 88%; height: auto; }
-.xp .xp-arrow { display: none; }
+.xp button.xp-arrow { display: none; }
 
 /* Photos: prints on the table, each at a slight angle. */
 .xp .xp-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
@@ -69,8 +69,8 @@
   .xp .xp-visuals li:last-child .xp-frame { aspect-ratio: 2400 / 459; }
 
   .xp .xp-carousel { --card: min(394px, (100vw - 176px) / 3); }
-  .xp .xp-arrow { display: grid; place-items: center; position: absolute; z-index: 1; top: calc(8px + var(--card) * 0.625 - 24px); left: 8px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 4px 16px rgba(20, 20, 18, 0.28); cursor: pointer; }
-  .xp .xp-arrow--next { left: auto; right: 8px; }
+  .xp button.xp-arrow { display: inline-flex; position: absolute; z-index: 1; top: calc(8px + var(--card) * 0.625 - 24px); left: 8px; }
+  .xp button.xp-arrow--next { left: auto; right: 8px; }
 
   .xp .xp-photos { grid-template-columns: repeat(6, 1fr); gap: 32px 24px; }
   .xp .xp-photos li, .xp .xp-photos li:first-child { grid-column: span 2; }
@@ -78,8 +78,8 @@
 }
 
 @media (min-width: 1400px) {
-  .xp .xp-arrow { left: 28px; }
-  .xp .xp-arrow--next { left: auto; right: 28px; }
+  .xp button.xp-arrow { left: 28px; }
+  .xp button.xp-arrow--next { left: auto; right: 28px; }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -91,8 +91,6 @@
   .xp .xp-photos li:hover { rotate: 0deg; }
   .xp .xp-print { transition: transform 220ms var(--ease-out), box-shadow 220ms ease; }
   .xp .xp-print:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(20, 20, 18, 0.2); }
-  .xp .xp-arrow { transition: transform 160ms var(--ease-out), scale 160ms var(--ease-out); }
-  .xp .xp-arrow:hover { transform: scale(1.08); }
 }
 
 /* Viewer for a single picture. Long artwork scrolls at a readable size. */
@@ -102,4 +100,4 @@
 .camera-theme .explore-lightbox--wide img { max-width: none; width: auto; height: min(70vh, 459px); border-radius: 0; }
 .camera-theme .explore-lightbox--tall .explore-lightbox__frame { height: 100%; width: min(900px, 100%); overflow-y: auto; }
 .camera-theme .explore-lightbox--tall img { max-height: none; max-width: 100%; width: 100%; height: max-content; border-radius: 0; }
-.camera-theme .explore-lightbox button { width: 48px; height: 48px; top: 16px; right: 16px; border-radius: 50%; background: rgba(12, 12, 12, 0.8); opacity: 1; }
+.camera-theme .explore-lightbox button.btn { --face: var(--screen-bg); position: absolute; top: 16px; right: 16px; }

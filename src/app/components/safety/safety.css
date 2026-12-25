@@ -78,7 +78,7 @@
 .sf-step:nth-child(3) { animation-delay: 320ms; }
 .sf-step > i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #7287ff; color: #0a0a0a; }
 .sf-step[data-waiting] > i { background: #ffb020; }
-.sf .sf-step svg { width: 13px; height: 13px; stroke-width: 2.6; }
+.sf .sf-step svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 6; }
 .sf-step b { display: block; }
 .sf-step[data-waiting] b { color: #ffb020; }
 .sf-step > span > span { display: block; color: var(--sf-soft); font-size: 13px; }
@@ -124,7 +124,7 @@
 .sf-person > span > span { color: #b4b4b4; font-size: 13px; }
 .sf-person > i { display: grid; place-items: center; width: 22px; height: 22px; margin-left: auto; border: 2px solid #707070; border-radius: 50%; color: transparent; }
 .sf-person > i[data-on='true'] { border-color: #7287ff; background: #7287ff; color: #0a0a0a; }
-.sf .sf-person > i svg { width: 13px; height: 13px; stroke-width: 3; }
+.sf .sf-person > i svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 10; }
 .sf-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #3d3d40; font-weight: 600; }
 
 /* The ride underneath */
@@ -134,7 +134,7 @@
 .sf-app img { width: 20px; height: 20px; border-radius: 50%; background: #fff; object-fit: contain; }
 .sf-eta { margin-top: 6px; font-size: 20px; font-weight: 700; }
 .sf-link { margin-top: 4px; color: #9db0ff; font-size: 13px; }
-.sf-driver { display: flex; align-items: center; gap: 10px; }
+.sf-driver { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sf-driver > span:nth-child(2) { flex: 1; min-width: 0; }
 .sf-driver b { display: block; }
 .sf-driver > span > span { color: var(--sf-soft); font-size: 13px; }

@@ -3,6 +3,7 @@ import { Reveal } from '../camera/Reveal';
 import { ROUTES } from '../../routes';
 import { ContactForm } from '../ContactForm';
 import { handleHashLinkClick } from '../../lib/scrollToHash';
+import { Icon } from '../Icon';
 
 // Work/Contact are same-page anchors on the homepage; prefixing the route
 // makes them work as "go home, then scroll" links from every other page too
@@ -48,7 +49,7 @@ export function Footer({ showEmailCta = true, showBehance = true }: FooterProps)
         {showEmailCta && (
           <Reveal className="vf-footer-ctas">
             <a href="mailto:sohum1311@gmail.com" className="btn" data-testid="footer-cta-mail">
-              sohum1311@gmail.com<span className="arrow" aria-hidden="true">↗</span>
+              sohum1311@gmail.com<Icon name="arrow-up-right" />
             </a>
             <span className="vf-footer-cta-note" data-testid="footer-cta-role">
               Or, talk about a role, a programme, or a collaboration
@@ -90,7 +91,7 @@ export function Footer({ showEmailCta = true, showBehance = true }: FooterProps)
               return (
                 <li key={l.href}>
                   <a className="link" href={l.href} target={isMail ? undefined : '_blank'} rel={isMail ? undefined : 'noopener noreferrer'}>
-                    {l.label}{!isMail && <> <span className="arrow" aria-hidden="true">↗</span></>}
+                    {l.label}{!isMail && <Icon name="arrow-up-right" />}
                   </a>
                 </li>
               );

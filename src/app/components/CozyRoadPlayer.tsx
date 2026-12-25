@@ -95,7 +95,7 @@ export function CozyRoadPlayer({ count }: { count: string }) {
         {status === 'error' && (
           <div className="bench-note" role="alert">
             <p>The animation didn’t load.</p>
-            <button type="button" className="bench-btn" onClick={(e) => { e.currentTarget.closest<HTMLElement>('[role=dialog]')?.focus(); setAttempt((n) => n + 1); }}>Try again</button>
+            <button type="button" className="btn" onClick={(e) => { e.currentTarget.closest<HTMLElement>('[role=dialog]')?.focus(); setAttempt((n) => n + 1); }}>Try again</button>
           </div>
         )}
       </div>
@@ -131,7 +131,7 @@ export function CozyRoadPlayer({ count }: { count: string }) {
           <span className="bench-time"><span ref={timeRef}>0.00</span> / {seconds(TOTAL)} s</span>
           <div className="bench-speeds" role="group" aria-label="Playback speed">
             {SPEEDS.map((s) => (
-              <button key={s} type="button" className="bench-btn" aria-pressed={s === speed} disabled={!ready} onClick={() => setSpeed(s)}>
+              <button key={s} type="button" className="btn btn--small" aria-pressed={s === speed} disabled={!ready} onClick={() => setSpeed(s)}>
                 {s}x
               </button>
             ))}

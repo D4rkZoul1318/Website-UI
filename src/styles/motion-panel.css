@@ -69,24 +69,16 @@
 .camera-theme .bench-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
 .camera-theme .bench-time { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--paper); }
 .camera-theme .bench-speeds { display: flex; margin-left: auto; }
-.camera-theme .bench-btn {
-  min-width: 44px; min-height: 44px; padding: 0 var(--space-3); border: 1px solid rgba(244, 243, 240, 0.4); border-radius: 2px;
-  background: none; color: var(--paper); font-family: var(--font-mono); font-size: 13px; cursor: pointer;
-  transition: scale 160ms var(--ease-out), background-color 160ms ease-out, color 160ms ease-out;
-}
-.camera-theme .bench-speeds .bench-btn + .bench-btn { margin-left: -1px; }
-.camera-theme .bench-btn:disabled { opacity: 0.4; cursor: default; }
-.camera-theme .bench-btn[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
-.camera-theme .bench-btn:focus-visible { position: relative; z-index: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .camera-theme .bench-btn:not(:disabled):not([aria-pressed='true']):hover { background: rgba(244, 243, 240, 0.14); }
-}
+.camera-theme .bench-speeds .btn { border-radius: 0; font-variant-numeric: tabular-nums; }
+.camera-theme .bench-speeds .btn:first-child { border-radius: 4px 0 0 4px; }
+.camera-theme .bench-speeds .btn:last-child { border-radius: 0 4px 4px 0; }
+.camera-theme .bench-speeds .btn + .btn { margin-left: -1.5px; }
+.camera-theme .bench-speeds .btn:focus-visible { position: relative; z-index: 1; }
 
 .camera-theme .bench-about { max-width: none; margin: var(--space-3) 0 0; font-size: 14px; line-height: 1.5; color: rgba(244, 243, 240, 0.85); }
 .camera-theme .bench-about small { display: block; font-size: 12px; color: rgba(244, 243, 240, 0.7); }
 
 .camera-theme .motion-panel .live-unit__bar { padding-block: 0; }
-.camera-theme .motion-panel .live-unit__bar button { min-height: 44px; min-width: 44px; }
 
 @media (max-width: 480px) {
   .camera-theme .motion-stage { height: clamp(220px, 92dvh - 440px, 300px); }
@@ -96,5 +88,5 @@
   .camera-theme .bench-controls { padding-inline: var(--space-4); }
   .camera-theme .motion-panel .live-unit__bar { padding-inline: var(--space-4); }
   .camera-theme .bench-speeds { width: 100%; }
-  .camera-theme .bench-speeds .bench-btn { flex: 1; }
+  .camera-theme .bench-speeds .btn { flex: 1; }
 }

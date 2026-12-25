@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { gsap } from 'gsap';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MOTION_IDEAS } from '../../data/motionIdeas';
 import type { MotionIdea } from '../../data/motionIdeas';
 import { usePlayInView } from '../story/playback';
+import { Icon } from '../Icon';
 
 const COUNT = MOTION_IDEAS.length;
 const GAP = 24;
@@ -145,7 +145,7 @@ export function MotionRow({ onOpen }: { onOpen: (idea: MotionIdea) => void }) {
 
   return (
     <div className="xp-carousel" role="group" aria-roledescription="carousel" aria-label="Animations">
-      <button type="button" className="xp-arrow" aria-label="Previous animations" onClick={() => step(-1)}><ChevronLeft size={22} aria-hidden="true" /></button>
+      <button type="button" className="btn btn--icon btn--paper xp-arrow" aria-label="Previous animations" onClick={() => step(-1)}><Icon name="arrow-left" /></button>
       <div
         ref={view} className="xp-view"
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}
@@ -161,7 +161,7 @@ export function MotionRow({ onOpen }: { onOpen: (idea: MotionIdea) => void }) {
           ))}
         </ul>
       </div>
-      <button type="button" className="xp-arrow xp-arrow--next" aria-label="Next animations" onClick={() => step(1)}><ChevronRight size={22} aria-hidden="true" /></button>
+      <button type="button" className="btn btn--icon btn--paper xp-arrow xp-arrow--next" aria-label="Next animations" onClick={() => step(1)}><Icon name="arrow-right" /></button>
     </div>
   );
 }

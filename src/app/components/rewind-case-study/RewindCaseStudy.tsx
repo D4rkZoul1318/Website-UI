@@ -9,8 +9,8 @@ import { Nav } from '../home/Nav';
 import { Tool } from '../ToolLogo';
 import { Footer } from '../home/Footer';
 import { CaseStudyNav, type NavSection } from '../bob-case-study/BobRides';
-import { Power } from 'lucide-react';
 import { handleHashLinkClick } from '../../lib/scrollToHash';
+import { Icon } from '../Icon';
 
 function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
   const [failed, setFailed] = useState(false);
@@ -104,7 +104,7 @@ function LiveUnit() {
                   <>
                     <span>Live unit didn&rsquo;t respond</span>
                     <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">
-                      Open full screen instead <span className="arrow" aria-hidden="true">↗</span>
+                      Open full screen instead<Icon name="arrow-up-right" />
                     </a>
                   </>
                 ) : (
@@ -121,7 +121,7 @@ function LiveUnit() {
             onClick={() => setPowered(true)}
           >
             <img src="/images/rewind/player.webp" alt="" loading="lazy" decoding="async" />
-            <span className="power-ring" aria-hidden="true"><Power size={26} strokeWidth={1.75} /></span>
+            <span className="power-ring" aria-hidden="true"><Icon name="power" /></span>
             <span className="live-unit__label">Power On: Try the Live Unit</span>
             <span className="live-unit__sub">Loads the full prototype in place</span>
           </button>
@@ -129,7 +129,7 @@ function LiveUnit() {
       </div>
       <div className="live-unit__bar">
         <span>REWIND · V.01-Alpha · Live</span>
-        <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen <span className="arrow" aria-hidden="true">↗</span></a>
+        <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen<Icon name="arrow-up-right" /></a>
       </div>
     </Reveal>
   );
@@ -149,7 +149,7 @@ export default function RewindCaseStudy() {
           <div className="wrap">
             <Reveal as="h1">REWIND</Reveal>
             <Reveal as="p" className="lede">A music player for the browser with six discs, EQ knobs, faders and a click wheel. Every control changes the real sound.</Reveal>
-            <Reveal as="p" style={{ marginBlock: 'var(--space-5)' }}><a className="btn btn--solid" href="#live-unit" onClick={(e) => handleHashLinkClick(e, '#live-unit', '')}>Try the player <span aria-hidden="true">↓</span></a></Reveal>
+            <Reveal as="p" style={{ marginBlock: 'var(--space-5)' }}><a className="btn btn--solid" href="#live-unit" onClick={(e) => handleHashLinkClick(e, '#live-unit', '')}>Try the player <Icon name="arrow-down" /></a></Reveal>
           </div>
           <div className="wrap">
             <Reveal variant="zoom" className="story-stage is-wide is-dark"><div className="media-frame">

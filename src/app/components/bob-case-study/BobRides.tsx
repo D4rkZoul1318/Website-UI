@@ -10,6 +10,7 @@ import { Footer } from '../home/Footer';
 import LineSidebar from '../LineSidebar';
 import { handleHashLinkClick, scrollToSection } from '../../lib/scrollToHash';
 import { ROUTES } from '../../routes';
+import { Icon } from '../Icon';
 
 export function CaseImage({ src, alt, ratio }: { src: string; alt: string; ratio?: string }) {
   const [failed, setFailed] = useState(false);
@@ -219,7 +220,7 @@ export default function BobRides() {
                 <dl>
                   {decisions.map((d) => <div key={d.name}><dt>{d.name}</dt><dd>{d.why}</dd></div>)}
                 </dl>
-                <a className="link" href="https://www.figma.com/design/6doJgq0YhHNlCkv7mLwwLy/bob-UI-Sohum?node-id=732-1630" target="_blank" rel="noopener noreferrer">View icon versions in Figma <span className="arrow" aria-hidden="true">↗</span></a>
+                <a className="link" href="https://www.figma.com/design/6doJgq0YhHNlCkv7mLwwLy/bob-UI-Sohum?node-id=732-1630" target="_blank" rel="noopener noreferrer">View icon versions in Figma<Icon name="arrow-up-right" /></a>
               </Reveal>
             </div>
           </div>
@@ -262,7 +263,7 @@ export default function BobRides() {
             <div>
               <h2 id="next-fast-mode">Next: Fast Mode</h2>
               <p className="lede">I turned the wait for a ride into a race between apps.</p>
-              <a className="btn" href={ROUTES.fastMode}>View case study <span className="arrow" aria-hidden="true">→</span></a>
+              <a className="btn" href={ROUTES.fastMode}>View case study <Icon name="arrow-right" /></a>
             </div>
           </div></div>
         </section>

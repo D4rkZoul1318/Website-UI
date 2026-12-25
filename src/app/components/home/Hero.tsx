@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { handleHashLinkClick } from '../../lib/scrollToHash';
 import { LineMask } from './LineMask';
 import { MediaFallback } from './MediaFallback';
+import { Icon } from '../Icon';
 
 const HERO_PHOTOS = [
   { src: '/images/about-photos/rocks.webp', alt: 'Sohum relaxing by a rocky stream' },
@@ -75,7 +76,7 @@ export function Hero() {
           <div className="vf-hero-foot-ctas">
             <a href="#work" onClick={(e) => handleHashLinkClick(e, '#work', '')} className="btn btn--solid" data-testid="hero-cta-work">
               <span>Focus / Selected Work</span>
-              <span className="arrow" aria-hidden="true">→</span>
+              <Icon name="arrow-right" />
             </a>
             <a href="#contact" onClick={(e) => handleHashLinkClick(e, '#contact', '')} className="link" data-testid="hero-cta-contact">Or, get in touch</a>
           </div>

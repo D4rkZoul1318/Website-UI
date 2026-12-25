@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Icon } from './Icon';
 
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -18,35 +19,13 @@ export function ScrollToTop() {
   return (
     <button
       onClick={scrollToTop}
-      style={{
-        position: 'fixed',
-        bottom: 'clamp(16px, 4vw, 40px)',
-        right: 'clamp(16px, 4vw, 40px)',
-        zIndex: 200,
-        width: '48px',
-        height: '48px',
-        borderRadius: '50%',
-        backgroundColor: 'var(--ink)',
-        border: 'none',
-        cursor: 'pointer',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(16px)',
-        transition: 'opacity 300ms ease, transform 300ms ease',
-        pointerEvents: visible ? 'auto' : 'none',
-        boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-      }}
-      onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--accent-text)')}
-      onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'var(--ink)')}
+      type="button"
+      className={`btn btn--icon btn--solid scroll-top${visible ? ' is-visible' : ''}`}
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       aria-label="Scroll to top"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="18 15 12 9 6 15" />
-      </svg>
+      <Icon name="arrow-up" />
     </button>
   );
 }
