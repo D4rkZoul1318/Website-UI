@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Reveal } from '../camera/Reveal';
 import { PieceMedia, type StoryPiece } from './Piece';
 import { Viewer } from './Viewer';
+import { Icon } from '../Icon';
 
 interface ChapterProps {
   title: string;
@@ -54,8 +55,8 @@ export function Chapter({ title, children, piece, stage, versions = [], versions
           {lone && <p><b>{lone.title}.</b> {lone.note}</p>}
           {others.length > 3 && (
             <div className="story-versions-nav">
-              <button type="button" className="btn btn--icon" onClick={() => move(-1)} aria-label="Earlier versions">←</button>
-              <button type="button" className="btn btn--icon" onClick={() => move(1)} aria-label="Later versions">→</button>
+              <button type="button" className="btn btn--icon" onClick={() => move(-1)} aria-label="Earlier versions"><Icon name="arrow-left" /></button>
+              <button type="button" className="btn btn--icon" onClick={() => move(1)} aria-label="Later versions"><Icon name="arrow-right" /></button>
             </div>
           )}
         </div>

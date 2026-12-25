@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Icon } from '../Icon';
 import { ActiveScreen, behind, DialerScreen, HelpScreen, SlideTrack, callSteps, silentSteps, type HelpKind } from './screens';
 import './safety.css';
 
@@ -65,7 +65,7 @@ function SlideToConfirm({ label, onDone }: { label: string; onDone: () => void }
       <button
         ref={knobRef} type="button" className="sf-knob" aria-label={label}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} onClick={click}
-      ><ArrowRight /></button>
+      ><Icon name="arrow-right" /></button>
     </SlideTrack>
   );
 }

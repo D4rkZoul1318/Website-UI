@@ -5,6 +5,7 @@ import { Nav } from './home/Nav';
 import { ToolsWheel, WHEEL_TOOL_NAMES } from './ToolsWheel';
 import { ToolLogo, hasLogo } from './ToolLogo';
 import { Footer } from './home/Footer';
+import { Icon } from './Icon';
 
 const experience = [
   {
@@ -138,7 +139,7 @@ export function AboutPage() {
                     <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                       {exp.bullets.map((b, bi) => (
                         <li key={bi} style={{ color: 'var(--ink-soft)', lineHeight: 1.7, fontSize: '0.96rem', paddingLeft: 20, position: 'relative' }}>
-                          <span style={{ position: 'absolute', left: 0, color: 'var(--accent-text)' }}>→</span>{b}
+                          <span style={{ position: 'absolute', left: 0, color: 'var(--accent-text)' }}><Icon name="arrow-right" /></span>{b}
                         </li>
                       ))}
                     </ul>
@@ -182,13 +183,13 @@ export function AboutPage() {
             <Reveal as="p">Open to product design roles and apprenticeships.</Reveal>
             <div style={{ display: 'flex', gap: 'var(--space-3)', justifyContent: 'center', flexWrap: 'wrap', marginTop: 'var(--space-6)' }}>
               <Reveal as="a" className="btn" href="mailto:sohum1311@gmail.com">
-                <span>sohum1311@gmail.com</span><span className="arrow" aria-hidden="true">→</span>
+                <span>sohum1311@gmail.com</span><Icon name="arrow-right" />
               </Reveal>
               <Reveal as="a" delay={staggerDelay(1)} className="btn" href="https://www.linkedin.com/in/sohum-bhatnagar-9b2301276/" target="_blank" rel="noopener noreferrer">
-                <span>LinkedIn</span><span className="arrow" aria-hidden="true">↗</span>
+                <span>LinkedIn</span><Icon name="arrow-up-right" />
               </Reveal>
               <Reveal as="a" delay={staggerDelay(2)} className="btn" href="https://www.behance.net/sohumbhatnagar" target="_blank" rel="noopener noreferrer">
-                <span>Behance</span><span className="arrow" aria-hidden="true">↗</span>
+                <span>Behance</span><Icon name="arrow-up-right" />
               </Reveal>
             </div>
           </div>

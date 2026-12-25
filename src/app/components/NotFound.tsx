@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Nav } from './home/Nav';
 import { ROUTES } from '../routes';
+import { Icon } from './Icon';
 
 export function NotFound() {
   useEffect(() => { document.title = 'Frame not found, Sohum Bhatnagar'; }, []);
@@ -18,7 +19,7 @@ export function NotFound() {
           <p>Nothing was captured at this address. The link may be old or mistyped.</p>
           <div className="vf-notfound-links">
             <a href={ROUTES.home} className="btn btn--solid">
-              <span>Back to home</span><span className="arrow" aria-hidden="true">→</span>
+              <span>Back to home</span><Icon name="arrow-right" />
             </a>
             <a href={ROUTES.explorations} className="link">See explorations</a>
           </div>

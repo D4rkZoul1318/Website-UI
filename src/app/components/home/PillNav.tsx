@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { Icon, type IconName } from '../Icon';
 
 export interface PillNavItem {
   label: string;
+  /** Drawn after the label. */
+  icon?: IconName;
   /** Omit for a client-side item (e.g. a filter tab) driven by onClick instead. */
   href?: string;
   /**
@@ -117,8 +120,8 @@ export function PillNav({
           const roll = (
             <span className="vf-pillnav-roll" aria-hidden="true">
               <span className="vf-pillnav-roll-track">
-                <span className="vf-pillnav-roll-line" style={{ color: pillTextColor }}>{item.label}</span>
-                <span className="vf-pillnav-roll-line" style={{ color: hoveredPillTextColor }}>{item.label}</span>
+                <span className="vf-pillnav-roll-line" style={{ color: pillTextColor }}>{item.label}{item.icon && <Icon name={item.icon} />}</span>
+                <span className="vf-pillnav-roll-line" style={{ color: hoveredPillTextColor }}>{item.label}{item.icon && <Icon name={item.icon} />}</span>
               </span>
             </span>
           );
@@ -160,16 +163,15 @@ export function PillNav({
         <>
           <button
             type="button"
-            className={`vf-pillnav-toggle${mobileOpen ? ' is-open' : ''}`}
+            className={`btn btn--icon btn--small btn--solid vf-pillnav-toggle${mobileOpen ? ' is-open' : ''}`}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             ref={toggleRef}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
-            style={{ background: baseColor }}
           >
-            <span />
-            <span />
+            <Icon name="menu" />
+            <Icon name="close" />
           </button>
 
           <div ref={mobileMenuRef} id="mobile-menu" className="vf-pillnav-mobile" style={{ display: 'none', background: baseColor }}>
@@ -186,7 +188,7 @@ export function PillNav({
                   style={{ color: 'var(--paper)' }}
                   onClick={(e) => { item.onClick?.(e); setMobileOpen(false); }}
                 >
-                  {item.label}
+                  {item.label}{item.icon && <Icon name={item.icon} />}
                 </a>
               ) : (
                 <button
@@ -196,7 +198,7 @@ export function PillNav({
                   style={{ color: 'var(--paper)' }}
                   onClick={(e) => { item.onClick?.(e); setMobileOpen(false); }}
                 >
-                  {item.label}
+                  {item.label}{item.icon && <Icon name={item.icon} />}
                 </button>
               );
             })}

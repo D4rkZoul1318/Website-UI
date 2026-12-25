@@ -66,6 +66,7 @@
 .camera-theme.story-viewer .story-viewer-title { color: var(--paper); font-weight: 600; font-size: 1.0625rem; }
 .story-viewer-controls { display: flex; align-items: center; gap: 8px; }
 .camera-theme.story-viewer .story-count { color: rgba(244, 243, 240, 0.76); margin-right: 8px; }
+@media (max-width: 359px) { .story-viewer-controls { flex-wrap: wrap; } .story-viewer-controls .story-count { flex-basis: 100%; } }
 
 
 /* A clip that pauses and plays when tapped. */

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { gsap } from 'gsap';
-import { Check, Plus, Share, X } from 'lucide-react';
+import { Icon } from '../Icon';
 import { behind, RideCard, RideMap } from './screens';
 import './safety.css';
 
@@ -29,7 +29,7 @@ export function ShareDemo() {
         <RideCard>
           {view === 'shared'
             ? <button type="button" className="sf-button sf-button--line" onClick={reset}>Start again</button>
-            : <button type="button" className="sf-button" onClick={() => setView('sheet')}><Share /> Share trip</button>}
+            : <button type="button" className="sf-button" onClick={() => setView('sheet')}><Icon name="share" /> Share trip</button>}
         </RideCard>
       </div>
       {view === 'shared' && <div className="sf-toast" role="status">Live trip shared with {names}</div>}
@@ -37,15 +37,15 @@ export function ShareDemo() {
       {open && (
         <div className="sf-scrim" onKeyDown={escape}>
           <div className="sf-sheet" key={view} role="dialog" aria-label={view === 'pick' ? 'Trusted contacts' : 'Share your live trip'}>
-            <button type="button" className="sf-close" onClick={close} aria-label={view === 'pick' ? 'Back to sharing' : 'Close'}><X /></button>
+            <button type="button" className="sf-close" onClick={close} aria-label={view === 'pick' ? 'Back to sharing' : 'Close'}><Icon name="close" /></button>
             {view === 'sheet' ? (
               <>
                 <div className="sf-dialog-title">Share your live trip</div>
                 <div className="sf-sub">They can follow your ride on a map until you’re dropped off. No app needed.</div>
                 <div className="sf-people">
-                  {saved.map((name) => <div className="sf-person" key={name}><span className="sf-avatar">{name[0]}</span><b>{name}</b><i data-on="true"><Check /></i></div>)}
+                  {saved.map((name) => <div className="sf-person" key={name}><span className="sf-avatar">{name[0]}</span><b>{name}</b><i data-on="true"><Icon name="check" /></i></div>)}
                   <button type="button" className="sf-person" onClick={() => setView('pick')}>
-                    <span className="sf-avatar"><Plus /></span><span><b>Add a trusted contact</b><span>Up to 5 people</span></span>
+                    <span className="sf-avatar"><Icon name="plus" /></span><span><b>Add a trusted contact</b><span>Up to 5 people</span></span>
                   </button>
                 </div>
                 <button type="button" className="sf-button" disabled={saved.length === 0} onClick={() => setView('shared')}>
@@ -59,7 +59,7 @@ export function ShareDemo() {
                 <div className="sf-people">
                   {PEOPLE.map((name) => (
                     <button type="button" className="sf-person" key={name} aria-pressed={picked.includes(name)} onClick={() => toggle(name)}>
-                      <span className="sf-avatar">{name[0]}</span><b>{name}</b><i data-on={picked.includes(name)}><Check /></i>
+                      <span className="sf-avatar">{name[0]}</span><b>{name}</b><i data-on={picked.includes(name)}><Icon name="check" /></i>
                     </button>
                   ))}
                 </div>

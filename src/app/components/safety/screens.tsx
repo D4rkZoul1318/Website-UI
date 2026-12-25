@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react';
-import { ArrowRight, BellOff, Check, Clock, Phone } from 'lucide-react';
+import { Icon } from '../Icon';
 
 /** Everything on these screens is sample data. */
 export const RIDE = { driver: 'Ramesh K', plate: 'KA 00 AB 0000', near: 'Bannerghatta Main Rd, Hulimavu', drop: 'Begur Lake' };
@@ -29,8 +29,8 @@ interface HelpScreenProps {
 
 export function HelpScreen({ kind, onKind, children }: HelpScreenProps) {
   const options = [
-    { id: 'call' as const, icon: <Phone />, name: 'Call 112', text: 'Police, ambulance or fire. Opens your dialer with 112 ready.' },
-    { id: 'silent' as const, icon: <BellOff />, name: 'Silent alert', text: 'No call. Texts your live trip to Amma and Rahul.' },
+    { id: 'call' as const, icon: <Icon name="phone" />, name: 'Call 112', text: 'Police, ambulance or fire. Opens your dialer with 112 ready.' },
+    { id: 'silent' as const, icon: <Icon name="bell-off" />, name: 'Silent alert', text: 'No call. Texts your live trip to Amma and Rahul.' },
   ];
   return (
     <div className="sf-help">
@@ -56,7 +56,7 @@ export function SlideTrack({ label, trackRef, children }: { label: string; track
   return (
     <div className="sf-slide" ref={trackRef}>
       <span className="sf-slide-label">{label}</span>
-      {children ?? <span className="sf-knob"><ArrowRight /></span>}
+      {children ?? <span className="sf-knob"><Icon name="arrow-right" /></span>}
     </div>
   );
 }
@@ -67,7 +67,7 @@ export function DialerScreen({ onCall, onBack }: { onCall?: () => void; onBack?:
       <div className="sf-label">Your phone’s dialer</div>
       <div className="sf-number" aria-label="112">{['1', '1', '2'].map((d, i) => <span key={i} aria-hidden="true">{d}</span>)}</div>
       <div className="sf-keys" aria-hidden="true">{['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((k) => <span key={k}>{k}</span>)}</div>
-      <button type="button" className="sf-call" onClick={onCall} aria-label="Call. This is a demo, nothing is dialled."><Phone /></button>
+      <button type="button" className="sf-call" onClick={onCall} aria-label="Call. This is a demo, nothing is dialled."><Icon name="phone" /></button>
       <div className="sf-sub">You decide whether to press call. This is a demo, so nothing is dialled.</div>
       <button type="button" className="sf-textbutton" onClick={onBack}>Back to bob</button>
     </div>
@@ -94,13 +94,13 @@ interface ActiveScreenProps { kind: HelpKind; steps: Step[]; children?: ReactNod
 export function ActiveScreen({ kind, steps, children }: ActiveScreenProps) {
   return (
     <div className="sf-active">
-      <div className="sf-beacon"><span /><span /><i>{kind === 'call' ? <Phone /> : <BellOff />}</i></div>
+      <div className="sf-beacon"><span /><span /><i>{kind === 'call' ? <Icon name="phone" /> : <Icon name="bell-off" />}</i></div>
       <div className="sf-title">{kind === 'call' ? 'Emergency mode on' : 'Silent alert sent'}</div>
       <div className="sf-sub">{kind === 'call' ? 'Started 6:21 PM' : '6:21 PM · No call placed'}</div>
       <div className="sf-panel sf-steps">
         {steps.map((s) => (
           <div className="sf-step" key={s.name} data-waiting={s.waiting || undefined}>
-            <i>{s.waiting ? <Clock /> : <Check />}</i>
+            <i>{s.waiting ? <Icon name="clock" /> : <Icon name="check" />}</i>
             <span><b>{s.name}</b><span>{s.text}</span></span>
           </div>
         ))}

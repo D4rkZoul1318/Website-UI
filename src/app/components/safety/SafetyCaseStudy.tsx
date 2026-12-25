@@ -13,6 +13,7 @@ import type { StoryPiece } from '../story/Piece';
 import { TapClip } from '../story/TapClip';
 import { CheckInDemo, ShareDemo } from './RideDemos';
 import { OfflineDemo, SosDemo } from './SosDemo';
+import { Icon } from '../Icon';
 
 const NAV_SECTIONS: readonly NavSection[] = [
   { id: 'result', title: 'Result', category: 'Overview' },
@@ -79,7 +80,7 @@ export default function SafetyCaseStudy() {
               <Reveal as="h1">Safety</Reveal>
               <Reveal as="p" className="fm-tagline">One choice. One slide. Never by accident.</Reveal>
               <Reveal as="p" className="lede">Help for bob riders while they are on the ride: call 112, tell family, or report what went wrong.</Reveal>
-              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#slide" onClick={(e) => handleHashLinkClick(e, '#slide', '')}>Try the slide <span aria-hidden="true">↓</span></a></Reveal>
+              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#slide" onClick={(e) => handleHashLinkClick(e, '#slide', '')}>Try the slide <Icon name="arrow-down" /></a></Reveal>
               <Reveal as="p" className="fm-note">I rebuilt these screens in code from my Figma designs. The names, plate and places are sample data, and nothing here places a call.</Reveal>
             </div>
             <HeroClip />
@@ -163,7 +164,7 @@ export default function SafetyCaseStudy() {
               <li>Do riders understand that they place the call, not bob?</li>
             </Reveal>
             <p className="fm-pair">
-              <a className="btn" href={ROUTES.fastMode}><span aria-hidden="true">←</span> See Fast Mode</a>
+              <a className="btn" href={ROUTES.fastMode}><Icon name="arrow-left" /> See Fast Mode</a>
               <a className="link" href={ROUTES.bobRides}>Back to Bob Rides</a>
             </p>
           </div>

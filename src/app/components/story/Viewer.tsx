@@ -4,6 +4,7 @@ import { useLockPage } from '../camera/useLockPage';
 import type { StoryPiece } from './Piece';
 import { suspendMotion } from './playback';
 import { TapClip } from './TapClip';
+import { Icon } from '../Icon';
 
 interface ViewerProps {
   pieces: StoryPiece[];
@@ -74,11 +75,11 @@ export function Viewer({ pieces, index, label, onMove, onClose }: ViewerProps) {
             {pieces.length > 1 && (
               <>
                 <span className="story-count">{index + 1} of {pieces.length}</span>
-                <button type="button" className="btn btn--icon" onClick={() => step(-1)} aria-label="Previous">←</button>
-                <button type="button" className="btn btn--icon" onClick={() => step(1)} aria-label="Next">→</button>
+                <button type="button" className="btn btn--icon" onClick={() => step(-1)} aria-label="Previous"><Icon name="arrow-left" /></button>
+                <button type="button" className="btn btn--icon" onClick={() => step(1)} aria-label="Next"><Icon name="arrow-right" /></button>
               </>
             )}
-            <button type="button" className="btn" onClick={onClose}>Close</button>
+            <button type="button" className="btn" onClick={onClose}><Icon name="close" />Close</button>
           </div>
         </div>
       </div>

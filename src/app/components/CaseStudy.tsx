@@ -7,6 +7,7 @@ import { Nav } from './home/Nav';
 import { Tool } from './ToolLogo';
 import { Footer } from './home/Footer';
 import { CaseStudyNav, type NavSection } from './bob-case-study/BobRides';
+import { Icon } from './Icon';
 
 function CompareImage({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
@@ -170,8 +171,8 @@ function OutcomeCarousel() {
       <div className="outcome-foot">
         <p aria-live="polite">{slide.caption}</p>
         <div className="story-versions-nav">
-          <button className="outcome-arrow" type="button" aria-label="Previous screen" onClick={() => setActive((a) => (a - 1 + outcomeSlides.length) % outcomeSlides.length)}><span aria-hidden="true">←</span></button>
-          <button className="outcome-arrow" type="button" aria-label="Next screen" onClick={() => setActive((a) => (a + 1) % outcomeSlides.length)}><span aria-hidden="true">→</span></button>
+          <button className="btn btn--icon" type="button" aria-label="Previous screen" onClick={() => setActive((a) => (a - 1 + outcomeSlides.length) % outcomeSlides.length)}><Icon name="arrow-left" /></button>
+          <button className="btn btn--icon" type="button" aria-label="Next screen" onClick={() => setActive((a) => (a + 1) % outcomeSlides.length)}><Icon name="arrow-right" /></button>
         </div>
       </div>
     </Reveal>

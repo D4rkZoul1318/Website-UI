@@ -5,6 +5,7 @@ import { CozyRoadPlayer } from './CozyRoadPlayer';
 import { Reveal } from './camera/Reveal';
 import { TapClip } from './story/TapClip';
 import { useLockPage } from './camera/useLockPage';
+import { Icon } from './Icon';
 
 function VersionClip({ version, count }: { version: MotionVersion; count: string }) {
   const [failed, setFailed] = useState(false);
@@ -103,7 +104,7 @@ export function MotionPanel({ idea, onClose }: { idea: MotionIdea; onClose: () =
 
         <div className="live-unit__bar">
           <span id="motion-title">{idea.title}</span>
-          <button onClick={onClose} type="button" aria-label={`Close ${idea.title}`}>✕ Close</button>
+          <button className="btn btn--small" onClick={onClose} type="button" aria-label={`Close ${idea.title}`}><Icon name="close" />Close</button>
         </div>
       </Reveal>
     </div>,

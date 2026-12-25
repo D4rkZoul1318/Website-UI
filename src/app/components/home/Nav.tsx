@@ -1,4 +1,3 @@
-import { Pause, Play } from 'lucide-react';
 import { setMotionPaused, useMotionPaused } from '../../lib/motionPause';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -6,22 +5,24 @@ import { useLocation } from 'react-router-dom';
 import { ROUTES } from '../../routes';
 import { PillNav } from './PillNav';
 import { handleHashLinkClick } from '../../lib/scrollToHash';
+import { Icon, type IconName } from '../Icon';
 
 // Work/Contact are same-page anchors on the homepage; prefixing the route
 // makes them work as "go home, then scroll" links from every other page too
 // (App.tsx's useHashScroll handles the scroll-into-view once we land there;
 // handleHashLinkClick below handles clicking them while already on Home).
-const LINKS: { href: string; label: string; target?: string; rel?: string; ariaLabel?: string }[] = [
+const LINKS: { href: string; label: string; target?: string; rel?: string; ariaLabel?: string; icon?: IconName }[] = [
   { href: `${ROUTES.home}#work`, label: 'Work' },
   { href: ROUTES.explorations, label: 'Explorations' },
   { href: ROUTES.about, label: 'About' },
   { href: `${ROUTES.home}#contact`, label: 'Contact' },
   {
     href: '/Sohum_Bhatnagar_Resume.pdf',
-    label: 'Resume ↗',
+    label: 'Resume',
+    icon: 'arrow-up-right',
     target: '_blank',
     rel: 'noopener noreferrer',
-    ariaLabel: 'Resume ↗ (opens in new tab)',
+    ariaLabel: 'Resume (opens in new tab)',
   },
 ];
 
@@ -59,8 +60,8 @@ function MotionButton() {
   const paused = useMotionPaused();
   const label = paused ? 'Play moving content' : 'Pause moving content';
   return (
-    <button type="button" className="vf-nav-motion" aria-label={label} title={label} onClick={() => setMotionPaused(!paused)}>
-      {paused ? <Play size={16} fill="currentColor" aria-hidden="true" /> : <Pause size={16} fill="currentColor" aria-hidden="true" />}
+    <button type="button" className="btn btn--icon btn--small btn--quiet" aria-label={label} title={label} onClick={() => setMotionPaused(!paused)}>
+      <Icon name={paused ? 'play' : 'pause'} />
     </button>
   );
 }
@@ -109,7 +110,7 @@ export function Nav() {
         <div className="vf-nav-right">
           <MotionButton />
           <Clock />
-          <a href="mailto:sohum1311@gmail.com" className="btn btn--small">●&nbsp;&nbsp;Available</a>
+          <a href="mailto:sohum1311@gmail.com" className="btn btn--small"><Icon name="dot" />Available</a>
         </div>
       </div>
       <div className="vf-nav-track">

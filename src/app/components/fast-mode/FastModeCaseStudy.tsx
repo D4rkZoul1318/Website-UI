@@ -11,6 +11,7 @@ import { fastModeIterations } from '../../data/fastModeIterations';
 import { Chapter } from '../story/Chapter';
 import { TapClip } from '../story/TapClip';
 import { FastModeRace } from './FastModeRace';
+import { Icon } from '../Icon';
 
 const NAV_SECTIONS: readonly NavSection[] = [
   { id: 'result', title: 'Result', category: 'Overview' },
@@ -72,7 +73,7 @@ export default function FastModeCaseStudy() {
               <Reveal as="h1">Fast Mode</Reveal>
               <Reveal as="p" className="fm-tagline">One tap. Three apps. One ride.</Reveal>
               <Reveal as="p" className="lede">Fast Mode asks every linked ride app at once and books the first one to accept.</Reveal>
-              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#race" onClick={(e) => handleHashLinkClick(e, '#race', '')}>Play the race <span aria-hidden="true">↓</span></a></Reveal>
+              <Reveal as="p" className="fm-links"><a className="btn btn--solid" href="#race" onClick={(e) => handleHashLinkClick(e, '#race', '')}>Play the race <Icon name="arrow-down" /></a></Reveal>
               <Reveal as="p" className="fm-note">The fares, times and drivers on this page are sample data.</Reveal>
             </div>
             <FlowVideo />
@@ -160,7 +161,7 @@ export default function FastModeCaseStudy() {
               <li>Do riders understand why the winner is not always the cheapest?</li>
             </Reveal>
             <p className="fm-pair">
-              <a className="btn" href={ROUTES.safety}>Next: Safety <span className="arrow" aria-hidden="true">→</span></a>
+              <a className="btn" href={ROUTES.safety}>Next: Safety <Icon name="arrow-right" /></a>
               <a className="link" href={ROUTES.bobRides}>Back to Bob Rides</a>
             </p>
           </div>

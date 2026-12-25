@@ -8,8 +8,7 @@
   .btn, .link, .vf-logo,
   .vf-pillnav-link, .vf-pillnav-mobile-link, .vf-pillnav-toggle,
   .vf-project-frame, .vf-hero-project,
-  .outcome-arrow, .live-unit__cover, .live-unit__bar button,
-  .explore-lightbox button
+  .live-unit__cover
 ) {
   transition: var(--press),
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out, color 160ms ease-out,
@@ -27,15 +26,12 @@
 @media (hover: hover) and (pointer: fine) {
   .vf-home .vf-hero-project:hover { outline: 1px solid var(--ink); outline-offset: 6px; }
   .vf-home .vf-hero-project:focus-visible { outline: 2px solid var(--accent); }
-  .vf-home .vf-hero-project:hover .arrow { transform: translateX(3px); }
 }
-.vf-home .vf-hero-project .arrow { display: inline-block; transition: transform 160ms ease-out; }
 
 
 /* The nav's pause button stops every loop that starts by itself. */
 [data-motion-paused] { --loops: paused; }
 [data-motion-paused] :is(.marquee-track, .aperture-spin, .vf-blink, .tools-wheel-track, .tools-wheel-item-inner, .sf-beacon span) { animation-play-state: paused; }
-.vf-nav-motion { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; background: none; color: var(--ink); cursor: pointer; }
 
 /* First stop for the keyboard; hidden until it has focus. */
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 1001; padding: 12px 20px; background: #1a1a1a; color: #f4f3f0; font: 600 1rem 'Bricolage Grotesque', system-ui, sans-serif; text-decoration: none; transform: translateY(-200%); }

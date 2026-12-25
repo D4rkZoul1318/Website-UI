@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { HolographicCard } from '../HolographicCard';
 import { useLockPage } from '../camera/useLockPage';
 import type { Piece } from '../../data/explorations';
+import { Icon } from '../Icon';
 
 export type LiveKind = 'rewind' | 'octopus';
 
@@ -77,7 +78,7 @@ function RewindFrame({ label }: { label: string }) {
           {state === 'late' ? (
             <>
               <span>Rewind didn&rsquo;t respond</span>
-              <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen instead <span className="arrow" aria-hidden="true">↗</span></a>
+              <a className="link" href="https://rewind-it.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen instead<Icon name="arrow-up-right" /></a>
             </>
           ) : <span>Loading Rewind…</span>}
         </div>
@@ -98,7 +99,7 @@ export function LiveViewer({ kind, onClose }: { kind: LiveKind; onClose: () => v
         </div>
         <div className="live-unit__bar">
           <span>{label}</span>
-          <button onClick={onClose} type="button">✕ Close</button>
+          <button className="btn btn--small" onClick={onClose} type="button"><Icon name="close" />Close</button>
         </div>
       </div>
     </Overlay>
@@ -112,7 +113,7 @@ export function ImageViewer({ piece, onClose }: { piece: Piece; onClose: () => v
       <div className="explore-lightbox__frame" tabIndex={piece.long ? 0 : undefined} onClick={(e) => { if (piece.long) e.stopPropagation(); }}>
         <img src={piece.full ?? piece.img} alt={piece.title} onClick={(e) => e.stopPropagation()} />
       </div>
-      <button type="button" onClick={onClose} aria-label={`Close ${piece.title}`}>✕</button>
+      <button type="button" className="btn btn--icon" onClick={onClose} aria-label={`Close ${piece.title}`}><Icon name="close" /></button>
     </Overlay>
   );
 }

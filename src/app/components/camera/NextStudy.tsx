@@ -1,3 +1,5 @@
+import { Icon } from '../Icon';
+
 /** The card that ends a case study and leads to the next one. */
 export function NextStudy({ name, line, href, image, wide = false }: { name: string; line: string; href: string; image: string; wide?: boolean }) {
   return (
@@ -9,7 +11,7 @@ export function NextStudy({ name, line, href, image, wide = false }: { name: str
         <div>
           <h2 id="next-study">Next: {name}</h2>
           <p className="lede">{line}</p>
-          <a className="btn" href={href}>View case study <span className="sr-only">of {name}</span><span className="arrow" aria-hidden="true">→</span></a>
+          <a className="btn" href={href}>View case study <span className="sr-only">of {name}</span><Icon name="arrow-right" /></a>
         </div>
       </div></div>
     </section>
