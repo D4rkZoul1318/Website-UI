@@ -30,7 +30,7 @@ const BOB_STUDIES: BobStudy[] = [
     video: '/videos/thumbs/bob.mp4', poster: '/images/bob-images/walkthrough-poster.webp', size: [408, 800],
   },
   {
-    name: 'Fast Mode', title: 'Turning the wait into a race', tag: 'For bob 2.0', url: ROUTES.fastMode,
+    name: 'Fast Mode', title: 'Turning the wait into a race', tag: 'Shipped', url: ROUTES.fastMode,
     video: '/videos/thumbs/fast-mode.mp4', poster: '/images/fast-mode/flow.webp', size: [370, 800],
   },
   {

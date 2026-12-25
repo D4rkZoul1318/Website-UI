@@ -33,7 +33,7 @@ const facts = [
   { label: 'Company', value: 'Bob Rides' },
   { label: 'Year', value: '2026' },
   { label: 'Tools', value: <span className="tool-row"><Tool name="Figma" note="+ motion" /><Tool name="Claude" note="AI-assisted" /></span> },
-  { label: 'Status', value: 'Designed for bob 2.0' },
+  { label: 'Status', value: 'Shipped and live' },
 ];
 
 const changes = [
